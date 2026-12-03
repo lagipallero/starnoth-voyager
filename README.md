@@ -7,14 +7,25 @@ the units, terrain and maps. There is no campaign. The soundtrack is original (s
 
 ## Install and play
 
-1. Install Wesnoth 1.18 (Steam or wesnoth.org) and start it once.
-2. Run `./install.sh`. It copies `Starnoth/` into Wesnoth's add-on folder (the Steam build is
-   sandboxed under `~/Library/Containers/org.wesnoth.Wesnoth/`). Re-run it after every rebuild
-   (see [REBUILDING.md](REBUILDING.md)). If the script can't
-   find the folder, look in Wesnoth's Game Version dialog under Paths → User Data, then run
-   `./install.sh "<that path>"`.
-3. In Wesnoth, go to Multiplayer → Local Game, choose the **Starnoth** era, then pick a
-   **Starnoth** map.
+You need Battle for Wesnoth 1.18 (Steam or [wesnoth.org](https://www.wesnoth.org/)).
+
+**Players (macOS):** get `Starnoth-1.0a-macOS.zip`, unzip it, and double-click
+**Install Starnoth.command**. The first time, macOS asks you to allow it once (the zip's
+`READ ME FIRST.txt` shows how). The installer finds Wesnoth, starts it once if it has never been
+run, installs the add-on, asks whether to add the starmap route line, and offers to open the game.
+**Uninstall Starnoth.command** removes everything again.
+
+**From this repository:** run `./install.sh`. It copies `Starnoth/` into Wesnoth's add-on folder
+(the Steam build is sandboxed under `~/Library/Containers/org.wesnoth.Wesnoth/`). Re-run it after
+every rebuild (see [REBUILDING.md](REBUILDING.md)). `./install.sh --uninstall` removes it,
+`--no-overrides` skips the route line. If the script can't find Wesnoth's folder, look in Wesnoth's
+Game Version dialog under Paths → User Data, then run `./install.sh "<that path>"`.
+
+**Making the player zip:** `./tools/package.sh` builds `dist/Starnoth-<version>-macOS.zip` from the
+current build (the add-on, the installer, the uninstaller and a read-me). Share that file.
+
+Then in Wesnoth, go to Multiplayer → Local Game, choose the **Starnoth** era, and pick a
+**Starnoth** map or **Starnoth (Delta Quadrant)** for a random one.
 
 ## Factions and characters
 

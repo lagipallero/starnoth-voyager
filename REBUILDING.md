@@ -17,6 +17,7 @@ python3 tools/check.py          # check tags, macros, image paths and maps
 python3 tools/preview.py        # render previews/units.png, terrain.png and map images
 python3 tools/factions_txt.py   # refresh FACTIONS.txt from the roster
 ./install.sh                    # copy the add-on into Wesnoth (restart Wesnoth afterwards)
+./tools/package.sh              # build dist/Starnoth-<version>-macOS.zip for players
 ```
 
 ## Where things live

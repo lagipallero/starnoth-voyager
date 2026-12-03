@@ -1,0 +1,34 @@
+STARNOTH @VERSION@ — a Star Trek: Voyager era for Battle for Wesnoth 1.18 (macOS)
+=====================================================================
+
+You need Battle for Wesnoth 1.18 (Steam or https://www.wesnoth.org).
+
+INSTALL
+1. Double-click "Install Starnoth.command".
+2. The first time, macOS blocks it because it was downloaded from the internet
+   and is not from an identified developer. Allow it once:
+     macOS 15 (Sequoia) and newer: click "Done", open System Settings ->
+       Privacy & Security, scroll down to "Install Starnoth.command was blocked"
+       and click "Open Anyway", then "Open Anyway" again.
+     macOS 14 and older: right-click (or Control-click) the file, choose Open,
+       then click Open.
+3. A Terminal window opens and does the rest. If Wesnoth has never been
+   started, the installer starts it once to create its folders.
+4. In Wesnoth: Multiplayer -> Local Game, choose the "Starnoth" era, then a
+   Starnoth map (or "Starnoth (Delta Quadrant)" for a random map).
+   If Wesnoth was open while installing, quit and restart it first.
+
+UPDATE: get the new version and run "Install Starnoth.command" again.
+REMOVE: double-click "Uninstall Starnoth.command".
+
+IF THE INSTALLER WILL NOT RUN (install by hand)
+In Finder choose Go -> Go to Folder... and paste:
+  Steam version:
+    ~/Library/Containers/org.wesnoth.Wesnoth/Data/Library/Application Support/Wesnoth_1.18/data/add-ons
+  wesnoth.org version:
+    ~/Library/Application Support/Wesnoth_1.18/data/add-ons
+(create the "add-ons" folder if it is missing), then drag the "Starnoth"
+folder from here into it. Restart Wesnoth.
+
+Star Trek names belong to Paramount. This is a fan project for private games;
+please do not upload it to the official Wesnoth add-on server.

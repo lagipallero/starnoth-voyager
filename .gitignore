@@ -7,3 +7,6 @@ music-build/
 __pycache__/
 *.pyc
 .DS_Store
+
+# Player downloads built by tools/package.sh
+dist/
