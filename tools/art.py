@@ -293,7 +293,7 @@ def draw_federation(p):
         s.poly(Ship.box(cx - r * 0.9, -r * 0.25, cx + r * 0.9, r * 0.25), hexcol("#e6e9ee"))
         s.poly(Ship.ell(cx, 0, r * 0.32, r * 0.32), hexcol("#3b8fd4"))
         s.glow_dot(cx, 0, r * 0.14, (200, 240, 255, 255))
-    if p.get("arrow"):  # Defiant-style compact hull
+    if p.get("arrow"):  # compact arrowhead hull (Delta Flyer, Maquis raider)
         L, W = p["arrow"]
         s.poly([(L, 0), (L * 0.2, W), (-L * 0.75, W * 0.85), (-L, W * 0.4), (-L, -W * 0.4),
                 (-L * 0.75, -W * 0.85), (L * 0.2, -W)], hull_col)
@@ -315,6 +315,18 @@ def draw_federation(p):
             s.poly(Ship.ell(-L * 0.2, yy, L * 0.75, W * 0.32), shade(hull_col, 0.85))
             s.glow_line([(-L * 0.8, yy), (L * 0.4, yy)], (90, 170, 255, 220), 0.7)
         s.glow_dot(-L, 0, 1.0, (255, 160, 80, 200))
+    if p.get("armor"):  # Endgame ablative armor: dark angular plates over saucer and nacelles
+        plate = shade(hull_col, 0.7)
+        for k in range(10):
+            a0 = k * 2 * math.pi / 10 + 0.1
+            a1 = a0 + 2 * math.pi / 10 - 0.12
+            s.poly([(sx + srx * 0.55 * math.cos(a0), sry * 0.55 * math.sin(a0)),
+                    (sx + srx * 0.97 * math.cos(a0), sry * 0.97 * math.sin(a0)),
+                    (sx + srx * 0.97 * math.cos(a1), sry * 0.97 * math.sin(a1)),
+                    (sx + srx * 0.55 * math.cos(a1), sry * 0.55 * math.sin(a1))], plate, bevel=1.5)
+        for x0, x1, y, w in nac:
+            s.poly(Ship.box(x0 + 1.5, y - w * 0.55, x1 - 2.5, y + w * 0.55), plate, bevel=1.2)
+        s.poly(Ship.ell(sx, 0, srx * 0.18, sry * 0.18), shade(hull_col, 1.15))
     return s.render()
 
 
@@ -322,52 +334,6 @@ def _mask(s, pts):
     m = Image.new("L", s.hull.size, 0)
     ImageDraw.Draw(m).polygon(s.T(pts), fill=255)
     return m
-
-
-def draw_romulan(p):
-    s = Ship(tilt=p.get("tilt", 16), scale=p.get("scale", 1.0), cx=p.get("cx", 36))
-    hull = hexcol(p.get("hull", "#4f8a5e"))
-    dark = shade(hull, 0.55)
-    hx, hrx, hry = p.get("head", (14, 4, 3))
-    span = p.get("span", 16)
-    length = p.get("length", 22)
-    double = p.get("double", False)
-    feathers = p.get("feathers", 4)
-    tail = -length / 2
-    for sgn in (1, -1):
-        if double:
-            wing = [(hx - 5, sgn * 1.2), (hx - 7, sgn * span * 0.45), (1, sgn * span),
-                    (tail + 1, sgn * span * 0.95), (tail - 1, sgn * span * 0.6), (tail + 2, sgn * 1.2)]
-            s.poly(wing, hull, bevel=3)
-            # the open gap between the dorsal and ventral wing hulls
-            gap = [(hx - 11, sgn * 3.5), (-3, sgn * span * 0.5), (tail + 5, sgn * span * 0.55), (tail + 5, sgn * 3.5)]
-            s.dh.polygon(s.T(gap), fill=(0, 0, 0, 0))
-            s.height[np.asarray(_mask(s, gap)) > 127] = 0
-            s.tc_poly([(1, sgn * span), (tail + 1, sgn * span * 0.95), (tail + 1.5, sgn * span * 0.84),
-                       (0.5, sgn * span * 0.88)])
-            for k in range(feathers):
-                f = (k + 1) / (feathers + 1)
-                s.line([(-1 - f * 4, sgn * span * (0.7 + f * 0.08)), (tail + 2 + f * 4, sgn * span * (0.75 + f * 0.05))],
-                       dark, 0.3)
-        else:
-            wing = [(hx - 4, sgn * 1.5), (hx - 6, sgn * span * 0.4), (-2, sgn * span),
-                    (tail, sgn * span * 0.85), (tail + 2, sgn * span * 0.3), (tail, sgn * 1.5)]
-            s.poly(wing, hull)
-            s.tc_poly([(-2, sgn * span), (tail, sgn * span * 0.85), (tail + 0.6, sgn * span * 0.72),
-                       (-2.5, sgn * span * 0.86)])
-            for k in range(feathers):
-                f = (k + 1) / (feathers + 1)
-                s.line([(hx - 6 - f * 6, sgn * span * 0.25), (tail + f * 10, sgn * span * (0.85 - 0.12 * f))],
-                       dark, 0.35)
-    # spine and head
-    s.poly([(hx, -1.6), (hx, 1.6), (tail + 2, 2.4), (tail, 0), (tail + 2, -2.4)], shade(hull, 1.05))
-    s.poly(Ship.ell(hx, 0, hrx, hry), shade(hull, 1.1))
-    s.poly(Ship.ell(hx + hrx * 0.3, 0, hrx * 0.4, hry * 0.45), hexcol("#9fd4a7"))
-    s.glow_dot(hx + hrx * 0.95, 0, 1.2, (120, 255, 120, 255))  # plasma torpedo
-    s.glow_dot(tail + 1, 0, 1.0, (120, 255, 160, 220))
-    if p.get("beak_glow"):
-        s.glow_dot(hx - 2, 0, 1.8, (90, 255, 120, 180))
-    return s.render()
 
 
 def _curve(p0, p1, p2, n=12):
@@ -396,30 +362,18 @@ def _tapered(path, w0):
     return left + list(reversed(right))
 
 
-def draw_vidiian(p):
-    """Vidiian ships: a long arrowhead hull with forward-swept claw wings and a dorsal ridge."""
-    s = Ship(tilt=p.get("tilt", 16), scale=p.get("scale", 1.0), cx=p.get("cx", 36))
-    hull = hexcol(p.get("hull", "#626b52"))
-    dark = shade(hull, 0.55)
-    L = p.get("length", 14)
-    W = p.get("width", 9)
-    if p.get("pods"):  # harvester: organ storage pods slung under the wings
+def _vid_warship(s, p, hull, dark, L, W):
+    """Warship line: arrowhead hull with forward-hooking claw wings."""
+    wings = [(1.0, 1.0)] + ([(0.7, 1.45)] if p.get("ridge") else [])
+    for k, (sx, sy) in enumerate(reversed(wings)):
         for sgn in (1, -1):
-            s.poly(Ship.ell(-L * 0.35, sgn * W * 0.75, L * 0.35, W * 0.2), shade(hull, 0.8))
-            s.glow_dot(-L * 0.35, sgn * W * 0.75, 0.7, (255, 120, 90, 220))
-    if p.get("tanks"):  # bio-weapon tanks along the spine
-        for k in range(3):
-            s.poly(Ship.ell(-L * 0.55 + k * L * 0.3, 0, L * 0.11, W * 0.22), shade(hull, 0.85))
-    # swept wings that hook forward at the tips like claws
-    for sgn in (1, -1):
-        s.poly([(L * 0.25, sgn * W * 0.2), (-L * 0.15, sgn * W * 0.95), (L * 0.2, sgn * W * 1.05),
-                (L * 0.05, sgn * W * 1.25), (-L * 0.45, sgn * W * 1.05), (-L * 0.65, sgn * W * 0.35)],
-               shade(hull, 0.92))
-        s.tc_poly([(L * 0.2, sgn * W * 1.05), (L * 0.05, sgn * W * 1.25), (-L * 0.15, sgn * W * 1.12),
-                   (-L * 0.05, sgn * W * 0.95)])
-        s.line([(L * 0.1, sgn * W * 0.3), (-L * 0.3, sgn * W * 0.95)], dark, 0.4)
-        s.glow_dot(L * 0.12, sgn * W * 1.1, 0.7, (255, 150, 60, 230))  # claw-tip disruptor
-    # main hull
+            s.poly([(L * 0.25 * sx, sgn * W * 0.2), (-L * 0.15 * sx, sgn * W * 0.95 * sy),
+                    (L * 0.2 * sx, sgn * W * 1.05 * sy), (L * 0.05 * sx, sgn * W * 1.25 * sy),
+                    (-L * 0.45 * sx, sgn * W * 1.05 * sy), (-L * 0.65 * sx, sgn * W * 0.35)],
+                   shade(hull, 0.92 - 0.1 * (len(wings) - 1 - k)))
+            s.tc_poly([(L * 0.2 * sx, sgn * W * 1.05 * sy), (L * 0.05 * sx, sgn * W * 1.25 * sy),
+                       (-L * 0.15 * sx, sgn * W * 1.12 * sy), (-L * 0.05 * sx, sgn * W * 0.95 * sy)])
+            s.glow_dot(L * 0.12 * sx, sgn * W * 1.1 * sy, 0.7, (255, 150, 60, 230))
     s.poly([(L, 0), (L * 0.35, W * 0.38), (-L * 0.8, W * 0.42), (-L, W * 0.2), (-L, -W * 0.2),
             (-L * 0.8, -W * 0.42), (L * 0.35, -W * 0.38)], hull)
     s.poly([(L * 0.75, 0), (L * 0.25, W * 0.2), (-L * 0.6, W * 0.22), (-L * 0.6, -W * 0.22),
@@ -427,54 +381,199 @@ def draw_vidiian(p):
     if p.get("ridge"):
         s.poly(Ship.box(-L * 0.7, -0.9, L * 0.55, 0.9), shade(hull, 0.8))
     s.line([(L * 0.85, 0), (-L * 0.9, 0)], dark, 0.35)
-    if p.get("medical"):  # Vidiian medical marking: a pale cross with a red core
-        s.poly(Ship.box(-L * 0.3, -W * 0.08, L * 0.1, W * 0.08), hexcol("#e8e6da"))
-        s.poly(Ship.box(-L * 0.18, -W * 0.25, -L * 0.02, W * 0.25), hexcol("#e8e6da"))
-        s.glow_dot(-L * 0.1, 0, 0.6, (255, 90, 80, 240))
     s.glow_dot(L * 0.96, 0, 0.9, (255, 170, 70, 255))
-    s.glow_dot(-L * 0.98, W * 0.12, 0.9, (255, 120, 60, 220))
-    s.glow_dot(-L * 0.98, -W * 0.12, 0.9, (255, 120, 60, 220))
+    for sgn in (1, -1):
+        s.glow_dot(-L * 0.98, sgn * W * 0.12, 0.9, (255, 120, 60, 220))
+
+
+def _vid_harvester(s, p, hull, dark, L, W):
+    """Harvester line: a squat, boxy hull with two grappling pincers and organ pods."""
+    for sgn in (1, -1):  # organ pods
+        s.poly(Ship.ell(-L * 0.45, sgn * W * 0.78, L * 0.32, W * 0.24), shade(hull, 0.8))
+        s.glow_dot(-L * 0.45, sgn * W * 0.78, 0.8, (255, 110, 90, 220))
+    for sgn in (1, -1):  # pincers
+        arm = _curve((L * 0.2, sgn * W * 0.45), (L * 0.95, sgn * W * 1.05), (L * 1.05, sgn * W * 0.12), n=10)
+        s.poly(_tapered(arm, W * 0.32), shade(hull, 0.9), bevel=2)
+        s.tc_poly(_tapered(arm[:4], W * 0.36))
+        s.glow_dot(*arm[-2], 0.6, (255, 160, 80, 230))
+    s.poly([(L * 0.45, -W * 0.35), (L * 0.55, 0), (L * 0.45, W * 0.35), (L * 0.2, W * 0.55), (-L * 0.75, W * 0.55),
+            (-L * 0.9, W * 0.3), (-L * 0.9, -W * 0.3), (-L * 0.75, -W * 0.55), (L * 0.2, -W * 0.55)], hull)
     for k in range(3):
-        s.glow_dot(L * 0.1 - k * 2, W * 0.3, 0.3, (255, 220, 160, 150))
+        x = -L * 0.6 + k * L * 0.32
+        s.poly(Ship.box(x, -W * 0.4, x + L * 0.24, W * 0.4), shade(hull, 1.1 - 0.05 * k), bevel=1.5)
+    s.glow_dot(L * 0.5, 0, 1.3, (110, 190, 255, 240))  # tractor emitter between the pincers
+    for sgn in (1, -1):
+        s.glow_dot(-L * 0.92, sgn * W * 0.2, 0.9, (255, 120, 60, 220))
+
+
+def _vid_scout(s, p, hull, dark, L, W):
+    """Scout line: a thin needle with a delta of rear fins."""
+    for sgn in (1, -1):
+        s.poly([(-L * 0.1, sgn * W * 0.15), (-L * 0.8, sgn * W), (-L * 0.95, sgn * W * 0.9),
+                (-L * 0.85, sgn * W * 0.15)], shade(hull, 0.9))
+        s.tc_poly([(-L * 0.62, sgn * W * 0.72), (-L * 0.8, sgn * W), (-L * 0.95, sgn * W * 0.9),
+                   (-L * 0.8, sgn * W * 0.62)])
+        s.glow_dot(-L * 0.88, sgn * W * 0.9, 0.5, (255, 150, 60, 220))
+    s.poly([(L * 1.1, 0), (L * 0.3, W * 0.2), (-L * 0.9, W * 0.22), (-L, 0), (-L * 0.9, -W * 0.22),
+            (L * 0.3, -W * 0.2)], hull)
+    s.poly(Ship.ell(L * 0.35, 0, L * 0.22, W * 0.12), hexcol("#c9d2c0"))  # cockpit
+    s.glow_dot(-L, 0, 1.1, (255, 150, 70, 240))
+
+
+def _vid_bioweapon(s, p, hull, dark, L, W):
+    """Bio-weapon line: a gun-barrel spine flanked by glowing Phage tanks."""
+    tank = hexcol("#8a9a3a")
+    for sgn in (1, -1):
+        s.poly([(-L * 0.4, sgn * W * 0.2), (-L * 0.9, sgn * W * 0.65), (-L, sgn * W * 0.55),
+                (-L * 0.8, sgn * W * 0.2)], shade(hull, 0.85))
+    s.poly(Ship.box(-L * 0.9, -W * 0.22, L * 0.6, W * 0.22), hull)
+    s.poly(Ship.box(L * 0.55, -W * 0.12, L * 1.1, W * 0.12), shade(hull, 0.75))  # launcher barrel
+    n = 2 if L < 14 else 3
+    for k in range(n):
+        x = -L * 0.5 + k * L * 0.45
+        for sgn in (1, -1):
+            s.poly(Ship.ell(x, sgn * W * 0.5, L * 0.18, W * 0.26), tank, bevel=2.5)
+            s.glow_dot(x, sgn * W * 0.5, 1.0, (210, 255, 80, 200))
+            s.tc_poly(Ship.box(x - L * 0.04, sgn * W * 0.22, x + L * 0.04, sgn * W * 0.3))
+    s.glow_dot(L * 1.1, 0, 1.0, (210, 255, 80, 255))
+    s.glow_dot(-L * 0.95, 0, 0.9, (255, 120, 60, 220))
+
+
+def _vid_medical(s, p, hull, dark, L, W):
+    """Medical line: a rounded ovoid hull with engine pods and a pale cross."""
+    for sgn in (1, -1):
+        s.poly(Ship.ell(-L * 0.6, sgn * W * 0.75, L * 0.35, W * 0.18), shade(hull, 0.85))
+        s.glow_dot(-L * 0.93, sgn * W * 0.75, 0.8, (255, 120, 60, 220))
+        s.tc_poly(Ship.ell(-L * 0.45, sgn * W * 0.75, L * 0.12, W * 0.16))
+    s.poly(Ship.ell(0, 0, L * 0.85, W * 0.65), hull, bevel=3)
+    s.poly(Ship.ell(L * 0.05, 0, L * 0.6, W * 0.45), shade(hull, 1.1), bevel=3)
+    cross = hexcol("#ecebe2")
+    s.poly(Ship.box(-L * 0.3, -W * 0.09, L * 0.3, W * 0.09), cross)
+    s.poly(Ship.box(-L * 0.08, -W * 0.32, L * 0.08, W * 0.32), cross)
+    s.glow_dot(0, 0, 0.8, (255, 90, 80, 240))
+    s.glow_dot(L * 0.82, 0, 0.8, (255, 200, 150, 230))
+
+
+VIDIIAN_FORMS = {"warship": _vid_warship, "harvester": _vid_harvester, "scout": _vid_scout,
+                 "bioweapon": _vid_bioweapon, "medical": _vid_medical}
+
+
+def draw_vidiian(p):
+    """Vidiian ships: angular, olive-brown hulls with amber engines. Each ship line has its own form."""
+    s = Ship(tilt=p.get("tilt", 16), scale=p.get("scale", 1.0), cx=p.get("cx", 36))
+    hull = hexcol(p.get("hull", "#626b52"))
+    VIDIIAN_FORMS[p.get("form", "warship")](s, p, hull, shade(hull, 0.55), p.get("length", 14), p.get("width", 9))
     return s.render()
 
 
-def draw_bioship(p):
-    """Species 8472 bioship: an organic body with three forward-hooking prongs and a glowing bio-energy core."""
-    s = Ship(tilt=p.get("tilt", 16), scale=p.get("scale", 1.0), cx=p.get("cx", 36))
-    hull = hexcol(p.get("hull", "#c4ae84"))
-    dark = shade(hull, 0.6)
-    glow = p.get("glow", (255, 200, 70, 245))
-    L = p.get("length", 13)
-    W = p.get("width", 10)
-    cl = p.get("center", 1.0)  # length of the central prong, relative
-    # body: a lumpy, ribbed teardrop trailing behind the prongs
-    body = [(-L * 0.05 + L * 0.45 * math.cos(a), W * 0.42 * math.sin(a) * (1 + 0.08 * math.sin(5 * a)))
+def _bio_body(s, hull, L, W, x=-0.05, rx=0.45, ry=0.42):
+    body = [(L * x + L * rx * math.cos(a), W * ry * math.sin(a) * (1 + 0.08 * math.sin(5 * a)))
             for a in [i * 2 * math.pi / 40 for i in range(40)]]
     s.poly(body, hull, bevel=3)
-    if p.get("pod"):  # spawning pod: swollen sacs on the flanks
+
+
+def _bio_core(s, x, r, glow):
+    s.glow_dot(x, 0, r, glow)
+    s.glow_dot(x, 0, r * 0.45, (255, 255, 220, 255))
+
+
+def _bio_prongs(s, p, hull, dark, L, W, glow):
+    """Frontline: the classic three-pronged bioship (five prongs on the Array)."""
+    _bio_body(s, hull, L, W)
+    sides = [(1.0, 1.0)] + ([(0.75, 1.5)] if p.get("prongs", 3) >= 5 else [])
+    for reach, spread in sides:
         for sgn in (1, -1):
-            s.poly(Ship.ell(-L * 0.45, sgn * W * 0.42, L * 0.28, W * 0.24), shade(hull, 1.08), bevel=3)
-            s.glow_dot(-L * 0.45, sgn * W * 0.42, 1.0, (255, 230, 150, 160))
-    # prongs: two side claws curving forward and a straight central spike
-    for sgn in (1, -1):
-        path = _curve((-L * 0.15, sgn * W * 0.25), (L * 0.05, sgn * W * 1.15), (L * 0.85, sgn * W * 0.55))
-        s.poly(_tapered(path, W * 0.32), shade(hull, 0.95), bevel=2.5)
-        s.line(path[1:-3], dark, 0.35)
-        s.tc_poly(_tapered(path[1:5], W * 0.22))
-        s.glow_dot(*path[-2], 0.7, glow)
-    spike = _curve((-L * 0.05, 0), (L * 0.5 * cl, 0), (L * 0.95 * cl, 0), n=8)
+            path = _curve((-L * 0.15, sgn * W * 0.25), (L * 0.05 * reach, sgn * W * 1.15 * spread),
+                          (L * 0.85 * reach, sgn * W * 0.55 * spread))
+            s.poly(_tapered(path, W * 0.32), shade(hull, 0.95), bevel=2.5)
+            s.line(path[1:-3], dark, 0.35)
+            s.tc_poly(_tapered(path[1:5], W * 0.22))
+            s.glow_dot(*path[-2], 0.7, glow)
+    spike = _curve((-L * 0.05, 0), (L * 0.5, 0), (L * 0.95, 0), n=8)
     s.poly(_tapered(spike, W * 0.3), shade(hull, 1.05), bevel=2.5)
-    s.line(spike[1:-2], dark, 0.3)
     s.glow_dot(*spike[-2], 0.8, glow)
-    # ribs on the body
     for k in range(4):
         x = -L * 0.65 + k * L * 0.13
         s.line([(x, -W * 0.3), (x + 0.8, 0), (x, W * 0.3)], dark, 0.3)
-    # bio-energy core
-    core = p.get("core", 1.8)
-    s.glow_dot(-L * 0.1, 0, core, glow)
-    s.glow_dot(-L * 0.1, 0, core * 0.45, (255, 255, 220, 255))
+    if p.get("crest"):  # the hero's ship: a raised dorsal crest
+        s.poly(_tapered(_curve((-L * 0.55, 0), (-L * 0.2, W * 0.15), (L * 0.3, 0), n=8), W * 0.22),
+               shade(hull, 1.15), bevel=2)
+    _bio_core(s, -L * 0.1, p.get("core", 1.8), glow)
+
+
+def _bio_scout(s, p, hull, dark, L, W, glow):
+    """Scout: a sleek dart with long trailing tendrils and no forward claws."""
+    for sgn in (1, -1):
+        for k, off in enumerate((0.35, 0.6)):
+            path = _curve((-L * 0.3, sgn * W * off * 0.4), (-L * 0.9, sgn * W * off * 1.4),
+                          (-L * 1.5, sgn * W * off * 0.9), n=10)
+            s.poly(_tapered(path, W * 0.18), shade(hull, 0.88 - 0.06 * k), bevel=1.5)
+    s.poly(_tapered(_curve((L * 1.0, 0), (L * 0.2, 0), (-L * 0.8, 0), n=10)[::-1], W * 0.55)[::-1], hull, bevel=2.5)
+    s.poly(Ship.ell(L * 0.1, 0, L * 0.5, W * 0.38), hull, bevel=2.5)
+    s.tc_poly(Ship.ell(-L * 0.25, 0, L * 0.12, W * 0.3))
+    s.line([(L * 0.8, 0), (-L * 0.5, 0)], dark, 0.3)
+    _bio_core(s, L * 0.15, 1.2, glow)
+
+
+def _bio_lancer(s, p, hull, dark, L, W, glow):
+    """Lancer: a long single lance with small fins clustered at the back."""
+    for sgn in (1, -1):
+        fin = _curve((-L * 0.2, sgn * W * 0.2), (-L * 0.5, sgn * W * 1.1), (-L * 0.95, sgn * W * 0.9), n=8)
+        s.poly(_tapered(fin, W * 0.35), shade(hull, 0.9), bevel=2)
+        s.tc_poly(_tapered(fin[:4], W * 0.38))
+    _bio_body(s, hull, L, W, x=-0.35, rx=0.4, ry=0.5)
+    lance = _curve((-L * 0.3, 0), (L * 0.5, 0), (L * 1.35 * p.get("center", 1.0), 0), n=10)
+    s.poly(_tapered(lance, W * 0.38), shade(hull, 1.08), bevel=2.5)
+    for k in range(3):
+        x = L * (0.05 + 0.3 * k)
+        s.glow_dot(x, 0, 0.5, glow)
+    s.glow_dot(*lance[-2], 1.0, glow)
+    _bio_core(s, -L * 0.35, 1.6, glow)
+
+
+def _bio_telepath(s, p, hull, dark, L, W, glow):
+    """Telepath: a round, jellyfish-like dome trailing a ring of tendrils."""
+    for k in range(6):
+        a = math.pi * (0.62 + 0.152 * k)  # tendrils fan out behind
+        y0 = W * 0.4 * math.sin(a)
+        path = _curve((L * 0.45 * math.cos(a), y0), (-L * 0.9, y0 * 1.6 + W * 0.2 * math.sin(k)),
+                      (-L * 1.3, y0 * 1.2), n=10)
+        s.poly(_tapered(path, W * 0.14), shade(hull, 0.85), bevel=1.2)
+    s.poly(Ship.ell(0, 0, L * 0.6, W * 0.62), hull, bevel=4)
+    s.poly(Ship.ell(L * 0.08, 0, L * 0.38, W * 0.4), shade(hull, 1.12), bevel=3)
+    for k in range(8):
+        a = k * 2 * math.pi / 8
+        s.line([(L * 0.15 * math.cos(a), W * 0.15 * math.sin(a)),
+                (L * 0.55 * math.cos(a), W * 0.57 * math.sin(a))], dark, 0.3)
+    s.tc_poly(Ship.ell(0, 0, L * 0.6, W * 0.62, a0=2.4, a1=3.9, n=10) + [(0, 0)])
+    ring = Ship.ell(0, 0, L * 0.5, W * 0.52, n=24)
+    s.glow_line(ring + [ring[0]], glow[:3] + (140,), 0.5)
+    _bio_core(s, L * 0.05, p.get("core", 2.0), glow)
+
+
+def _bio_pod(s, p, hull, dark, L, W, glow):
+    """Spawning pod: a cluster of glowing egg sacs held in a membrane."""
+    eggs = [(L * 0.25, 0, 0.42), (-L * 0.2, W * 0.42, 0.36), (-L * 0.2, -W * 0.42, 0.36), (-L * 0.6, 0, 0.32)]
+    if p.get("big"):
+        eggs += [(L * 0.15, W * 0.62, 0.26), (L * 0.15, -W * 0.62, 0.26)]
+    s.poly(Ship.ell(-L * 0.1, 0, L * 0.75, W * 0.7), shade(hull, 0.75), bevel=2)  # membrane
+    for x, y, r in eggs:
+        s.poly(Ship.ell(x, y, L * r * 0.7, W * r * 0.75), hull, bevel=3)
+        s.glow_dot(x, y, L * r * 0.28, glow[:3] + (150,))
+    s.tc_poly(Ship.ell(-L * 0.6, 0, L * 0.12, W * 0.12))
+    s.glow_dot(L * 0.25, 0, 0.9, (255, 255, 220, 255))
+
+
+BIOSHIP_FORMS = {"prongs": _bio_prongs, "scout": _bio_scout, "lancer": _bio_lancer,
+                 "telepath": _bio_telepath, "pod": _bio_pod}
+
+
+def draw_bioship(p):
+    """Species 8472 bioships: organic hulls with a glowing bio-energy core. Each ship line has its own form."""
+    s = Ship(tilt=p.get("tilt", 16), scale=p.get("scale", 1.0), cx=p.get("cx", 36))
+    hull = hexcol(p.get("hull", "#c4ae84"))
+    BIOSHIP_FORMS[p.get("form", "prongs")](s, p, hull, shade(hull, 0.6), p.get("length", 13), p.get("width", 10),
+                                           p.get("glow", (255, 200, 70, 245)))
     return s.render()
 
 
@@ -648,7 +747,6 @@ def draw_borg(p):
 DRAWERS = {
     "federation": draw_federation,
     "vidiian": draw_vidiian,
-    "romulan": draw_romulan,
     "bioship": draw_bioship,
     "hologram": draw_hologram,
     "borg": draw_borg,
@@ -826,24 +924,88 @@ def terrain_tile(kind, variant):
     if kind in ("castle", "keep"):
         return shipyard_tile(kind, variant)
     if kind == "blackhole":
-        img = base
-        disk = Image.new("RGBA", (SIZE, SIZE), (0, 0, 0, 0))
-        d = ImageDraw.Draw(disk)
-        for k in range(14, 0, -1):
-            t = k / 14
-            col = (255, int(120 + 120 * (1 - t)), int(40 + 140 * (1 - t)), int(255 * (1 - t * 0.7)))
-            d.ellipse([36 - 30 * t, 36 - 10 * t, 36 + 30 * t, 36 + 10 * t], outline=col, width=2)
-        disk = disk.filter(ImageFilter.GaussianBlur(1.2))
-        img = add_light(img, disk, 1.0)
-        d = ImageDraw.Draw(img)
-        d.ellipse([28, 28, 44, 44], fill=(0, 0, 0, 255))
-        ring = Image.new("RGBA", (SIZE, SIZE), (0, 0, 0, 0))
-        ImageDraw.Draw(ring).ellipse([27, 27, 45, 45], outline=(255, 220, 150, 255), width=1)
-        img = add_light(img, ring.filter(ImageFilter.GaussianBlur(0.7)), 1.0)
-        return finish_hex(img)
+        return finish_hex(base)  # the black hole itself is the big animated overlay from blackhole_glow()
     if kind == "star":
         return finish_hex(base)  # the star itself is the soft overlay from star_glow()
+    if kind == "wormhole":
+        return wormhole_tile(0)
+    if kind == "trail":
+        return finish_hex(base)  # the trail itself is drawn by warp_segment() pieces toward its neighbours
     raise ValueError(kind)
+
+
+# ---------------------------------------------------------------------------
+# Warp trails: very faint blue streaks joining trail hexes, shipyards and planets (like Wesnoth's roads, the
+# map engine adds one segment per connected neighbour, so the trail reads as a continuous line)
+# ---------------------------------------------------------------------------
+
+WARP_EDGES = {"n": (36, 0), "ne": (63, 18), "se": (63, 54), "s": (36, 72), "sw": (9, 54), "nw": (9, 18)}
+WARP_COL = (130, 180, 255)
+
+
+def warp_segment(direction, alpha=1.0):
+    """Half a trail: from the hex centre to the middle of the edge facing `direction` (72x72, transparent)."""
+    k = SS
+    img = Image.new("RGBA", (SIZE * k, SIZE * k), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    (x0, y0), (x1, y1) = (36, 36), WARP_EDGES[direction]
+    d.line([(x0 * k, y0 * k), (x1 * k, y1 * k)], fill=WARP_COL + (int(34 * alpha),), width=int(5 * k))
+    # a faint dashed core, like streaks left by passing warp fields
+    steps = 6
+    for i in range(steps):
+        if i % 2:
+            continue
+        a, b = i / steps, (i + 1) / steps
+        d.line([((x0 + (x1 - x0) * a) * k, (y0 + (y1 - y0) * a) * k),
+                ((x0 + (x1 - x0) * b) * k, (y0 + (y1 - y0) * b) * k)],
+               fill=(200, 225, 255, int(52 * alpha)), width=int(1.4 * k))
+    img = img.resize((SIZE, SIZE), Image.LANCZOS)
+    return img.filter(ImageFilter.GaussianBlur(0.6))
+
+
+def trail_icon():
+    """Help/editor icon: a straight trail through a hex, a little brighter than on the map so it reads."""
+    img = starfield(random.Random(zlib.crc32(b"trail-icon")))
+    for direction in ("n", "s"):
+        seg = warp_segment(direction, alpha=2.2)
+        img = Image.alpha_composite(img, seg)
+    return finish_hex(img)
+
+
+# ---------------------------------------------------------------------------
+# Wormhole: a turning vortex of blue-violet light with a bright, white-hot throat
+# ---------------------------------------------------------------------------
+
+WORMHOLE_FRAMES = 32  # one full turn of the spiral pattern
+WORMHOLE_FRAME_MS = 90
+
+
+def wormhole_tile(frame):
+    base = starfield(random.Random(zlib.crc32(b"wormhole-stars")))
+    n = SIZE * SS
+    yy, xx = np.mgrid[0:n, 0:n].astype(np.float32) / SS + 0.5 / SS
+    dx, dy = xx - 36, (yy - 36) * 1.25  # seen slightly from the side, like the black hole's disk
+    r = np.hypot(dx, dy) + 1e-3
+    theta = np.arctan2(dy, dx)
+    phase = 2 * np.pi * frame / WORMHOLE_FRAMES
+    # three spiral arms winding in towards the throat, turning over the animation
+    arms = 0.5 + 0.5 * np.cos(3 * theta + 7.0 * np.log(r / 4.0) - phase * 3)
+    reach = np.clip(1 - (r - 6) / 22.0, 0, 1) ** 1.4  # fades out well inside the hex
+    swirl = arms ** 2.2 * reach * np.clip(r / 5.0, 0, 1)
+    t = np.clip(r / 24.0, 0, 1)
+    col = (np.array([150, 200, 255], np.float32) * (1 - t)[..., None] +
+           np.array([150, 70, 220], np.float32) * t[..., None])
+    haze = reach * 0.35
+    a = np.clip(swirl * 0.95 + haze, 0, 1)
+    throat = np.exp(-(r / 4.5) ** 2)  # bright white-blue throat in the middle
+    rgb = col * (1 - throat[..., None]) + np.array([235, 245, 255], np.float32) * throat[..., None]
+    a = np.maximum(a, throat)
+    pulse = 0.9 + 0.1 * np.sin(phase * 2)
+    layer = np.dstack([np.clip(rgb, 0, 255), np.clip(a * 255 * pulse, 0, 255)]).astype(np.uint8)
+    vortex = Image.fromarray(layer, "RGBA").resize((SIZE, SIZE), Image.LANCZOS)
+    img = add_light(base, vortex.filter(ImageFilter.GaussianBlur(1.6)), 0.6)
+    img = Image.alpha_composite(img, vortex)
+    return finish_hex(img)
 
 
 # ---------------------------------------------------------------------------
@@ -1166,7 +1328,7 @@ def shipyard_tile(kind, frame):
 
 
 # Even base haze under each cloud terrain, so neighbouring cloud hexes join up.
-HAZE = {"nebula": (120, 60, 170, 120), "ion": (40, 80, 170, 120), "plasma": (150, 60, 20, 120),
+HAZE = {"nebula": (120, 60, 170, 120), "ion": (26, 60, 84, 160), "plasma": (150, 60, 20, 120),
         "dust": (95, 82, 68, 140)}
 
 
@@ -1186,14 +1348,62 @@ def _hex_sdf(size, reach_px=0.0):
     return np.maximum(y - 36, x * 0.894 + y * 0.447 - 32.2)
 
 
+def _ion_storm(rnd):
+    """Ion storm: a dark, turbulent storm. Wind-stretched bands swirl across the hex in steel blue and teal,
+    threaded with thin glowing cyan filaments of charge (the lightning is animated separately)."""
+    n = BLOB
+    yy, xx = np.mgrid[0:n, 0:n].astype(np.float32)
+    # bands: noise stretched 3x along the wind, then swirled by a slow sine warp
+    stretched = noise_field(rnd, n, 12, 3).resize((n * 3, n), Image.BICUBIC)
+    st = np.asarray(stretched, np.float32) / 255.0
+    warp = 7 * np.sin(xx / 17.0 + rnd.uniform(0, 6)) + 4 * np.sin(yy / 11.0 + rnd.uniform(0, 6))
+    sx = np.clip((xx * 1.0 + n).astype(int), 0, n * 3 - 1)
+    sy = np.clip((yy + warp).astype(int), 0, n - 1)
+    bands = st[sy, sx]
+    turb = np.asarray(noise_field(rnd, n, 20, 3), np.float32) / 255.0
+    body = np.clip((turb - 0.3) / 0.5, 0, 1)
+    dark = np.array([26, 58, 82], np.float32)
+    steel = np.array([64, 128, 168], np.float32)
+    teal = np.array([50, 165, 175], np.float32)
+    b = np.clip((bands - 0.42) / 0.3, 0, 1)[..., None]
+    rgb = dark * (1 - b) + steel * b
+    rgb = rgb * (1 - 0.35 * body[..., None]) + teal * 0.35 * body[..., None] * b
+    # charged filaments: thin lines along the band contours
+    fil = np.clip(1 - np.abs(bands - 0.55) / 0.018, 0, 1) * (turb > 0.45)
+    fil_img = Image.fromarray((fil * 255).astype(np.uint8), "L")
+    halo = np.asarray(fil_img.filter(ImageFilter.GaussianBlur(2.2)), np.float32) / 255.0
+    rgb = rgb + np.array([60, 200, 230], np.float32) * halo[..., None] * 0.9
+    rgb = rgb * (1 - fil[..., None]) + np.array([185, 250, 255], np.float32) * fil[..., None]
+    alpha = np.clip(0.72 + 0.38 * b[..., 0] + 0.3 * body, 0, 1) * 240
+    alpha = np.maximum(alpha, fil * 255)
+    out = np.dstack([np.clip(rgb, 0, 255), alpha]).astype(np.uint8)
+    return Image.fromarray(out, "RGBA")
+
+
+def _nebula_stars(img, rnd, count=7):
+    """Young stars glowing inside the nebula gas."""
+    glow = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    gd = ImageDraw.Draw(glow)
+    core = ImageDraw.Draw(img)
+    for _ in range(count):
+        x, y = rnd.uniform(40, BLOB - 40), rnd.uniform(40, BLOB - 40)
+        r = rnd.uniform(2.5, 5)
+        gd.ellipse([x - r * 2.2, y - r * 2.2, x + r * 2.2, y + r * 2.2], fill=(255, 190, 245, 110))
+        core.ellipse([x - 0.9, y - 0.9, x + 0.9, y + 0.9], fill=(255, 245, 255, 255))
+    return add_light(img, glow.filter(ImageFilter.GaussianBlur(3)), 1.0)
+
+
 def cloud_blob(kind, variant, reach=18.0):
     """A soft cloud centred on a hex: dense inside, ~75% at the hex edge, gone `reach` px beyond it."""
     rnd = random.Random(zlib.crc32(f"{kind}-blob-{variant}".encode()))
     img = Image.new("RGBA", (BLOB, BLOB), HAZE[kind])
+    layers = []
     if kind == "nebula":
-        layers = [(NEBULA_TINTS[variant % 3], 0.85, 22), ((240, 170, 255, 255), 0.45, 12)]
+        # luminous, soft and wispy: violet gas with bright pink-white wisps
+        layers = [(NEBULA_TINTS[variant % 3], 0.85, 24), ((235, 140, 230, 255), 0.5, 14),
+                  ((255, 215, 250, 255), 0.22, 8)]
     elif kind == "ion":
-        layers = [((60, 120, 230, 255), 0.85, 20), ((150, 210, 255, 255), 0.35, 10)]
+        img = Image.alpha_composite(img, _ion_storm(rnd))
     elif kind == "plasma":
         layers = [((220, 90, 30, 255), 0.8, 18), ((255, 200, 80, 255), 0.4, 9)]
     else:  # dust: thick, matte, brownish-grey
@@ -1201,6 +1411,8 @@ def cloud_blob(kind, variant, reach=18.0):
         layers = [(tints[variant % 3], 0.9, 20), ((165, 145, 120, 255), 0.5, 10), ((60, 50, 42, 255), 0.4, 14)]
     for col, density, scale in layers:
         img = Image.alpha_composite(img, cloud_layer(rnd, col, density, scale, size=BLOB, edge=1.0))
+    if kind == "nebula":
+        img = _nebula_stars(img, rnd)
     if kind == "dust":
         # fine grit catching the starlight
         d = ImageDraw.Draw(img)
@@ -1243,6 +1455,77 @@ def star_glow(disc_r=14.0):
     alpha = np.maximum(corona, disc_a)
     out = np.dstack([np.clip(rgb, 0, 255), alpha * 255])
     return Image.fromarray(out.astype(np.uint8), "RGBA")
+
+
+# ---- black hole: a large animated overlay spilling well over the neighbouring hexes ----
+
+BH_SIZE = 216  # reaches across the neighbouring hexes and into the next ring
+BH_FRAMES = 36  # one full turn of the accretion disk
+BH_FRAME_MS = 110
+_BH_TEX = {}
+
+
+def blackhole_glow(frame):
+    """Accretion disk (tilted, turning, brighter on its approaching side), the far side of the disk lensed into
+    an arc over and under the hole, a thin photon ring, and a black event horizon with the near side of the
+    disk passing in front of it."""
+    k = 2  # supersampling
+    n = BH_SIZE * k
+    c = n / 2
+    yy, xx = np.mgrid[0:n, 0:n].astype(np.float32) + 0.5
+    dx, dy = (xx - c) / k, (yy - c) / k
+    if "tex" not in _BH_TEX:
+        _BH_TEX["tex"] = periodic_noise(359, 256, 5)
+    tex = _BH_TEX["tex"]
+    # disk, seen nearly edge-on
+    ey = dy / 0.36
+    rd = np.hypot(dx, ey)
+    ang = np.arctan2(ey, dx)
+    r_in, r_out = 22.0, 104.0
+    t = np.clip((rd - r_in) / (r_out - r_in), 0, 1)
+    inside = (rd > r_in) & (rd < r_out)
+    u = ((ang / (2 * np.pi) + frame / BH_FRAMES) * 256).astype(int) % 256
+    v = (np.log(np.maximum(rd, 1)) * 46).astype(int) % 256
+    streaks = 0.45 + 0.55 * tex[v, u]
+    doppler = 1.0 - 0.35 * np.cos(ang)  # the side turning towards us is brighter
+    disk_i = np.clip(1.7 * (1 - t) ** 1.1 * np.clip((rd - r_in) / 3.0, 0, 1) * streaks * doppler, 0, 1) * inside
+    hot, warm, cool = (np.array(c_, np.float32) for c_ in ((255, 246, 222), (255, 150, 55), (150, 40, 22)))
+    tc = t[..., None]
+    disk_rgb = np.where(tc < 0.35, hot + (warm - hot) * (tc / 0.35), warm + (cool - warm) * ((tc - 0.35) / 0.65))
+    # far side of the disk bent over the hole by gravity, and the photon ring
+    rl = np.hypot(dx, dy)
+    pole = np.abs(np.sin(np.arctan2(dy, dx)))
+    arc = np.exp(-((rl - 24) / 6.5) ** 2) * (0.45 + 0.55 * pole)
+    arc *= 0.8 + 0.2 * tex[(rl * 6).astype(int) % 256, ((np.arctan2(dy, dx) / (2 * np.pi) + frame / BH_FRAMES) * 256).astype(int) % 256]
+    ring = np.exp(-((rl - 17.2) / 1.0) ** 2)
+    horizon = np.clip(16.2 - rl, 0, 1)
+    glow = np.exp(-np.maximum(rl - 17, 0) / 34.0) * 0.3  # faint warm haze around it all
+    out_rgb = np.zeros((n, n, 3), np.float32)
+    out_a = np.zeros((n, n), np.float32)
+
+    def over(rgb, a):
+        nonlocal out_rgb, out_a
+        a = np.clip(a, 0, 1)
+        out_rgb = rgb * a[..., None] + out_rgb * (1 - a[..., None])
+        out_a = a + out_a * (1 - a)
+
+    back = disk_i * (dy < 0)
+    front = disk_i * (dy >= 0)
+    over(np.broadcast_to(np.array([255, 120, 60], np.float32), (n, n, 3)), glow)
+    over(disk_rgb, back)
+    over(np.broadcast_to(hot, (n, n, 3)) * 0.6 + warm * 0.4, arc)
+    over(np.broadcast_to(np.array([255, 250, 235], np.float32), (n, n, 3)), ring)
+    over(np.zeros((n, n, 3), np.float32), horizon)
+    over(disk_rgb, front)
+    img = Image.fromarray(np.dstack([np.clip(out_rgb, 0, 255), out_a * 255]).astype(np.uint8), "RGBA")
+    return img.resize((BH_SIZE, BH_SIZE), Image.LANCZOS)
+
+
+def blackhole_icon():
+    """Help/editor icon: the whole black hole, shrunk to fit one hex."""
+    img = starfield(random.Random(zlib.crc32(b"blackhole-icon")))
+    glow = blackhole_glow(0).resize((SIZE, SIZE), Image.LANCZOS)
+    return finish_hex(Image.alpha_composite(img, glow))
 
 
 def star_icon():
@@ -1339,12 +1622,12 @@ def ion_bolt_frame(variant, frame):
         flash = Image.new("RGBA", (SIZE, SIZE), (0, 0, 0, 0))
         mx = sum(p[0] for p in pts) / len(pts)
         my = sum(p[1] for p in pts) / len(pts)
-        ImageDraw.Draw(flash).ellipse([mx - 20, my - 20, mx + 20, my + 20], fill=(120, 170, 255, int(90 * strength)))
+        ImageDraw.Draw(flash).ellipse([mx - 20, my - 20, mx + 20, my + 20], fill=(110, 220, 255, int(90 * strength)))
         img = Image.alpha_composite(img, flash.filter(ImageFilter.GaussianBlur(8)))
         glow = Image.new("RGBA", (SIZE, SIZE), (0, 0, 0, 0))
         gd = ImageDraw.Draw(glow)
         for path in [pts] + ([branch] if branch else []):
-            gd.line(path, fill=(130, 190, 255, int(230 * strength)), width=3)
+            gd.line(path, fill=(120, 225, 255, int(230 * strength)), width=3)
         img = Image.alpha_composite(img, glow.filter(ImageFilter.GaussianBlur(1.4)))
         d = ImageDraw.Draw(img)
         d.line(pts, fill=(235, 245, 255, int(255 * strength)), width=1)
@@ -1536,8 +1819,11 @@ def attack_icon(kind, col):
     return img
 
 
+TOD_W = 110  # fits the LCARS theme's time-of-day box
+
+
 def tod_image(sky, sun, label_glow, flare=0.0):
-    w, h = 125, 39
+    w, h = TOD_W, 39
     img = Image.new("RGBA", (w, h), hexcol(sky[0]))
     d = ImageDraw.Draw(img)
     top, bot = hexcol(sky[0]), hexcol(sky[1])
@@ -1549,6 +1835,7 @@ def tod_image(sky, sun, label_glow, flare=0.0):
         d.point((rnd.uniform(0, w), rnd.uniform(0, h)), fill=(255, 255, 255, rnd.randint(60, 220)))
     if sun:
         x, y, r, col = sun
+        x = x * w / 125  # positions were laid out on the original 125px-wide image
         glow = Image.new("RGBA", (w, h), (0, 0, 0, 0))
         g = ImageDraw.Draw(glow)
         for k in range(10, 0, -1):
@@ -1562,5 +1849,5 @@ def tod_image(sky, sun, label_glow, flare=0.0):
         img = Image.alpha_composite(img, n)
     d = ImageDraw.Draw(img)
     # planet horizon
-    d.ellipse([-30, 30, 155, 120], fill=(12, 16, 28, 255), outline=(90, 140, 220, 255))
+    d.ellipse([-30, 30, w + 30, 120], fill=(12, 16, 28, 255), outline=(90, 140, 220, 255))
     return img

@@ -18,8 +18,29 @@ LILAC = (204, 153, 204, 255)
 PURPLE = (153, 153, 255, 255)
 RED = (204, 102, 102, 255)
 GOLD = (255, 204, 102, 255)
-# the sidebar column, top to bottom within one tile; drawn identically in the minimap frame
-COLUMN = [(ORANGE, 46), (PEACH, 22), (LILAC, 58), (TAN, 14), (PURPLE, 34)]
+BLUE = (102, 136, 204, 255)
+# the sidebar column, top to bottom within one tile; drawn identically in the minimap frame.
+# A long, irregular pattern so the repeat is hard to spot.
+# Muted palette: one frame orange plus two quiet accents.
+FRAME = (204, 112, 20, 255)
+SAND = (178, 146, 110, 255)
+DUSK = (120, 104, 132, 255)
+# The sidebar column, as (y0, y1, colour) in screen pixels from the top of the sidebar. The tile is taller
+# than any screen, so the pattern never repeats. It is frame orange where it meets the minimap frame above
+# (which ends at y 255, or 182 in the small layouts) and the bottom elbow below (always lower than y 560),
+# so those joins need no gap; the two accents sit in between, separated by gaps because their colours differ.
+COLUMN_SEGS = [(0, 330, FRAME), (333, 367, SAND), (370, 430, DUSK), (433, 2400, FRAME)]
+COLUMN_H = 2400
+# The top frame (rail, MENU/ACTIONS tabs, top-right elbow, minimap header) is one colour: a deeper
+# orange, so the engine's pale button text stays readable on the tabs.
+MENU_TAB = ACTIONS_TAB = FRAME
+# The top bar's rail: one segment under each readout (the theme's fixed x ranges: turn, dilithium, planets,
+# ships, upkeep, income, battery, clock), then a long bar with a few breaks. The tile is wide enough for any
+# screen, so the pattern never repeats.
+RAIL_SEGS = [(2, 2560, FRAME)]  # one continuous bar under the whole top bar
+RAIL_Y, RAIL_H = 21, 6
+TOP_W = 2560
+SIDE_W = 182  # the sidebar's width in every layout (1024 - 842)
 COLUMN_W = 12
 GAP = 3
 
@@ -29,7 +50,9 @@ def _ss(size):
 
 
 def _down(img, size):
-    return img.resize(size, Image.LANCZOS)
+    # box filter: an exact average of the supersampled pixels, so flat LCARS shapes get clean edges
+    # (Lanczos rings at hard edges, leaving faint dark seams where pieces meet)
+    return img.resize(size, Image.BOX)
 
 
 def pill(d, box, r, fill):
@@ -37,100 +60,138 @@ def pill(d, box, r, fill):
     d.rounded_rectangle(box, radius=min(r, (y1 - y0) / 2, (x1 - x0) / 2), fill=fill)
 
 
-def column(d, x0, y0, y1, offset=0):
-    """Segmented LCARS column from y0 to y1 (supersampled coords), pattern phase `offset` (px)."""
-    period = sum(h + GAP for _, h in COLUMN)
-    y = y0 - (offset % period) * SS
-    i = 0
-    while y < y1:
-        col, h = COLUMN[i % len(COLUMN)]
-        top, bot = max(y, y0), min(y + h * SS, y1)
+def column(d, x0, y0, y1):
+    """The LCARS column from y0 to y1 (supersampled coords, measured from the top of the sidebar)."""
+    for top, bot, col in COLUMN_SEGS:
+        top, bot = max(top * SS, y0), min(bot * SS, y1)
         if bot > top:
             d.rectangle([x0, top, x0 + COLUMN_W * SS - 1, bot - 1], fill=col)
-        y += (h + GAP) * SS
-        i += 1
 
 
 def top_tile():
-    """Top bar: near-black with an orange LCARS rail along the bottom (tiles horizontally)."""
-    img = Image.new("RGBA", (16, 27), BG)
+    """Top bar: near-black with a segmented LCARS rail along the bottom (tiles horizontally)."""
+    img = Image.new("RGBA", (TOP_W * SS, 27 * SS), BG)
     d = ImageDraw.Draw(img)
-    d.rectangle([0, 23, 15, 26], fill=ORANGE)
-    return img
+    for i, (x0, x1, col) in enumerate(RAIL_SEGS):
+        box = [x0 * SS, RAIL_Y * SS, x1 * SS - 1, (RAIL_Y + RAIL_H) * SS - 1]
+        if i == 0:  # the rail starts under the MENU tab: round its outer bottom corner
+            d.rounded_rectangle(box, radius=RAIL_H * SS, fill=col, corners=(False, False, False, True))
+        else:
+            d.rectangle(box, fill=col)
+    return _down(img, (TOP_W, 27))
 
 
 def sidebar_tile():
-    period = sum(h + GAP for _, h in COLUMN)
-    img = Image.new("RGBA", (181 * SS, period * SS), BG)
-    column(ImageDraw.Draw(img), 0, 0, period * SS)
-    return _down(img, (181, period))
+    img = Image.new("RGBA", (SIDE_W * SS, COLUMN_H * SS), BG)
+    column(ImageDraw.Draw(img), 0, 0, COLUMN_H * SS)
+    return _down(img, (SIDE_W, COLUMN_H))
 
 
 def elbow():
-    """The elbow joining the top bar's rail to the sidebar column (64x48; column starts at x=46)."""
+    """The elbow joining the top bar's rail to the sidebar column (64x48; column starts at x=46).
+    A tall block rises out of the rail and turns down into the column, with rounded inner corners on
+    both sides: where the rail meets the block, and where the block meets the column."""
     W, H, cx = 64, 48, 46
     img = _ss((W, H))
     d = ImageDraw.Draw(img)
     s = SS
-    # horizontal arm: full bar height over the last part of the top bar, rounded outer corner
-    d.rounded_rectangle([8 * s, 0, (cx + COLUMN_W) * s, 27 * s + 8 * s], radius=18 * s, fill=ORANGE)
-    d.rectangle([8 * s, 0, (cx + COLUMN_W) * s - 18 * s, 27 * s], fill=ORANGE)
-    d.rectangle([8 * s, 10 * s, (cx + COLUMN_W) * s, 27 * s], fill=ORANGE)
-    # the vertical column continuing down from the elbow
-    d.rectangle([cx * s, 18 * s, (cx + COLUMN_W) * s - 1, H * s], fill=ORANGE)
-    # concave inner fillet between arm and column
-    fr = 9 * s
-    d.rectangle([(cx - fr // s) * s, 27 * s, cx * s, 27 * s + fr], fill=ORANGE)
-    # clear under the arm, then cut the fillet's curve (transparent, so the map shows through)
-    d.rectangle([0, 27 * s + 1, (cx * s) - fr, H * s], fill=(0, 0, 0, 0))
-    d.rectangle([(cx * s) - fr, 27 * s + fr, cx * s - 1, H * s], fill=(0, 0, 0, 0))
-    d.ellipse([(cx * s) - 2 * fr, 27 * s, cx * s, 27 * s + 2 * fr], fill=(0, 0, 0, 0))
-    # the arm's square left end, separated from the rail by a black gap
-    d.rectangle([0, 0, 8 * s - 1, 27 * s], fill=(0, 0, 0, 0))
-    d.rectangle([4 * s, 23 * s, 6 * s, 27 * s - 1], fill=ORANGE)
-    # black gap where the column's first segment begins
-    d.rectangle([cx * s, (H - 3) * s, (cx + COLUMN_W) * s, H * s], fill=BG)
+    x0, x1 = 16 * s, (cx + COLUMN_W) * s  # the block spans x0..x1; the top bar's rail runs into it from the left
+    clear = (0, 0, 0, 0)
+    d.rectangle([x0, 0, x1 - 1, 27 * s], fill=FRAME)  # flat top: it runs into the minimap's header bar
+    # rounded outer corner where the block's left side meets the top of the screen
+    tr = 8 * s
+    d.rectangle([x0, 0, x0 + tr, tr], fill=BG)
+    d.ellipse([x0, 0, x0 + 2 * tr, 2 * tr], fill=FRAME)
+    d.rectangle([cx * s, 0, x1 - 1, H * s], fill=FRAME)  # the column continuing down
+    # rounded corner where the rail's top edge meets the block (drawn over the top bar's black)
+    r = 10 * s
+    rail_top = RAIL_Y * s
+    d.rectangle([x0 - r, rail_top - r, x0, rail_top], fill=FRAME)
+    d.ellipse([x0 - 2 * r, rail_top - 2 * r, x0, rail_top], fill=BG)
+    d.rectangle([0, rail_top, x0, 27 * s], fill=FRAME)  # the rail itself, so the curve meets it seamlessly
+    # rounded corner where the block's bottom meets the column (cut out, so the map shows through)
+    fr = 12 * s
+    d.rectangle([cx * s - fr, 27 * s, cx * s, 27 * s + fr], fill=FRAME)
+    d.rectangle([0, 27 * s + 1, cx * s - fr, H * s], fill=clear)
+    d.rectangle([cx * s - fr, 27 * s + fr, cx * s - 1, H * s], fill=clear)
+    d.ellipse([cx * s - 2 * fr, 27 * s, cx * s, 27 * s + 2 * fr], fill=clear)
+    d.rectangle([0, 27 * s + 1, x0 - 1, H * s], fill=clear)
+    d.rectangle([0, 0, x0 - r - 1, rail_top - 1], fill=clear)
     return _down(img, (W, H))
 
 
-def minimap_frame(h, map_rect):
-    """Frame behind the minimap: column on the left, lilac rounded border around the map."""
-    W = 181
-    img = Image.new("RGBA", (W * SS, h * SS), BG)
+HEADER_H = 13  # height of the labelled bar above the minimap
+
+
+RIGHT_W = 5  # the frame's bar down the right screen edge
+
+
+def minimap_frame(h, map_rect, foot):
+    """Frame behind the minimap: the column, a labelled header bar, a bar down the right screen edge and a
+    footer bar below the map buttons form one closed LCARS frame. Its outer corners at the screen edge
+    are rounded, and so are its inner corners. `foot` = (y0, y1) of the footer bar."""
+    W = SIDE_W
+    s = SS
+    img = Image.new("RGBA", (W * s, h * s), BG)
     d = ImageDraw.Draw(img)
-    column(d, 0, 0, h * SS, offset=6)
-    x0, y0, x1, y1 = (v * SS for v in map_rect)
-    d.rounded_rectangle([x0 - 3 * SS, y0 - 3 * SS, x1 + 3 * SS, y1 + 3 * SS], radius=8 * SS, outline=LILAC,
-                        width=2 * SS)
-    # small LCARS caps on the frame
-    pill(d, [x1 - 30 * SS, y1 + 5 * SS, x1 + 3 * SS, y1 + 10 * SS], 3 * SS, PEACH)
-    pill(d, [x0 - 3 * SS, y1 + 5 * SS, x0 + 18 * SS, y1 + 10 * SS], 3 * SS, ORANGE)
+    d.rectangle([0, 0, COLUMN_W * s - 1, h * s], fill=BG)
+    # solid frame with rounded outer corners on the right, then the hole for the map and its buttons
+    d.rounded_rectangle([0, 0, W * s - 1, foot[1] * s - 1], radius=12 * s, fill=FRAME,
+                        corners=(False, True, True, False))
+    d.rounded_rectangle([COLUMN_W * s, HEADER_H * s, (W - RIGHT_W) * s - 1, foot[0] * s - 1], radius=6 * s,
+                        fill=BG)
+    d.rectangle([0, 0, COLUMN_W * s - 1, h * s - 1], fill=FRAME)  # the column runs on into the sidebar's, no gap
+    # thin frame around the map itself
+    x0, y0, x1, y1 = (v * s for v in map_rect)
+    d.rectangle([x0 - 1 * s, y0 - 1 * s, x1, y1], outline=(70, 64, 78, 255), width=s)
     return _down(img, (W, h))
 
 
+def bottom_elbow():
+    """The column curving into a bar along the bottom of the sidebar, closing the LCARS frame."""
+    W, H = SIDE_W, 40
+    s = SS
+    img = Image.new("RGBA", (W * s, H * s), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    bar, col, cw = 7, FRAME, COLUMN_W * s
+    d.rectangle([0, 0, cw - 1, H * s], fill=BG)  # hide the tiled column behind this piece
+    # column coming down into a rounded outer corner, a concave fillet, then the bar with a rounded cap
+    d.rounded_rectangle([0, 0, cw + 10 * s, H * s - 1], radius=10 * s, fill=col)
+    d.rectangle([0, 0, cw + 10 * s, (H - 12) * s], fill=col)
+    d.rectangle([cw, 0, cw + 10 * s, (H - bar) * s - 1], fill=(0, 0, 0, 0))
+    r = 6 * s
+    d.rectangle([cw, (H - bar) * s - r, cw + r, (H - bar) * s], fill=col)
+    d.ellipse([cw, (H - bar) * s - 2 * r, cw + 2 * r, (H - bar) * s], fill=(0, 0, 0, 0))
+    pill(d, [cw + 4 * s, (H - bar) * s, (W - 1) * s, H * s - 1], bar * s / 2, col)
+    d.rectangle([cw + 4 * s, (H - bar) * s, (W - 20) * s, H * s - 1], fill=col)
+    return _down(img, (W, H))
+
+
 def box_pieces():
-    """9-slice LCARS status box: lilac 2px frame with rounded corners, dark translucent centre."""
-    S = 3 * SS
-    corner = _ss((3, 3))
-    d = ImageDraw.Draw(corner)
-    d.ellipse([0, 0, 6 * SS - 1, 6 * SS - 1], outline=LILAC, width=2 * SS)
-    tl = _down(corner, (3, 3))
-    out = {
-        "topleft": tl,
-        "topright": tl.transpose(Image.FLIP_LEFT_RIGHT),
-        "botleft": tl.transpose(Image.FLIP_TOP_BOTTOM),
-        "botright": tl.transpose(Image.ROTATE_180),
-    }
-    edge = Image.new("RGBA", (8, 3), (0, 0, 0, 0))
-    ImageDraw.Draw(edge).rectangle([0, 0, 7, 1], fill=LILAC)
-    out["top"] = edge
-    out["bottom"] = edge.transpose(Image.FLIP_TOP_BOTTOM)
-    out["left"] = edge.rotate(90, expand=True).transpose(Image.FLIP_LEFT_RIGHT).resize((3, 8))
-    out["left"] = Image.new("RGBA", (3, 8), (0, 0, 0, 0))
-    ImageDraw.Draw(out["left"]).rectangle([0, 0, 1, 7], fill=LILAC)
-    out["right"] = out["left"].transpose(Image.FLIP_LEFT_RIGHT)
-    out["center"] = Image.new("RGBA", (8, 8), (10, 10, 22, 235))
-    del S
+    """9-slice LCARS readout box: a solid peach bar down the left side (rounded at its ends), a faint
+    lilac rule along the top and bottom, and a dark centre."""
+    dim = (120, 112, 128, 120)
+    centre = (12, 12, 24, 240)
+    out = {}
+    cap = _ss((3, 3))
+    d = ImageDraw.Draw(cap)
+    d.rectangle([0, 0, 3 * SS, 3 * SS], fill=centre)
+    d.pieslice([0, 0, 6 * SS - 1, 6 * SS - 1], 180, 270, fill=SAND)
+    out["topleft"] = _down(cap, (3, 3))
+    out["botleft"] = out["topleft"].transpose(Image.FLIP_TOP_BOTTOM)
+    out["left"] = Image.new("RGBA", (3, 8), SAND)
+    top = Image.new("RGBA", (8, 3), centre)
+    ImageDraw.Draw(top).line([(0, 0), (7, 0)], fill=dim)
+    out["top"] = top
+    out["bottom"] = top.transpose(Image.FLIP_TOP_BOTTOM)
+    right = Image.new("RGBA", (3, 8), centre)
+    ImageDraw.Draw(right).line([(2, 0), (2, 7)], fill=dim)
+    out["right"] = right
+    tr = Image.new("RGBA", (3, 3), centre)
+    ImageDraw.Draw(tr).line([(0, 0), (1, 0), (2, 1), (2, 2)], fill=dim)
+    out["topright"] = tr
+    out["botright"] = tr.transpose(Image.FLIP_TOP_BOTTOM)
+    out["center"] = Image.new("RGBA", (8, 8), centre)
     return out
 
 
@@ -148,6 +209,40 @@ def button(size, fill, cap, round_left=True, round_right=True):
     d.rounded_rectangle([0, 0, capw + r, H * SS - 1], radius=r, fill=cap)
     d.rectangle([capw, 0, capw + r, H * SS - 1], fill=fill)
     d.rectangle([capw, 0, capw + 1.5 * SS, H * SS - 1], fill=BLACK)
+    return _down(img, size)
+
+
+def _ui_font(size):
+    """Wesnoth's own UI font (Lato) when it can be found, so the tab labels match the rest of the interface."""
+    import glob
+    import os
+    from PIL import ImageFont
+    pats = ["~/Library/Application Support/Steam/steamapps/common/wesnoth/**/fonts/Lato-Regular.ttf",
+            "~/.steam/steam/steamapps/common/wesnoth/**/fonts/Lato-Regular.ttf",
+            "/Applications/**/fonts/Lato-Regular.ttf", "/usr/share/wesnoth/fonts/Lato-Regular.ttf",
+            "/usr/share/fonts/**/Lato-Regular.ttf"]
+    for pat in pats:
+        hits = glob.glob(os.path.expanduser(pat), recursive=True)
+        if hits:
+            return ImageFont.truetype(hits[0], size)
+    for f in ("/System/Library/Fonts/Supplemental/Arial.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"):
+        if os.path.exists(f):
+            return ImageFont.truetype(f, size)
+    return ImageFont.load_default()
+
+
+def tab(size, fill, label):
+    """A top-bar menu button drawn as an LCARS tab: rounded top corners, a square bottom that sits on the
+    rail, and its label in white (the engine cannot colour menu button text, so it is drawn in)."""
+    W, H = size
+    s = SS
+    img = _ss(size)
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle([0, 0, W * s - 1, H * s - 1], radius=7 * s, fill=fill, corners=(True, True, False, False))
+    font = _ui_font(13 * s if W > 60 else 11 * s)
+    tw = d.textlength(label, font=font)
+    box = d.textbbox((0, 0), label, font=font)
+    d.text(((W * s - tw) / 2, (H * s - (box[3] - box[1])) / 2 - box[1]), label, font=font, fill=(255, 255, 255, 255))
     return _down(img, size)
 
 
@@ -235,8 +330,9 @@ def build(save):
     save(top_tile(), "themes/sn/top.png")
     save(sidebar_tile(), "themes/sn/sidebar.png")
     save(elbow(), "themes/sn/elbow.png")
-    save(minimap_frame(255, (15, 6, 172, 216)), "themes/sn/minimap.png")
-    save(minimap_frame(170, (45, 5, 172, 163)), "themes/sn/minimap-600.png")
+    save(minimap_frame(255, (19, 20, 173, 216), foot=(248, 254)), "themes/sn/minimap.png")
+    save(minimap_frame(182, (45, 16, 172, 163), foot=(176, 182)), "themes/sn/minimap-600.png")
+    save(bottom_elbow(), "themes/sn/elbow-bottom.png")
     for name, img in box_pieces().items():
         save(img, f"themes/sn/box-{name}.png")
     save(offmap_tile(), "themes/sn/offmap.png")
@@ -247,67 +343,130 @@ def build(save):
     save(icon_flow(True), "themes/sn/income.png")
     # buttons: normal / hover (active) / pressed
     states = {
-        "": ((150, 85, 20, 255), ORANGE),
-        "-active": ((185, 110, 35, 255), TAN),
-        "-pressed": ((95, 70, 125, 255), LILAC),
-        "-active-pressed": ((120, 90, 150, 255), TAN),
+        "": ((150, 85, 20, 255), FRAME),
+        "-active": ((175, 100, 25, 255), SAND),
+        "-pressed": ((100, 88, 110, 255), DUSK),
+        "-active-pressed": ((120, 104, 130, 255), SAND),
     }
     for suffix, (fill, cap) in states.items():
-        save(button((100, 20), fill, cap), f"buttons/sn/menu_H20{suffix}.png")
-        save(button((55, 20), fill, cap), f"buttons/sn/menu_small_H20{suffix}.png")
         save(button((108, 22), fill, cap), f"buttons/sn/button_H22{suffix}.png")
-    for suffix, (fill, cap) in {"": ((150, 45, 40, 255), RED), "-active": ((185, 65, 55, 255), PEACH),
-                                "-pressed": ((110, 35, 35, 255), ORANGE)}.items():
+    # MENU and ACTIONS: tabs in the frame colour with white labels; lighter on hover, darker when open
+    tab_states = {"": 1.0, "-active": 1.18, "-pressed": 0.78, "-active-pressed": 0.9}
+    for name, base, label in (("menu", MENU_TAB, "MENU"), ("menu2", ACTIONS_TAB, "ACTIONS")):
+        for suffix, k in tab_states.items():
+            fill = tuple(min(255, int(c * k)) for c in base[:3]) + (255,)
+            save(tab((100, 20), fill, label), f"buttons/sn/{name}_H20{suffix}.png")
+            save(tab((55, 20), fill, label), f"buttons/sn/{name}_small_H20{suffix}.png")
+    for suffix, (fill, cap) in {"": ((150, 64, 30, 255), (196, 100, 44, 255)),
+                                "-active": ((176, 80, 38, 255), SAND),
+                                "-pressed": ((110, 50, 26, 255), FRAME)}.items():
         save(button((160, 44), fill, cap), f"buttons/sn/large{suffix}.png")
-    for suffix, (fill, edge) in {"": ((55, 45, 75, 255), LILAC), "-active": ((80, 65, 105, 255), TAN),
-                                 "-pressed": ((150, 90, 30, 255), ORANGE),
-                                 "-active-pressed": ((180, 110, 40, 255), TAN),
-                                 "-touched": ((120, 80, 40, 255), PEACH)}.items():
+    for suffix, (fill, edge) in {"": ((40, 38, 46, 255), (96, 88, 104, 255)), "-active": ((58, 54, 66, 255), SAND),
+                                 "-pressed": ((132, 74, 18, 255), FRAME),
+                                 "-active-pressed": ((156, 88, 22, 255), SAND),
+                                 "-touched": ((100, 64, 28, 255), SAND)}.items():
         save(square_button(fill, edge), f"buttons/sn/square_25{suffix}.png")
 
 
-def mockup(path, w=1024, h=768):
-    """Rough preview of the theme frame (no live widgets), for eyeballing the layout."""
+def mockup(path, map_png=None, w=1024, h=768):
+    """Approximate in-game screenshot of the 1024x768 layout: theme images at their theme positions,
+    a map picture behind them and placeholder text where the engine draws its reports."""
     import os
+    from PIL import ImageFont
     root = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "Starnoth", "images")
     L = lambda p: Image.open(os.path.join(root, p)).convert("RGBA")  # noqa: E731
-    img = Image.new("RGBA", (w, h), (20, 30, 60, 255))
+
+    def font(size):
+        for f in ("/System/Library/Fonts/Supplemental/Arial.ttf", "/System/Library/Fonts/Helvetica.ttc",
+                  "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"):
+            if os.path.exists(f):
+                return ImageFont.truetype(f, size)
+        return ImageFont.load_default()
+
+    img = Image.new("RGBA", (w, h), (3, 4, 9, 255))
     sx = w - 182
+    if map_png and os.path.exists(map_png):
+        m = Image.open(map_png).convert("RGBA")
+        m = m.resize((max(sx, int(m.size[0] * (h - 27) / m.size[1])), h - 27), Image.LANCZOS)
+        img.alpha_composite(m.crop((0, 0, sx, h - 27)), (0, 27))
+    d = ImageDraw.Draw(img)
     top = L("themes/sn/top.png")
     for x in range(0, sx, top.size[0]):
         img.alpha_composite(top, (x, 0))
     side = L("themes/sn/sidebar.png")
     for y in range(0, h, side.size[1]):
         img.alpha_composite(side, (sx, y))
-    img.alpha_composite(L("themes/sn/minimap.png"), (sx, 6))
+    mm = L("themes/sn/minimap.png")
+    img.alpha_composite(mm, (sx, 0))
+    if map_png and os.path.exists(map_png):
+        m = Image.open(map_png).convert("RGBA").resize((154, 196), Image.LANCZOS)
+        img.alpha_composite(m, (sx + 19, 20))
     img.alpha_composite(L("themes/sn/elbow.png"), (sx - 46, 0))
-    img.alpha_composite(L("buttons/sn/menu_H20.png"), (2, 1))
-    img.alpha_composite(L("buttons/sn/menu_H20-active.png"), (104, 1))
+    img.alpha_composite(L("themes/sn/elbow-bottom.png"), (sx, h - 40))
+    f10, f11, f13, f15, f17 = font(10), font(11), font(13), font(15), font(17)
+    d.text((sx + 86, 0), "Starnoth", font=f10, fill=(0, 0, 0))
+    d.text((sx + 146, 0), "1.0a", font=f10, fill=(0, 0, 0))
+    # top bar: menus and readouts
+    for x, label, im in ((2, "MENU", "menu"), (104, "ACTIONS", "menu2")):
+        img.alpha_composite(L(f"buttons/sn/{im}_H20.png"), (x, 1))
     x = 215
-    for ic in ("dilithium", "planets", "ships", "upkeep", "income"):
-        im = L(f"themes/sn/{ic}.png")
-        img.alpha_composite(im, (x, 4))
-        x += 85
-    img.alpha_composite(L("buttons/sn/large.png"), (sx + 15, h - 50))
-    for k in range(6):
-        img.alpha_composite(L("buttons/sn/square_25" + ("-pressed" if k in (1, 2) else "") + ".png"),
-                            (sx + 16 + k * 26, 6 + 216 + 4))
-    # one status box
+    for ic, val, wbox in (("dilithium", "100", 78), ("planets", "4/18", 73), ("ships", "6", 68),
+                          ("upkeep", "3 (8)", 88), ("income", "+7", 63)):
+        img.alpha_composite(L(f"themes/sn/{ic}.png"), (x, 3))
+        d.text((x + 28, 3), val, font=f15, fill=(236, 196, 128))
+        x += wbox + 3
+    d.text((218 - 100, 3), "", font=f15)
+    # status boxes, at the theme's positions
     b = {n: L(f"themes/sn/box-{n}.png") for n in
          ("topleft", "top", "topright", "left", "center", "right", "botleft", "bottom", "botright")}
-    bx, by, bw, bh = sx + 15, 6 + 255, 158, 15
-    for xx in range(bx + 3, bx + 3 + bw, 8):
-        img.alpha_composite(b["top"], (xx, by))
-        img.alpha_composite(b["bottom"], (xx, by + 3 + bh))
+
+    def box(bx, by, bw, bh):
+        for xx in range(bx + 3, bx + 3 + bw, 8):
+            img.alpha_composite(b["top"], (xx, by))
+            img.alpha_composite(b["bottom"], (xx, by + 3 + bh))
+            for yy in range(by + 3, by + 3 + bh, 8):
+                img.alpha_composite(b["center"], (xx, yy))
         for yy in range(by + 3, by + 3 + bh, 8):
-            img.alpha_composite(b["center"], (xx, yy))
-    img.alpha_composite(b["topleft"], (bx, by))
-    img.alpha_composite(b["topright"], (bx + 3 + bw, by))
-    img.alpha_composite(b["botleft"], (bx, by + 3 + bh))
-    img.alpha_composite(b["botright"], (bx + 3 + bw, by + 3 + bh))
-    for yy in range(by + 3, by + 3 + bh, 8):
-        img.alpha_composite(b["left"], (bx, yy))
-        img.alpha_composite(b["right"], (bx + 3 + bw, yy))
+            img.alpha_composite(b["left"], (bx, yy))
+            img.alpha_composite(b["right"], (bx + 3 + bw, yy))
+        img.alpha_composite(b["topleft"], (bx, by))
+        img.alpha_composite(b["topright"], (bx + 3 + bw, by))
+        img.alpha_composite(b["botleft"], (bx, by + 3 + bh))
+        img.alpha_composite(b["botright"], (bx + 3 + bw, by + 3 + bh))
+
+    for k in range(6):
+        img.alpha_composite(L("buttons/sn/square_25" + ("-pressed" if k in (1, 2) else "") + ".png"),
+                            (sx + 16 + k * 26, 226))
+    box(sx + 15, 261, 158, 15)
+    d.text((sx + 20, 262), "12, 7", font=f15, fill=(222, 186, 150))
+    d.text((sx + 110, 262), "(60%)", font=f15, fill=(255, 255, 255))
+    box(sx + 15, 280, 158, 15)
+    d.text((sx + 20, 282), "Nebula (Forest)", font=f13, fill=(222, 186, 150))
+    box(sx + 15, 304, 108, 36)
+    img.alpha_composite(L("misc/sn-tod-dusk.png"), (sx + 17, 305))
+    d.text((sx + 133, 314), "+0%", font=f15, fill=(236, 196, 128))
+    box(sx + 15, 349, 72, 72)
+    unit = os.path.join(root, "units/federation/uss_voyager.png")
+    if os.path.exists(unit):
+        img.alpha_composite(L("units/federation/uss_voyager.png"), (sx + 18, 352))
+    for i, (k, v) in enumerate((("HP", "56/56"), ("XP", "0/120"), ("MP", "6/6"))):
+        d.text((sx + 96, 350 + i * 28), k, font=f13, fill=(170, 158, 182))
+        d.text((sx + 96, 364 + i * 28), v, font=f13, fill=(255, 255, 255))
+    d.text((sx + 155, 378), "def", font=f13, fill=(170, 158, 182))
+    d.text((sx + 155, 392), "60%", font=f13, fill=(255, 255, 255))
+    lines = [("Kathryn Janeway", (255, 204, 102), f17), ("Prometheus Cruiser", (255, 180, 130), font(13)),
+             ("lawful              lvl 2", (204, 153, 204), f15), ("leadership, regenerates", (204, 153, 204), f15),
+             ("Federation", (255, 255, 255), f15), ("overcharged, reinforced", (204, 153, 204), font(13))]
+    y = 432
+    for t, c, fnt in lines:
+        d.text((sx + 18, y), t, font=fnt, fill=c)
+        y += 19
+    y += 12
+    for t in ("9-3 phaser array", "  melee, blade", "10-2 photon torpedo", "  ranged, pierce"):
+        d.text((sx + 18, y), t, font=f15, fill=(255, 255, 255))
+        y += 18
+    img.alpha_composite(L("buttons/sn/large.png"), (sx + 16, h - 54))
+    d.text((sx + 60, h - 42), "END TURN", font=f15, fill=(220, 210, 200))
     img.save(path)
 
 

@@ -56,7 +56,7 @@ def terrain_sheet():
     for code, tid, name, alias, stem, nvar, *_ in TERRAINS:
         for v in range(nvar):
             suffix = "" if v == 0 else str(v + 1)
-            fn = f"{stem}-icon" if code in CLOUDS or code == "Zy" else f"{stem}{suffix}"
+            fn = f"{stem}-icon" if code in CLOUDS or code in ("Zy", "Zx") else f"{stem}{suffix}"
             tiles.append((name, Image.open(os.path.join(IMG, f"terrain/starnoth/{fn}.png"))))
     cols = 8
     cell = 160
@@ -101,8 +101,9 @@ def map_previews():
         for y in range(h):
             for x in range(w):
                 code = codes[y][x]
-                if code == "Zy":
-                    glow = cache.setdefault("star", Image.open(os.path.join(IMG, "terrain/starnoth/star-glow.png")))
+                if code in ("Zy", "Zx"):
+                    path = "star-glow.png" if code == "Zy" else "blackhole-glow-A01.png"
+                    glow = cache.setdefault(code, Image.open(os.path.join(IMG, "terrain/starnoth/" + path)))
                     cx, cy = x * 54 + 36, y * 72 + (36 if shifted(x) else 0) + 36
                     overlay.alpha_composite(glow, (cx - glow.size[0] // 2, cy - glow.size[1] // 2))
                     continue
@@ -117,6 +118,20 @@ def map_previews():
                 blob = cache[key]
                 cx, cy = x * 54 + 36, y * 72 + (36 if shifted(x) else 0) + 36
                 overlay.alpha_composite(blob, (cx - blob.size[0] // 2, cy - blob.size[1] // 2))
+        # warp trails: a segment toward every neighbouring trail, shipyard or planet (as the game draws them)
+        from maps import neighbours  # noqa: E402
+        segs = {}
+        for y in range(h):
+            for x in range(w):
+                if codes[y][x] != "Zt":
+                    continue
+                # neighbours() lists them in this order for both column parities
+                for dname, (nx, ny) in zip(("n", "s", "nw", "ne", "sw", "se"), neighbours(x, y)):
+                    if not (0 <= nx < w and 0 <= ny < h) or codes[ny][nx] not in ("Zt", "Zc", "Zk", "Zv"):
+                        continue
+                    if dname not in segs:
+                        segs[dname] = Image.open(os.path.join(IMG, f"terrain/starnoth/warp-{dname}.png"))
+                    img.alpha_composite(segs[dname], (x * 54, y * 72 + (36 if shifted(x) else 0)))
         img.alpha_composite(overlay)
         for num, x, y in starts:
             cx, cy = x * 54 + 36, y * 72 + (36 if shifted(x) else 0) + 36

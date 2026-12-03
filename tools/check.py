@@ -63,6 +63,10 @@ for p in cfgs:
             if not os.path.exists(os.path.join(ROOT, "images", pp)):
                 errors.append(f"{rel}: missing image {pp}")
 
+    for m in re.finditer(r"(sn-[\w-]+\.ogg)", text):
+        if not any(os.path.exists(os.path.join(ROOT, d, m.group(1))) for d in ("sounds", "music")):
+            errors.append(f"{rel}: missing sound {m.group(1)}")
+
 codes = {t[0] for t in TERRAINS} | {"_off^_usr"}
 for p in glob.glob(os.path.join(ROOT, "maps/*.map")):
     rows = [r.split(",") for r in open(p).read().strip().splitlines()]

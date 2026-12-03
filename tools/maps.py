@@ -4,11 +4,17 @@ Each map is built on a grid that includes the 1-hex border. Every placement is
 mirrored by a 180-degree rotation, which keeps hex geometry exact when the full
 width is even, so both halves of the map are identical for fairness.
 """
+import heapq
 import random
 
 BORDER = "_off^_usr"
 SPACE, NEBULA, ASTEROID, DENSE, ION, PLASMA, DUST = "Zs", "Zn", "Za", "Zd", "Zi", "Zp", "Zg"
-PLANET, BASE, KEEP, BLACKHOLE, STAR = "Zv", "Zc", "Zk", "Zx", "Zy"
+PLANET, BASE, KEEP, BLACKHOLE, STAR, WORMHOLE, TRAIL = "Zv", "Zc", "Zk", "Zx", "Zy", "Zw", "Zt"
+
+# What it costs to chart a warp trail through each terrain: trails prefer open space. They are only drawn
+# on open space; elsewhere the terrain is left as it is (the trail fades into the nebula and out again).
+TRAIL_COST = {SPACE: 1, TRAIL: 1, BASE: 1, KEEP: 1, PLANET: 2, WORMHOLE: 3, ASTEROID: 4, NEBULA: 5, ION: 5,
+              PLASMA: 5, DUST: 5, DENSE: 12}
 
 
 # Wesnoth shifts odd *internal* columns down half a hex. The map file has a
@@ -83,6 +89,44 @@ class Map:
     def village(self, x, y):
         self.set(x, y, PLANET)
 
+    def _route(self, a, b):
+        """Cheapest hex path from a to b (Dijkstra), avoiding stars, black holes and their neighbours."""
+        danger = {n for y in range(self.h) for x in range(self.w) if self.g[y][x] in (STAR, BLACKHOLE)
+                  for n in neighbours(x, y)}
+        best = {a: 0}
+        prev = {}
+        todo = [(0, a)]
+        while todo:
+            cost, cur = heapq.heappop(todo)
+            if cur == b:
+                break
+            if cost > best.get(cur, 1e9):
+                continue
+            for nx, ny in neighbours(*cur):
+                if not self.inside(nx, ny):
+                    continue
+                t = self.g[ny][nx]
+                if t not in TRAIL_COST:
+                    continue
+                step = TRAIL_COST[t] + (6 if (nx, ny) in danger else 0)
+                nc = cost + step
+                if nc < best.get((nx, ny), 1e9):
+                    best[(nx, ny)] = nc
+                    prev[(nx, ny)] = cur
+                    heapq.heappush(todo, (nc, (nx, ny)))
+        path = [b]
+        while path[-1] != a:
+            path.append(prev[path[-1]])
+        return path[::-1]
+
+    def trail(self, p, q):
+        """Chart a warp trail between the keeps of players p and q, plus its mirror image (fair to both)."""
+        path = self._route(self.starts[p], self.starts[q])
+        for x, y in path:
+            for hx, hy in ((x, y), self.mirror(x, y)):
+                if self.g[hy][hx] == SPACE:
+                    self.g[hy][hx] = TRAIL
+
     def render(self):
         rows = []
         pos = {v: k for k, v in self.starts.items()}
@@ -111,10 +155,12 @@ def neutral_zone():
                          (9, 20, 1, PLASMA), (16, 16, 1, DUST)]:
         m.blob(cx, cy, r, t)
     m.set(13, 11, BLACKHOLE)
+    m.set(10, 2, WORMHOLE)  # linked to its mirror near the other fleet's flank
     m.keep(1, 4, 12, castle_ring(4, 12, 5))
     m.mirrored_start(2, 1)
     for v in [(3, 8), (7, 5), (3, 17), (8, 14), (11, 9), (11, 18), (6, 21), (15, 3), (12, 13)]:
         m.village(*v)
+    m.trail(1, 2)
     return m
 
 
@@ -126,10 +172,12 @@ def badlands():
                          (20, 15, 1, DENSE), (12, 10, 1, NEBULA)]:
         m.blob(cx, cy, r, t)
     m.set(15, 10, STAR)
+    m.set(8, 2, WORMHOLE)  # linked to its mirror near the other fleet's flank
     m.keep(1, 3, 10, castle_ring(3, 10, 5))
     m.mirrored_start(2, 1)
     for v in [(2, 5), (6, 3), (3, 15), (7, 18), (8, 9), (10, 13), (12, 6), (14, 16), (17, 2), (12, 19)]:
         m.village(*v)
+    m.trail(1, 2)
     return m
 
 
@@ -144,6 +192,7 @@ def wolf_359():
     m.mirrored_start(2, 1)
     for v in [(2, 3), (6, 2), (3, 13), (7, 9), (9, 14), (12, 11), (9, 4)]:
         m.village(*v)
+    m.trail(1, 2)
     return m
 
 
@@ -156,6 +205,7 @@ def alpha_quadrant():
         m.blob(cx, cy, r, t)
     m.set(19, 18, BLACKHOLE)
     m.set(11, 16, STAR)
+    m.set(20, 4, WORMHOLE)  # north edge, linked to its mirror on the south edge
     m.keep(1, 5, 6, castle_ring(5, 6, 5))
     m.keep(2, 5, 31, castle_ring(5, 31, 5))
     m.mirrored_start(3, 1)
@@ -163,17 +213,21 @@ def alpha_quadrant():
     for v in [(3, 3), (10, 4), (4, 11), (9, 13), (15, 5), (21, 3), (3, 34), (10, 33), (4, 25), (9, 22),
               (15, 28), (14, 16), (21, 12), (24, 21), (18, 24), (28, 10), (2, 18), (21, 35)]:
         m.village(*v)
+    m.trail(1, 2)  # west pair (mirror: the east pair)
+    m.trail(1, 4)  # across the north (mirror: across the south), closing the ring
     return m
 
 
 MAPS = {
     "2p_Neutral_Zone": (neutral_zone, "2p — The Neutral Zone",
-                        "A tense border region of nebulae and ion storms. Cloaked ships thrive here."),
+                        "A tense border region of nebulae and ion storms. Ambush country. A pair of linked "
+                        "wormholes connects the two flanks."),
     "2p_Badlands": (badlands, "2p — The Badlands",
-                    "Plasma storms swirl around a blazing star. Navigate carefully or burn."),
+                    "Plasma storms swirl around a blazing star. Navigate carefully or burn. Linked wormholes "
+                    "offer a shortcut past the storms."),
     "2p_Wolf_359": (wolf_359, "2p — Wolf 359",
                     "A small, brutal map around a dim star, littered with the debris of a lost fleet."),
     "4p_Alpha_Quadrant": (alpha_quadrant, "4p — Alpha Quadrant",
                           "A four-way war across the quadrant, free-for-all by default. For 2v2, put sides 1 and 2 on one team "
-                          "(west) and sides 3 and 4 on the other (east)."),
+                          "(west) and sides 3 and 4 on the other (east). Linked wormholes join the north and south edges."),
 }

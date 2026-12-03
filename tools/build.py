@@ -12,18 +12,17 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import art  # noqa: E402
 import lcars  # noqa: E402
 import ost  # noqa: E402
+import sfx_elevenlabs as sfx  # noqa: E402
 import maps  # noqa: E402
 import lore  # noqa: E402
 from roster import FACTIONS, FX, HEROES, MOVETYPES, RACES, TERRAIN_KEYS, TYPE_WORD, UNITS  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "Starnoth")
 ADDON = "Starnoth"
-VERSION = "0.9.0"
+VERSION = "1.0a"
 TD = "wesnoth-Starnoth"
 
 DISPLAY = {
-    "Romulan Bird of Prey": "Romulan Bird-of-Prey",
-    "Dderidex Warbird": "D’deridex Warbird",
     "Queens Vessel": "Queen’s Vessel",
 }
 
@@ -49,6 +48,8 @@ TERRAINS = [
      {"recruit_onto": "yes", "recruit_from": "yes"}),
     ("Zx", "sn_blackhole", "Black Hole", "Xt", "blackhole", 1, "obstacle", {}),
     ("Zy", "sn_star", "Star", "Xt", "star", 1, "obstacle", {}),
+    ("Zw", "sn_wormhole", "Wormhole", "Gt", "wormhole", 1, "flat", {}),
+    ("Zt", "sn_trail", "Warp Trail", "Gt", "trail", 1, "flat", {}),
 ]
 
 ANIMATED = {"castle", "keep"}
@@ -59,17 +60,23 @@ CLOUDS = {"Zn": "nebula", "Zi": "ion", "Zp": "plasma", "Zg": "dust"}
 
 TERRAIN_HELP = {
     "sn_space": "Open space offers little cover but easy movement for every ship.",
-    "sn_nebula": "Nebulae scramble sensors and hide ships. Cloaking ships become invisible inside them.",
+    "sn_nebula": "Nebulae scramble sensors. Light ships and bioships slip through them easily.",
     "sn_asteroids": "Asteroid fields provide cover but slow down larger ships.",
     "sn_dense": "Densely packed asteroids. Heavy ships cannot enter them at all.",
-    "sn_ion": "Ion storms disrupt shields and engines. Cloaking ships can hide inside them.",
+    "sn_ion": "Ion storms disrupt shields and engines, leaving ships slow and exposed.",
     "sn_plasma": "Plasma fields burn at shields and slow most ships.",
     "sn_dust": "Thick clouds of dust and grit clog engines and scour hulls, leaving ships sluggish and exposed.",
     "planet": "Planetary systems work like villages: they supply income and repair ships in orbit, healing 8 HP per turn.",
     "shipyard": "Shipyards are fortified orbital docks where new ships are built and commissioned.",
     "shipyard_command": "The command station of a shipyard. Leaders recruit ships from here.",
-    "sn_blackhole": "Nothing escapes a black hole.",
+    "sn_blackhole": "Nothing escapes a black hole. Its tidal forces tear at nearby hulls: a ship that starts its "
+                    "turn next to one takes 8 damage. The stress alone never destroys a ship (it stops at 1 HP).",
     "sn_star": "A star. Flying into it would be a short trip.",
+    "sn_trail": "A warp trail: a lane between shipyards and planets travelled so often that passing warp fields "
+                "have left a faint trace. It behaves exactly like open space.",
+    "sn_wormhole": "A stable wormhole, linked to another one across the sector. A ship that ends its move here is "
+                   "pulled through to the linked wormhole, as long as no ship is sitting on it, and arrives with no "
+                   "movement left. It still attacks normally. Moves and defends like open space.",
 }
 
 ABILITY_MACROS = {
@@ -79,19 +86,16 @@ ABILITY_MACROS = {
     "leadership": "{ABILITY_LEADERSHIP}",
     "skirmisher": "{ABILITY_SKIRMISHER}",
     "regenerates": "{ABILITY_REGENERATES}",
-    "cloak": "{SN_ABILITY_CLOAK}",
-    "nightcloak": "{SN_ABILITY_DEEP_CLOAK}",
 }
 SPECIAL_MACROS = {
     "slows": "{WEAPON_SPECIAL_SLOW}",
     "marksman": "{WEAPON_SPECIAL_MARKSMAN}",
     "berserk": "{WEAPON_SPECIAL_BERSERK}",
-    "backstab": "{WEAPON_SPECIAL_BACKSTAB}",
     "drains": "{WEAPON_SPECIAL_DRAIN}",
     "poison": "{WEAPON_SPECIAL_POISON}",
     "assimilate": "{SN_WEAPON_SPECIAL_ASSIMILATE}",
 }
-FACTION_DIR = {"sn_federation": "federation", "sn_vidiian": "vidiian", "sn_romulan": "romulan",
+FACTION_DIR = {"sn_federation": "federation", "sn_vidiian": "vidiian",
                "sn_species8472": "species8472", "sn_borg": "borg"}
 
 
@@ -207,43 +211,6 @@ def music_playlist():
 def macros_cfg():
     return f"""#textdomain {TD}
 
-#define SN_ABILITY_CLOAK
-    [hides]
-        id=sn_cloak
-        name= _ "cloak"
-        female_name= _ "female^cloak"
-        description= _ "This ship can engage its cloaking device inside a nebula or ion storm and remain undetected by its enemies.
-
-Enemy units cannot see this unit while it is in a nebula or ion storm, except if they have units next to it. Any enemy unit that first discovers this unit immediately loses all its remaining movement."
-        affect_self=yes
-        [filter]
-            [filter_location]
-                terrain=Zn,Zi
-            [/filter_location]
-        [/filter]
-    [/hides]
-#enddef
-
-#define SN_ABILITY_DEEP_CLOAK
-    [hides]
-        id=sn_deep_cloak
-        name= _ "deep cloak"
-        female_name= _ "female^deep cloak"
-        description= _ "This ship carries an advanced cloaking device. It is invisible inside a nebula or ion storm, and anywhere in deep darkness.
-
-Enemy units cannot see this unit while it is hidden, except if they have units next to it. Any enemy unit that first discovers this unit immediately loses all its remaining movement."
-        affect_self=yes
-        [filter]
-            [filter_location]
-                terrain=Zn,Zi
-                [or]
-                    time_of_day=chaotic
-                [/or]
-            [/filter_location]
-        [/filter]
-    [/hides]
-#enddef
-
 #define SN_WEAPON_SPECIAL_ASSIMILATE
     [plague]
         id=sn_assimilate
@@ -287,7 +254,7 @@ Enemy units cannot see this unit while it is hidden, except if they have units n
 #enddef
 
 #define SN_SHIP_TRAITS
-    {{SN_TRAIT sn_reinforced ( _ "reinforced hull") ( _ "<italic>text='Reinforced hull'</italic>: +4 HP, +1 HP per level.") (
+    {{SN_TRAIT sn_reinforced ( _ "reinforced") ( _ "<italic>text='Reinforced'</italic>: +4 HP, +1 HP per level.") (
         [effect]
             apply_to=hitpoints
             increase_total=4
@@ -298,13 +265,13 @@ Enemy units cannot see this unit while it is hidden, except if they have units n
             increase_total=1
         [/effect]
     )}}
-    {{SN_TRAIT sn_veteran ( _ "veteran crew") ( _ "<italic>text='Veteran crew'</italic>: needs 20% less experience to advance.") (
+    {{SN_TRAIT sn_veteran ( _ "veteran") ( _ "<italic>text='Veteran'</italic>: needs 20% less experience to advance.") (
         [effect]
             apply_to=max_experience
             increase=-20%
         [/effect]
     )}}
-    {{SN_TRAIT sn_engines ( _ "tuned engines") ( _ "<italic>text='Tuned engines'</italic>: +1 movement, -5% HP.") (
+    {{SN_TRAIT sn_engines ( _ "tuned") ( _ "<italic>text='Tuned'</italic>: +1 movement, -5% HP.") (
         [effect]
             apply_to=movement
             increase=1
@@ -314,7 +281,7 @@ Enemy units cannot see this unit while it is hidden, except if they have units n
             increase_total=-5%
         [/effect]
     )}}
-    {{SN_TRAIT sn_overcharged ( _ "overcharged weapons") ( _ "<italic>text='Overcharged weapons'</italic>: +1 damage to close-range attacks, +1 HP.") (
+    {{SN_TRAIT sn_overcharged ( _ "overcharged") ( _ "<italic>text='Overcharged'</italic>: +1 damage to close-range attacks, +1 HP.") (
         [effect]
             apply_to=attack
             range=melee
@@ -325,7 +292,7 @@ Enemy units cannot see this unit while it is hidden, except if they have units n
             increase_total=1
         [/effect]
     )}}
-    {{SN_TRAIT sn_targeting ( _ "targeting scanners") ( _ "<italic>text='Targeting scanners'</italic>: +1 damage to long-range attacks.") (
+    {{SN_TRAIT sn_targeting ( _ "targeting") ( _ "<italic>text='Targeting'</italic>: +1 damage to long-range attacks.") (
         [effect]
             apply_to=attack
             range=ranged
@@ -335,6 +302,72 @@ Enemy units cannot see this unit while it is hidden, except if they have units n
 #enddef
 
 {music_playlist()}
+
+# Wormholes: a ship that ends its move on one is pulled through to the linked wormhole, if no ship is on it,
+# and arrives with no movement left. On the symmetric maps each wormhole is linked to its 180-degree mirror;
+# if a map has exactly two wormholes, they are linked to each other.
+#define SN_WORMHOLES
+    [event]
+        name=moveto
+        first_time_only=no
+        [filter]
+            [filter_location]
+                terrain=Zw
+            [/filter_location]
+        [/filter]
+        [lua]
+            code=<<
+if wml.variables["sn_wormhole_busy"] then return end
+local _ = wesnoth.textdomain "wesnoth-Starnoth"
+local ctx = wesnoth.current.event_context
+local u = wesnoth.units.get(ctx.x1, ctx.y1)
+if not u then return end
+local map = wesnoth.current.map
+local px, py = map.playable_width + 1 - u.x, map.playable_height + 1 - u.y
+if map[{{px, py}}] ~= "Zw" or (px == u.x and py == u.y) then
+    local all = wesnoth.map.find{{terrain = "Zw"}}
+    if #all ~= 2 then return end
+    local other = (all[1].x == u.x and all[1].y == u.y) and all[2] or all[1]
+    px, py = other.x, other.y
+end
+if wesnoth.units.get(px, py) then
+    wesnoth.interface.float_label(u.x, u.y, "<span color='#ff9a80'>" .. _"wormhole exit blocked" .. "</span>")
+    return
+end
+wml.variables["sn_wormhole_busy"] = true
+wesnoth.wml_actions.sound{{name = "magic-faeriefire.ogg"}}
+wesnoth.wml_actions.teleport{{wml.tag.filter{{id = u.id}}, x = px, y = py, animate = true,
+                              check_passability = false, clear_shroud = true}}
+wml.variables["sn_wormhole_busy"] = nil
+local arrived = wesnoth.units.get(px, py)
+if arrived then arrived.moves = 0 end
+wesnoth.interface.float_label(px, py, "<span color='#9ad8ff'>" .. _"wormhole transit" .. "</span>")
+>>
+        [/lua]
+    [/event]
+#enddef
+
+# Black holes: tidal stress damages ships that start their turn next to one (8 HP, never below 1 HP).
+#define SN_BLACK_HOLES
+    [event]
+        name=side turn
+        first_time_only=no
+        [harm_unit]
+            [filter]
+                side=$side_number
+                [filter_location]
+                    terrain=Zx
+                    radius=1
+                [/filter_location]
+            [/filter]
+            amount=8
+            kill=no
+            animate=no
+            fire_event=no
+            experience=no
+        [/harm_unit]
+    [/event]
+#enddef
 
 #define SN_SIDE SIDE TEAM TEAM_NAME
     [side]
@@ -358,7 +391,7 @@ def terrain_cfg():
     for code, tid, name, alias, stem, nvar, group, extra in TERRAINS:
         ex = "".join(f"    {k}={v}\n" for k, v in extra.items())
         alias_line = f"    aliasof={alias}\n" if alias else ""
-        icon = f"{stem}-icon" if code in CLOUDS or code == "Zy" else stem
+        icon = f"{stem}-icon" if code in CLOUDS or code in ("Zy", "Zx", "Zt") else stem
         out.append(f"""[terrain_type]
     symbol_image=starnoth/{icon}
     editor_image=starnoth/{icon}
@@ -381,6 +414,8 @@ def terrain_cfg():
             img = f"starnoth/keep-A[01~{art.KEEP_FRAMES}].png:{art.KEEP_FRAME_MS}"
         if stem == "planet":  # slowly rotating planets
             img = f"starnoth/planet@V-A[01~{art.PLANET_FRAMES}].png:150"
+        if stem == "wormhole":  # the turning vortex
+            img = f"starnoth/wormhole-A[01~{art.WORMHOLE_FRAMES}].png:{art.WORMHOLE_FRAME_MS}"
         if stem in ("asteroids", "dense"):  # tumbling, drifting rocks
             img = f"starnoth/{stem}@V-A[01~{art.ASTEROID_FRAMES}].png:150"
         out.append(f"""[terrain_graphics]
@@ -441,6 +476,56 @@ def terrain_cfg():
     [image]
         name=starnoth/star-glow.png
         layer=-850
+        base=90,144
+        center=90,144
+    [/image]
+[/terrain_graphics]
+""")
+    # warp trails: one faint segment toward each neighbour that is a trail, shipyard or planet. The map strings
+    # are hex patterns: line 1 = north neighbour, 2 = north-west / north-east, 3 = the trail hex itself,
+    # 4 = south-west / south-east, 5 = south.
+    slots = {"n": (0, 1), "nw": (1, 0), "ne": (1, 2), "sw": (3, 0), "se": (3, 2), "s": (4, 1)}
+    for direction, (row, col) in slots.items():
+        grid = [[",", "*"], ["*", ",", "*"], [",", "1"], ["*", ",", "*"], [",", "*"]]
+        grid[row][col] = "2"
+        pattern = "\n".join(" ".join(r) for r in grid)
+        out.append(f"""# warp trail segment toward the {direction} neighbour
+[terrain_graphics]
+    map="
+{pattern}"
+    [tile]
+        pos=1
+        type=Zt
+    [/tile]
+    [tile]
+        pos=2
+        type=Zt, Zc, Zk, Zv
+    [/tile]
+    probability=100
+    [image]
+        name=starnoth/warp-{direction}.png
+        layer=-950
+        base=90,144
+        center=90,144
+    [/image]
+[/terrain_graphics]
+""")
+    out.append(f"""# black hole: a big animated overlay (accretion disk, lensed arc, event horizon) over the neighbours
+[terrain_graphics]
+    map="
+, *
+* , *
+, 1
+* , *
+, *"
+    [tile]
+        pos=1
+        type=Zx
+    [/tile]
+    probability=100
+    [image]
+        name=starnoth/blackhole-glow-A[01~{art.BH_FRAMES}].png:{art.BH_FRAME_MS}
+        layer=-840
         base=90,144
         center=90,144
     [/image]
@@ -545,8 +630,8 @@ RACE_TRAITS = {
     "sn_borg": ("sn_collective", "collective",
                 "<italic>text='Collective'</italic>: Borg vessels cannot be assimilated or poisoned.",
                 ["unpoisonable", "unplagueable"]),
-    "sn_species8472": ("sn_fluidic", "fluidic biology",
-                       "<italic>text='Fluidic biology'</italic>: Species 8472 cells reject Borg nanoprobes, so "
+    "sn_species8472": ("sn_fluidic", "fluidic",
+                       "<italic>text='Fluidic'</italic>: Species 8472 cells reject Borg nanoprobes, so "
                        "their ships cannot be assimilated.",
                        ["unplagueable"]),
 }
@@ -594,8 +679,13 @@ main={names}
     return "\n".join(out)
 
 
+SFX_READY = sfx.available()  # weapon effects with ElevenLabs sounds in Starnoth/sounds (tools/sfx_elevenlabs.py)
+
+
 def attack_anim(unit_img, a):
     proj, col, icon, hit, miss = FX[a["fx"]]
+    if a["fx"] in SFX_READY:
+        hit, miss = sfx.sound_names(a["fx"])
     if a["range"] == "ranged" and proj:
         if proj == "ball":
             missile = f"""    missile_start_time=-200
@@ -692,7 +782,7 @@ def unit_wml(u):
     advances_to={adv}
     cost={u['cost']}
     usage={u['usage']}
-    die_sound=explosion.ogg
+    die_sound={sfx.DIE_SOUND if os.path.exists(os.path.join(sfx.OUT, sfx.DIE_SOUND)) else "explosion.ogg"}
     description= _ "{q(u['desc'] + note)}"
 {amla}{abil}{overrides}{chr(10).join(attacks)}
     [death]
@@ -824,8 +914,257 @@ def scenario_cfg(key, title, desc, m):
 
     {{SN_SCHEDULE}}
     {{SN_MUSIC_PLAYLIST}}
+    {{SN_WORMHOLES}}
+    {{SN_BLACK_HOLES}}
 
 {sides}
+[/multiplayer]
+"""
+
+
+# ---------------------------------------------------------------------------
+# Random Sector: Wesnoth's default map generator, configured for space terrain
+# ---------------------------------------------------------------------------
+
+# Run at game start on the generated map. The generator builds keeps and castles (and any rivers or roads)
+# from fixed core terrain, so those are swapped for Starnoth terrain here, along with anything else that is
+# not a Starnoth code. Then the generator's English place-name labels are cleared, and a few stars and black
+# holes are scattered over open space, well away from shipyards and planets.
+RANDOM_SECTOR_LUA = r"""
+local T = wml.tag
+local function swap(pattern, code)
+    local locs = wesnoth.map.find{terrain = pattern}
+    if #locs == 0 then return end
+    local xs, ys = {}, {}
+    for i, l in ipairs(locs) do xs[i], ys[i] = l.x, l.y end
+    wesnoth.wml_actions.terrain{x = table.concat(xs, ","), y = table.concat(ys, ","), terrain = code}
+end
+swap("*^V*", "Zv")
+swap("K*,K*^*", "Zk")
+swap("C*,C*^*", "Zc")
+swap("M*,M*^*", "Zd")
+swap("H*,H*^*", "Za")
+swap("F*,F*^*,*^F*", "Zn")
+swap("S*,S*^*", "Zi")
+swap("W*,W*^*", "Zg")
+swap("D*,D*^*", "Zp")
+swap("G*,G*^*,R*,R*^*,U*,U*^*,A*,A*^*,I*,I*^*,Q*,Q*^*,T*,T*^*", "Zs")
+
+local map = wesnoth.current.map
+for x = 1, map.playable_width do
+    for y = 1, map.playable_height do
+        pcall(wesnoth.map.remove_label, x, y)
+    end
+end
+
+local area = map.playable_width * map.playable_height
+local want_holes = area >= 900 and 1 or 0
+local want = want_holes + math.max(1, math.floor(area / 300))
+local cand = wesnoth.map.find{terrain = "Zs", include_borders = false,
+    T["not"]{terrain = "Zk,Zc", radius = 4},
+    T["not"]{terrain = "Zv", radius = 1}}
+local chosen = {}
+local tries = 0
+while #chosen < want and #cand > 0 and tries < 400 do
+    tries = tries + 1
+    local loc = table.remove(cand, mathx.random(#cand))
+    local ok = true
+    for _, c in ipairs(chosen) do
+        if wesnoth.map.distance_between(loc, c) < 6 then ok = false break end
+    end
+    if ok then chosen[#chosen + 1] = loc end
+end
+for i, loc in ipairs(chosen) do
+    wesnoth.wml_actions.terrain{x = loc.x, y = loc.y, terrain = (i <= want_holes) and "Zx" or "Zy"}
+end
+
+-- one wormhole pair at mirrored spots, away from shipyards, planets, stars and black holes
+local W, H = map.playable_width, map.playable_height
+local away = {terrain = "Zs,Zt", include_borders = false,
+    T["not"]{terrain = "Zk,Zc", radius = 5},
+    T["not"]{terrain = "Zv,Zy,Zx", radius = 1}}
+local spots = wesnoth.map.find(away)
+local ok_here = {}
+for _, l in ipairs(spots) do ok_here[l.x * 1000 + l.y] = true end
+local pairs_ok = {}
+for _, l in ipairs(spots) do
+    local mx, my = W + 1 - l.x, H + 1 - l.y
+    if ok_here[mx * 1000 + my] and wesnoth.map.distance_between(l.x, l.y, mx, my) >= (W + H) / 3 then
+        pairs_ok[#pairs_ok + 1] = {l.x, l.y, mx, my}
+    end
+end
+if #pairs_ok == 0 and #spots >= 2 then
+    -- no mirrored pair free on this map: any two suitable spots far apart (two wormholes link to each other)
+    for _ = 1, 300 do
+        local a, b = spots[mathx.random(#spots)], spots[mathx.random(#spots)]
+        if wesnoth.map.distance_between(a.x, a.y, b.x, b.y) >= (W + H) / 4 then
+            pairs_ok[1] = {a.x, a.y, b.x, b.y}
+            break
+        end
+    end
+end
+if #pairs_ok > 0 then
+    local p = pairs_ok[mathx.random(#pairs_ok)]
+    wesnoth.wml_actions.terrain{x = p[1] .. "," .. p[3], y = p[2] .. "," .. p[4], terrain = "Zw"}
+end
+"""
+
+
+def random_sector_cfg():
+    """The Random Sector scenario. Players set the size, player count, planets and so on in the game
+    setup screen's generator settings; these are the defaults."""
+    return f"""#textdomain {TD}
+[multiplayer]
+    id=sn_random_sector
+    name= _ "Starnoth (Delta Quadrant)"
+    description= _ "An uncharted sector, generated anew for every game: asteroid ridges, nebula basins, ion storms, plasma fields and a pair of linked wormholes. Set the number of fleets and the sector's size in the generator settings. Random sectors can be unbalanced; regenerate until you like the starting positions."
+    scenario_generation=default
+    allow_era=sn_era
+    require_scenario=yes
+    [generator]
+        [scenario]
+            id=sn_random_sector
+            name= _ "Starnoth (Delta Quadrant)"
+            random_start_time=yes
+            theme=sn_lcars
+            allow_era=sn_era
+            {{SN_SCHEDULE}}
+            {{SN_MUSIC_PLAYLIST}}
+            {{SN_WORMHOLES}}
+            {{SN_BLACK_HOLES}}
+            [event]
+                name=prestart
+                [lua]
+                    code=<<{RANDOM_SECTOR_LUA}>>
+                [/lua]
+            [/event]
+        [/scenario]
+        name=default
+        map_width=36
+        map_height=36
+        iterations=1200
+        hill_size=9
+        max_lakes=0
+        villages=28
+        castle_size=9
+        players=2
+        temperature_iterations=1200
+        temperature_size=6
+        roads=3
+        road_windiness=3
+        river_frequency=400
+        link_castles=yes
+
+        # terrain by height, highest first: asteroid ridges, open space, nebula basins
+        [height]
+            height=650
+            terrain=Zd
+        [/height]
+        [height]
+            height=520
+            terrain=Za
+        [/height]
+        [height]
+            height=230
+            terrain=Zs
+        [/height]
+        [height]
+            height=0
+            terrain=Zn
+        [/height]
+        # temperature: hot basins become ion storms, the hottest open space plasma fields, cold low
+        # space dust clouds
+        [convert]
+            min_temperature=320
+            from=Zn
+            to=Zi
+        [/convert]
+        [convert]
+            min_temperature=640
+            from=Zs
+            to=Zp
+        [/convert]
+        [convert]
+            max_temperature=70
+            max_height=350
+            from=Zs
+            to=Zg
+        [/convert]
+
+        # warp trails (the generator's roads): drawn only over open space; through any other terrain the
+        # route passes without changing it. Dense asteroids are never crossed.
+        [road_cost]
+            terrain=Zs
+            cost=10
+            convert_to=Zt
+        [/road_cost]
+        [road_cost]
+            terrain=Zt
+            cost=2
+            convert_to=Zt
+        [/road_cost]
+        [road_cost]
+            terrain=Za
+            cost=30
+            convert_to=Za
+        [/road_cost]
+        [road_cost]
+            terrain=Zn
+            cost=40
+            convert_to=Zn
+        [/road_cost]
+        [road_cost]
+            terrain=Zi
+            cost=45
+            convert_to=Zi
+        [/road_cost]
+        [road_cost]
+            terrain=Zp
+            cost=45
+            convert_to=Zp
+        [/road_cost]
+        [road_cost]
+            terrain=Zg
+            cost=35
+            convert_to=Zg
+        [/road_cost]
+
+        # planetary systems, mostly in open space
+        [village]
+            terrain=Zs
+            convert_to=Zv
+            adjacent_liked=Zs, Zs, Zs, Zt, Zt, Za, Zn, Zg, Zv
+            rating=8
+        [/village]
+        [village]
+            terrain=Za
+            convert_to=Zv
+            adjacent_liked=Zs, Zs, Za, Zn
+            rating=4
+        [/village]
+        [village]
+            terrain=Zn
+            convert_to=Zv
+            adjacent_liked=Zs, Zn, Zn, Zi
+            rating=3
+        [/village]
+        [village]
+            terrain=Zg
+            convert_to=Zv
+            adjacent_liked=Zs, Zg, Zg
+            rating=3
+        [/village]
+        [castle]
+            valid_terrain=Zs, Za, Zn, Zg
+            min_distance=14
+        [/castle]
+        [naming]
+            base_names= _ "Kel,Vor,Tal,Rix,Ox,Ner,Sol,Var,Del,Cor,Zen,Bel,Ar,Tor,Quel,Mir"
+        [/naming]
+        [village_naming]
+            base_names= _ "Kel,Vor,Tal,Rix,Ox,Ner,Sol,Var,Del,Cor,Zen,Bel,Ar,Tor,Quel,Mir"
+        [/village_naming]
+    [/generator]
 [/multiplayer]
 """
 
@@ -855,6 +1194,9 @@ def build_images():
             if stem in ("asteroids", "dense"):
                 for f in range(art.ASTEROID_FRAMES):
                     save_png(art.asteroid_tile(stem, v, f), f"terrain/starnoth/{stem}{suffix}-A{f + 1:02d}.png")
+            if stem == "wormhole":
+                for f in range(art.WORMHOLE_FRAMES):
+                    save_png(art.wormhole_tile(f), f"terrain/starnoth/wormhole-A{f + 1:02d}.png")
             if stem == "planet":
                 for f in range(art.PLANET_FRAMES):
                     save_png(art.planet_tile(v, f), f"terrain/starnoth/planet{suffix}-A{f + 1:02d}.png")
@@ -875,6 +1217,12 @@ def build_images():
         save_png(art.cloud_icon(stem), f"terrain/starnoth/{stem}-icon.png")
     save_png(art.star_glow(), "terrain/starnoth/star-glow.png")
     save_png(art.star_icon(), "terrain/starnoth/star-icon.png")
+    for direction in art.WARP_EDGES:
+        save_png(art.warp_segment(direction), f"terrain/starnoth/warp-{direction}.png")
+    save_png(art.trail_icon(), "terrain/starnoth/trail-icon.png")
+    for f in range(art.BH_FRAMES):
+        save_png(art.blackhole_glow(f), f"terrain/starnoth/blackhole-glow-A{f + 1:02d}.png")
+    save_png(art.blackhole_icon(), "terrain/starnoth/blackhole-icon.png")
     for tid in ("planet", "shipyard"):
         save_png(art.terrain_type_icon(tid, 16), f"icons/terrain/terrain_type_{tid}.png")
         save_png(art.terrain_type_icon(tid, 30), f"icons/terrain/terrain_type_{tid}_30.png")
@@ -884,7 +1232,7 @@ def build_images():
     for key, (proj, col, icon, _, _) in FX.items():
         rgba = col + (255,)
         if proj == "ball":
-            save_png(art.projectile_ball(rgba, r=3 if key not in ("plasma", "thalaron") else 4),
+            save_png(art.projectile_ball(rgba, r=3),
                      f"projectiles/sn-{key}.png")
         elif proj == "bolt":
             save_png(art.projectile_bolt(rgba), f"projectiles/sn-{key}-n.png")
@@ -930,13 +1278,13 @@ def build():
 type="mp_era"
 version="{VERSION}"
 author="topi"
-description="Star Trek themed multiplayer era: five Delta Quadrant factions (Voyager era) with hero leaders, space terrain, four maps, an LCARS interface and an original soundtrack. Fan project for private games."
+description="Star Trek themed multiplayer era: four Delta Quadrant factions (Voyager era) with hero leaders, space terrain, four maps plus a random sector generator, an LCARS interface and an original soundtrack. Fan project for private games."
 """)
     write("translations/README.txt", "Translation (.mo) files for the wesnoth-Starnoth text domain go here.\n")
     write("macros.cfg", macros_cfg())
     write("terrain.cfg", terrain_cfg())
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "theme.cfg"), encoding="utf-8") as f:
-        write("theme.cfg", f.read())
+        write("theme.cfg", f.read().replace("@VERSION@", VERSION))
     write("units/_movetypes.cfg", f"#textdomain {TD}\n" + movetypes_wml() + "\n" + races_wml())
     for u in UNITS:
         write(f"units/{FACTION_DIR[u['race']]}_{uid(u['name'])[3:]}.cfg", unit_wml(u))
@@ -945,6 +1293,7 @@ description="Star Trek themed multiplayer era: five Delta Quadrant factions (Voy
         m = fn()
         write(f"maps/{key}.map", m.render())
         write(f"scenarios/{key}.cfg", scenario_cfg(key, title, desc, m))
+    write("scenarios/random_sector.cfg", random_sector_cfg())
     if not no_art:
         build_images()
     print(f"Built {len(UNITS)} units, {len(TERRAINS)} terrains, {len(maps.MAPS)} maps into {ROOT}")

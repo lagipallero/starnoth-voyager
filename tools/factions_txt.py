@@ -9,10 +9,8 @@ from build import disp  # noqa: E402
 from roster import FACTIONS, HEROES, TYPE_WORD, UNITS  # noqa: E402
 
 ABIL = {"heals4": "heals +4", "heals8": "heals +8", "cures": "cures (heals +8, cures poison)",
-        "leadership": "leadership", "skirmisher": "skirmisher", "regenerates": "regenerates",
-        "cloak": "cloak (hidden in nebula/ion storm)",
-        "nightcloak": "deep cloak (hidden in nebula/ion storm or at night)"}
-HULL = {"sn_cruiser": "cruiser", "sn_heavy": "heavy", "sn_light": "light craft", "sn_cloaker": "cloaker",
+        "leadership": "leadership", "skirmisher": "skirmisher", "regenerates": "regenerates"}
+HULL = {"sn_cruiser": "cruiser", "sn_heavy": "heavy", "sn_light": "light craft",
         "sn_borg": "Borg", "sn_bioship": "bioship"}
 
 

@@ -26,23 +26,22 @@ and in the in-game Help.
 
 **Leader: Captain Kathryn Janeway**, aboard **USS Voyager**, an Intrepid-class starship (leadership, 6 moves). Alignment: lawful.
 
-Stranded seventy thousand light years from home, Voyager has gathered a small Starfleet fleet around her. Every hull carries both phasers and torpedoes, shuttles scout far ahead, and the ship's holographic doctor keeps crews alive and turns stolen Borg nanoprobes into a weapon.
+Stranded seventy thousand light years from home, Voyager has gathered a small fleet around her: sister ships, Maquis raiders and shuttles, all of them ships seen in the series. Every hull carries both phasers and torpedoes, shuttles scout far ahead, and the ship's holographic doctor keeps crews alive and turns stolen Borg nanoprobes into a weapon.
 
 | Recruit | Role | Upgrade path |
 |---|---|---|
-| Miranda Cruiser | frontline | Miranda Cruiser → Excelsior Cruiser → Sovereign Flagship |
-| Oberth Science Vessel | support | Oberth Science Vessel → Olympic Hospital Ship |
+| Intrepid Cruiser | frontline | Intrepid Cruiser → Prometheus Cruiser → Armored Intrepid |
+| Nova Science Vessel | support | Nova Science Vessel → Nova Refit |
 | Shuttlecraft | scout | Shuttlecraft → Delta Flyer |
-| Steamrunner Frigate | ranged | Steamrunner Frigate → Akira Strike Cruiser |
-| Saladin Destroyer | frontline | Saladin Destroyer → Defiant Escort |
+| Maquis Raider | ranged | Maquis Raider → Maquis Strike Raider |
 | Emergency Medical Hologram | support (unique) | none: one per side per game |
 
-**Strengths:** every ship has a solid close-range and long-range attack; healers: the Oberth and the EMH heal +4, the Olympic cures and heals +8; the EMH's nanoprobes assimilate the ships he destroys; torpedoes (pierce) are strong against the Borg and Species 8472; lawful: +25% damage during Solar High and Solar Wane.  
-**Weaknesses:** no cloaking ships; weaker at night (Deep Dark, Null Watch); few high-damage burst attacks; only one EMH per game, so losing him is permanent.
+**Strengths:** every ship has a solid close-range and long-range attack; healers: the Nova and the EMH heal +4, the Nova Refit cures and heals +8; the EMH's nanoprobes assimilate the ships he destroys; torpedoes (pierce) are strong against the Borg and Species 8472; lawful: +25% damage during Solar High and Solar Wane.  
+**Weaknesses:** weaker at night (Deep Dark, Null Watch); few high-damage burst attacks; only one EMH per game, so losing him is permanent.
 
 ### Vidiian Sodality
 
-**Leader: Chief Surgeon Sulan**, aboard the **Sodality Command Ship** (leadership). Alignment: chaotic.
+**Leader: Surgeon Sulan**, aboard the **Sodality Command Ship** (leadership). Alignment: chaotic.
 
 For two thousand years the Phage has devoured the Vidiians' bodies, and they survive by harvesting organs from other species. Their ships are hunters: tractor beams to hold, surgical teams to take, and Phage bio-weapons to weaken.
 
@@ -51,28 +50,11 @@ For two thousand years the Phage has devoured the Vidiians' bodies, and they sur
 | Vidiian Warship | frontline | Vidiian Warship → Vidiian Battle Cruiser → Sodality Flagship |
 | Vidiian Harvester | raider | Vidiian Harvester → Vidiian Harvest Ship |
 | Vidiian Scout | scout | Vidiian Scout → Vidiian Interceptor |
-| Vidiian Bioweapon Frigate | ranged | Vidiian Bioweapon Frigate → Vidiian Plague Cruiser |
+| Vidiian Phage Frigate | ranged | Vidiian Phage Frigate → Vidiian Plague Cruiser |
 | Vidiian Medical Ship | support | Vidiian Medical Ship → Vidiian Surgical Ship |
 
 **Strengths:** harvesting and surgical teams drain (heal themselves as they hit); Phage bio-torpedoes poison; tractor beams slow; healers: the Medical Ship heals +4, the Surgical Ship cures and heals +8; chaotic: +25% damage during Deep Dark and Null Watch.  
-**Weaknesses:** the Phage: slightly weaker hulls than other factions; no cloaking ships; weaker in daylight; poison does nothing to the Borg.
-
-### Romulan Star Empire
-
-**Leader: Commander Sela**, aboard the **IRW Khazara** (leadership, cloaking). Alignment: chaotic.
-
-The Romulan Star Empire is secretive, patient and ruthless. Its warbirds rely on cloaking devices and the dreaded plasma torpedo, a single slow shot that can cripple a ship outright. The Tal Shiar intelligence service and the enslaved Remans fight alongside the fleet, each in their own shadowy way.
-
-| Recruit | Role | Upgrade path |
-|---|---|---|
-| Mogai Escort | frontline | Mogai Escort → Valdore Warbird → D’deridex Warbird |
-| Romulan Bird-of-Prey | raider | Romulan Bird-of-Prey → Shrike Warbird |
-| Talon Scout | scout | Talon Scout → Norexan Recon Ship |
-| Tal Shiar Infiltrator | raider | Tal Shiar Infiltrator → Tal Shiar Operative |
-| Reman Assault Ship | frontline | Reman Assault Ship → Reman Warbird |
-
-**Strengths:** huge single-shot plasma torpedoes (fire); several cloaking ships; the Tal Shiar Operative is invisible at night anywhere; backstab: Tal Shiar ships deal double damage when an enemy is flanked; reman ships drain life with thalaron (arcane) attacks.  
-**Weaknesses:** plasma torpedoes have only one strike, so damage is very swingy; fragile hulls and no healers; almost all damage is fire; enemies that resist fire are tough nuts.
+**Weaknesses:** the Phage: slightly weaker hulls than other factions; weaker in daylight; poison does nothing to the Borg.
 
 ### Species 8472
 
@@ -89,7 +71,7 @@ Species 8472 come from fluidic space, a realm with no stars at all. When the Bor
 | Spawning Pod | support | Spawning Pod → Fluidic Nursery |
 
 **Strengths:** bio-energy beams (arcane) devastate the Borg; organic hulls resist phasers, plasma and subspace; cannot be assimilated; telepath bioships slow their targets; liminal: +25% damage at Stellar Dawn and Ion Dusk and never weakened by the stellar cycle.  
-**Weaknesses:** torpedoes (pierce) do +20% damage (nanoprobe warheads); slightly lower base damage to make up for liminal; no cloaking ships.
+**Weaknesses:** torpedoes (pierce) do +20% damage (nanoprobe warheads); slightly lower base damage to make up for liminal.
 
 ### The Borg Collective
 
@@ -108,6 +90,17 @@ The Borg Collective is a hive mind of cybernetic drones, and the Delta Quadrant 
 **Strengths:** adaptive shields: strong resistance to phasers (blade), plasma (fire) and polaron (cold); assimilation (plague): ships destroyed by it become Assimilated Vessels; many tractor beams that slow enemies; neutral: unaffected by the stellar cycle; cannot be poisoned or assimilated.  
 **Weaknesses:** slow: most Borg ships have only 4 moves; poor defense everywhere; vulnerable to torpedoes (pierce), kinetic (impact) and subspace (arcane) attacks, including Species 8472 bio-energy; assimilation does not work on ships orbiting a planet or on Species 8472.
 
+## Random map: Starnoth (Delta Quadrant)
+
+Besides the four hand-made maps, **Starnoth (Delta Quadrant)** builds a new map for every game with Wesnoth's own
+random map generator, set up for space: asteroid ridges and dense asteroid belts, open space, nebula basins,
+ion storms, plasma fields, dust clouds, planetary systems and shipyards linked by faint warp trails, plus a few
+stars, a black hole and a pair of linked wormholes.
+In the game setup screen, use the generator settings to choose the number of fleets (2 to 4 work well), the
+sector's size and the number of planets, and regenerate the map until the starting positions look fair:
+random sectors are not mirrored like the hand-made maps. The terrain rules live in `tools/build.py`
+(`random_sector_cfg`).
+
 ## Rule mapping
 
 Weapon types use Wesnoth's damage types, so the game still shows the original labels:
@@ -119,19 +112,21 @@ Weapon types use Wesnoth's damage types, so the game still shows the original la
 | kinetic (ramming, tractor beams) | impact |
 | plasma / disruptor | fire |
 | polaron / dampener / telepathy | cold |
-| subspace (Borg cutting beam, nanoprobes, bio-energy, thalaron) | arcane |
+| subspace (Borg cutting beam, nanoprobes, bio-energy) | arcane |
 
 | Terrain | Behaves like |
 |---------|--------------|
 | Open Space | flat |
-| Nebula | forest (cloaking ships hide here) |
+| Nebula | forest |
 | Asteroid Field / Dense Asteroids | hills / mountains |
-| Ion Storm | swamp (cloaking ships hide here) |
+| Ion Storm | swamp |
 | Plasma Field | sand |
 | Dust Cloud | shallow water |
 | Planetary System | village: income and repairs |
 | Shipyard / Shipyard Command | its own terrain: castle / keep, where leaders recruit |
-| Star, Black Hole | impassable |
+| Star, Black Hole | impassable; a black hole deals 8 damage to ships that start their turn next to it (never below 1 HP) |
+| Warp Trail | flat, exactly like Open Space: faint lanes charted between the shipyards (mirrored on the hand-made maps) |
+| Wormhole | flat; end a move on it to jump to the linked wormhole if no ship is on it, arriving with no moves left |
 
 Time of day is a "stellar cycle": Stellar Dawn → Solar High → Solar Wane → Ion Dusk →
 Deep Dark → Null Watch, with the usual lawful, chaotic and liminal bonuses.
@@ -161,6 +156,19 @@ configuration, which an add-on cannot change. The only place Wesnoth looks even 
 ```
 
 The images are generated by `tools/lcars.py` (`build_course`) into `userdata-overrides/images/footsteps/`.
+
+## Sound effects
+
+Weapon and explosion sounds were generated with ElevenLabs Sound Effects v3: one shot sound per weapon (phasers,
+photon/quantum/Borg torpedoes, disruptors, Borg cutting beams, tractor and dampener beams, deflector pulses,
+Phage torpedoes, Species 8472 bio-beams and telepathy, boarding teams, assimilation, bio-claws) plus shared
+energy, torpedo, metal and organic impacts and a ship explosion. A hit is the shot with its impact mixed in; a
+miss is the shot alone. They are levelled to the same loudness and ship inside the add-on (`Starnoth/sounds/`).
+Interface sounds (buttons, menus, turn bell) are Wesnoth's own.
+
+All four variations of every sound are kept in `sfx-source/elevenlabs/variants/`, and `picks.json` says which
+one the game uses. To swap one, change its number there and run `python3 tools/sfx_elevenlabs.py --offline`,
+then `python3 tools/build.py --no-art` and `./install.sh`.
 
 ## Music
 

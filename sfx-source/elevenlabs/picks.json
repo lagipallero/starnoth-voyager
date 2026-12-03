@@ -1,0 +1,23 @@
+{
+ "assimilate": 1,
+ "bioenergy": 4,
+ "boarding": 4,
+ "borg_t": 1,
+ "claws": 4,
+ "cutting": 2,
+ "dampener": 2,
+ "disruptor": 4,
+ "explosion": 4,
+ "impact_energy": 3,
+ "impact_metal": 1,
+ "impact_organic": 4,
+ "impact_torpedo": 4,
+ "phage": 1,
+ "phaser": 2,
+ "pulse": 4,
+ "quantum": 4,
+ "ram": 3,
+ "telepathy": 1,
+ "torpedo": 3,
+ "tractor": 1
+}
