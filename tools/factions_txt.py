@@ -13,7 +13,7 @@ ABIL = {"heals4": "heals +4", "heals8": "heals +8", "cures": "cures (heals +8, c
         "cloak": "cloak (hidden in nebula/ion storm)",
         "nightcloak": "deep cloak (hidden in nebula/ion storm or at night)"}
 HULL = {"sn_cruiser": "cruiser", "sn_heavy": "heavy", "sn_light": "light craft", "sn_cloaker": "cloaker",
-        "sn_borg": "Borg"}
+        "sn_borg": "Borg", "sn_bioship": "bioship"}
 
 
 def unit_block(u):

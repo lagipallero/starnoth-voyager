@@ -318,46 +318,6 @@ def draw_federation(p):
     return s.render()
 
 
-def draw_klingon(p):
-    s = Ship(tilt=p.get("tilt", 16), scale=p.get("scale", 1.0), cx=p.get("cx", 36))
-    hull = hexcol(p.get("hull", "#6d7a55"))
-    dark = shade(hull, 0.6)
-    hx, hrx, hry = p.get("head", (13, 4.5, 4))
-    neck = p.get("neck", (0, 10, 2.4))
-    bx, brx, bry = p.get("body", (-5, 7, 5))
-    span = p.get("span", 17)
-    sweep = p.get("sweep", 6)  # wing tip x offset (negative = swept back)
-    droop = p.get("droop", 0)
-    # wings
-    for sgn in (1, -1):
-        tip = (bx + sweep, sgn * span)
-        s.poly([(bx + brx * 0.6, sgn * bry * 0.4), tip, (tip[0] - 3, sgn * (span - 1.5)),
-                (bx - brx * 0.9, sgn * bry * 0.6)], shade(hull, 0.9))
-        s.line([(bx, sgn * bry * 0.5), (tip[0] - 0.5, tip[1] * 0.95)], dark, 0.5)
-        s.tc_poly([tip, (tip[0] - 3, sgn * (span - 1.5)), (tip[0] - 2.5, sgn * (span - 4.5)),
-                   (tip[0] + 0.8, sgn * (span - 3.5))])
-        s.glow_dot(tip[0] + 0.5, tip[1] - sgn * 1.5, 0.8, (90, 255, 90, 230))  # wing disruptor
-        if droop:
-            s.poly([(tip[0] - 1, sgn * (span - 1)), (tip[0] - 2.5 + droop, sgn * (span + 2.5)),
-                    (tip[0] - 4, sgn * (span - 1))], dark)
-    s.poly(Ship.ell(bx, 0, brx, bry), hull)
-    s.poly(Ship.ell(bx + 1, 0, brx * 0.5, bry * 0.5), shade(hull, 1.12))
-    if neck:
-        n0, n1, w = neck
-        s.poly([(n0, -w), (n1, -w * 0.6), (n1, w * 0.6), (n0, w)], shade(hull, 0.92))
-        s.line([(n0, 0), (n1, 0)], dark, 0.4)
-    s.poly(Ship.ell(hx, 0, hrx, hry), hull)
-    s.poly(Ship.ell(hx + hrx * 0.3, 0, hrx * 0.55, hry * 0.55), shade(hull, 1.15))
-    s.tc_poly([(hx - hrx * 0.7, -hry * 0.85), (hx - hrx * 0.3, -hry * 0.95),
-               (hx - hrx * 0.3, hry * 0.95), (hx - hrx * 0.7, hry * 0.85)])
-    s.glow_dot(hx + hrx * 0.95, 0, 1.0, (255, 60, 30, 255))  # torpedo launcher
-    s.glow_dot(bx - brx * 0.95, -bry * 0.3, 0.9, (255, 110, 50, 220))
-    s.glow_dot(bx - brx * 0.95, bry * 0.3, 0.9, (255, 110, 50, 220))
-    for k in range(3):
-        s.glow_dot(bx - 1 + k * 1.8, bry * 0.75, 0.35, (255, 200, 150, 150))
-    return s.render()
-
-
 def _mask(s, pts):
     m = Image.new("L", s.hull.size, 0)
     ImageDraw.Draw(m).polygon(s.T(pts), fill=255)
@@ -410,98 +370,147 @@ def draw_romulan(p):
     return s.render()
 
 
-def draw_jemhadar(p):
-    s = Ship(tilt=p.get("tilt", 16), scale=p.get("scale", 1.0), cx=p.get("cx", 36))
-    hull = hexcol(p.get("hull", "#6a6f9a"))
-    dark = shade(hull, 0.55)
-    L = p.get("length", 13)
-    W = p.get("width", 7)
-    pods = p.get("pods", True)
-    s.poly([(L, 0), (L * 0.35, W * 0.55), (-L * 0.4, W), (-L, W * 0.55), (-L * 0.85, 0),
-            (-L, -W * 0.55), (-L * 0.4, -W), (L * 0.35, -W * 0.55)], hull)
-    s.poly([(L * 0.75, 0), (L * 0.2, W * 0.35), (-L * 0.6, W * 0.45), (-L * 0.6, -W * 0.45),
-            (L * 0.2, -W * 0.35)], shade(hull, 1.15))
-    s.line([(L * 0.8, 0), (-L * 0.8, 0)], dark, 0.45)
-    for k in range(-2, 3):
-        s.line([(L * 0.1 - abs(k) * 1.5, k * W * 0.18), (-L * 0.55, k * W * 0.25)], dark, 0.3)
-    s.tc_poly([(-L * 0.4, W * 0.95), (-L * 0.95, W * 0.55), (-L * 0.8, W * 0.45), (-L * 0.35, W * 0.78)])
-    s.tc_poly([(-L * 0.4, -W * 0.95), (-L * 0.95, -W * 0.55), (-L * 0.8, -W * 0.45), (-L * 0.35, -W * 0.78)])
-    if pods:
-        for sgn in (1, -1):
-            s.poly(Ship.ell(-L * 0.55, sgn * W * 1.05, L * 0.45, W * 0.22), shade(hull, 0.85))
-            s.glow_line([(-L * 0.9, sgn * W * 1.05), (-L * 0.2, sgn * W * 1.05)], (190, 120, 255, 230), 0.7)
-    s.glow_dot(L * 0.92, 0, 1.0, (210, 140, 255, 255))
-    s.glow_dot(-L * 0.9, 0, 1.2, (180, 110, 255, 230))
-    for k in (-1, 1):
-        s.glow_dot(L * 0.1, k * W * 0.5, 0.5, (220, 180, 255, 200))
-    return s.render()
+def _curve(p0, p1, p2, n=12):
+    """Quadratic Bezier points from p0 through control p1 to p2."""
+    out = []
+    for i in range(n + 1):
+        t = i / n
+        out.append(((1 - t) ** 2 * p0[0] + 2 * (1 - t) * t * p1[0] + t * t * p2[0],
+                    (1 - t) ** 2 * p0[1] + 2 * (1 - t) * t * p1[1] + t * t * p2[1]))
+    return out
 
 
-def draw_cardassian(p):
+def _tapered(path, w0):
+    """Outline of a stroke along `path` that tapers from width w0 to a point."""
+    left, right = [], []
+    n = len(path) - 1
+    for i, (x, y) in enumerate(path):
+        x2, y2 = path[min(i + 1, n)]
+        x1, y1 = path[max(i - 1, 0)]
+        dx, dy = x2 - x1, y2 - y1
+        L = math.hypot(dx, dy) or 1
+        nx, ny = -dy / L, dx / L
+        w = w0 * (1 - i / n) ** 0.8 / 2
+        left.append((x + nx * w, y + ny * w))
+        right.append((x - nx * w, y - ny * w))
+    return left + list(reversed(right))
+
+
+def draw_vidiian(p):
+    """Vidiian ships: a long arrowhead hull with forward-swept claw wings and a dorsal ridge."""
     s = Ship(tilt=p.get("tilt", 16), scale=p.get("scale", 1.0), cx=p.get("cx", 36))
-    hull = hexcol(p.get("hull", "#b79f73"))
+    hull = hexcol(p.get("hull", "#626b52"))
     dark = shade(hull, 0.55)
     L = p.get("length", 14)
-    hr = p.get("head", 5.5)
-    wing = p.get("wing", 9)
-    # tail/wings
-    s.poly([(L * 0.2, 0), (-L * 0.6, wing), (-L, wing * 0.8), (-L * 0.75, 0), (-L, -wing * 0.8),
-            (-L * 0.6, -wing)], shade(hull, 0.88))
-    s.poly(Ship.box(-L * 0.9, -1.6, L * 0.55, 1.6), shade(hull, 0.95))
-    s.line([(-L * 0.85, 0), (L * 0.5, 0)], dark, 0.35)
-    # ankh head: ring with opening at the front
-    hx = L * 0.55 + hr * 0.6
-    s.poly(Ship.ell(hx, 0, hr, hr * 1.05), hull)
-    s.poly(Ship.ell(hx + hr * 0.25, 0, hr * 0.45, hr * 0.5), shade(hull, 0.45))
-    s.tc_poly([(-L * 0.6, wing), (-L, wing * 0.8), (-L * 0.92, wing * 0.62), (-L * 0.55, wing * 0.8)])
-    s.tc_poly([(-L * 0.6, -wing), (-L, -wing * 0.8), (-L * 0.92, -wing * 0.62), (-L * 0.55, -wing * 0.8)])
-    s.glow_dot(hx + hr * 0.25, 0, 1.6, (255, 190, 90, 240))  # spiral-wave disruptor
-    s.glow_dot(-L * 0.9, 0, 1.0, (255, 170, 80, 220))
+    W = p.get("width", 9)
+    if p.get("pods"):  # harvester: organ storage pods slung under the wings
+        for sgn in (1, -1):
+            s.poly(Ship.ell(-L * 0.35, sgn * W * 0.75, L * 0.35, W * 0.2), shade(hull, 0.8))
+            s.glow_dot(-L * 0.35, sgn * W * 0.75, 0.7, (255, 120, 90, 220))
+    if p.get("tanks"):  # bio-weapon tanks along the spine
+        for k in range(3):
+            s.poly(Ship.ell(-L * 0.55 + k * L * 0.3, 0, L * 0.11, W * 0.22), shade(hull, 0.85))
+    # swept wings that hook forward at the tips like claws
+    for sgn in (1, -1):
+        s.poly([(L * 0.25, sgn * W * 0.2), (-L * 0.15, sgn * W * 0.95), (L * 0.2, sgn * W * 1.05),
+                (L * 0.05, sgn * W * 1.25), (-L * 0.45, sgn * W * 1.05), (-L * 0.65, sgn * W * 0.35)],
+               shade(hull, 0.92))
+        s.tc_poly([(L * 0.2, sgn * W * 1.05), (L * 0.05, sgn * W * 1.25), (-L * 0.15, sgn * W * 1.12),
+                   (-L * 0.05, sgn * W * 0.95)])
+        s.line([(L * 0.1, sgn * W * 0.3), (-L * 0.3, sgn * W * 0.95)], dark, 0.4)
+        s.glow_dot(L * 0.12, sgn * W * 1.1, 0.7, (255, 150, 60, 230))  # claw-tip disruptor
+    # main hull
+    s.poly([(L, 0), (L * 0.35, W * 0.38), (-L * 0.8, W * 0.42), (-L, W * 0.2), (-L, -W * 0.2),
+            (-L * 0.8, -W * 0.42), (L * 0.35, -W * 0.38)], hull)
+    s.poly([(L * 0.75, 0), (L * 0.25, W * 0.2), (-L * 0.6, W * 0.22), (-L * 0.6, -W * 0.22),
+            (L * 0.25, -W * 0.2)], shade(hull, 1.12))
+    if p.get("ridge"):
+        s.poly(Ship.box(-L * 0.7, -0.9, L * 0.55, 0.9), shade(hull, 0.8))
+    s.line([(L * 0.85, 0), (-L * 0.9, 0)], dark, 0.35)
+    if p.get("medical"):  # Vidiian medical marking: a pale cross with a red core
+        s.poly(Ship.box(-L * 0.3, -W * 0.08, L * 0.1, W * 0.08), hexcol("#e8e6da"))
+        s.poly(Ship.box(-L * 0.18, -W * 0.25, -L * 0.02, W * 0.25), hexcol("#e8e6da"))
+        s.glow_dot(-L * 0.1, 0, 0.6, (255, 90, 80, 240))
+    s.glow_dot(L * 0.96, 0, 0.9, (255, 170, 70, 255))
+    s.glow_dot(-L * 0.98, W * 0.12, 0.9, (255, 120, 60, 220))
+    s.glow_dot(-L * 0.98, -W * 0.12, 0.9, (255, 120, 60, 220))
+    for k in range(3):
+        s.glow_dot(L * 0.1 - k * 2, W * 0.3, 0.3, (255, 220, 160, 150))
     return s.render()
 
 
-def draw_breen(p):
+def draw_bioship(p):
+    """Species 8472 bioship: an organic body with three forward-hooking prongs and a glowing bio-energy core."""
     s = Ship(tilt=p.get("tilt", 16), scale=p.get("scale", 1.0), cx=p.get("cx", 36))
-    hull = hexcol(p.get("hull", "#7d8a5e"))
-    dark = shade(hull, 0.55)
+    hull = hexcol(p.get("hull", "#c4ae84"))
+    dark = shade(hull, 0.6)
+    glow = p.get("glow", (255, 200, 70, 245))
     L = p.get("length", 13)
     W = p.get("width", 10)
-    # crescent / claw shape
-    outer = Ship.ell(0, 0, L, W, n=32, a0=-math.pi * 0.62, a1=math.pi * 0.62)
-    inner = Ship.ell(-L * 0.45, 0, L * 0.55, W * 0.55, n=24, a0=math.pi * 0.62, a1=-math.pi * 0.62)
-    s.poly(outer + inner, hull)
-    s.poly(Ship.ell(L * 0.15, 0, L * 0.5, W * 0.35), shade(hull, 1.1))
-    for k in range(5):
-        a = -0.9 + k * 0.45
-        s.line([(L * 0.3 * math.cos(a), W * 0.35 * math.sin(a)), (L * 0.92 * math.cos(a), W * 0.92 * math.sin(a))],
-               dark, 0.4)
-    tipA = (L * math.cos(math.pi * 0.62), W * math.sin(math.pi * 0.62))
-    for sgn in (1, -1):
-        s.tc_poly([(tipA[0], sgn * tipA[1]), (tipA[0] + 3.5, sgn * (tipA[1] + 0.3)),
-                   (tipA[0] + 3, sgn * (tipA[1] - 2.2)), (tipA[0] - 0.4, sgn * (tipA[1] - 2.0))])
-        s.glow_dot(tipA[0] + 0.5, sgn * tipA[1] * 0.92, 0.9, (140, 255, 230, 230))
-    s.glow_dot(L * 0.95, 0, 1.1, (140, 255, 230, 255))
-    return s.render()
-
-
-def draw_ketracel(p):
-    s = Ship(tilt=p.get("tilt", 16), scale=p.get("scale", 1.0), cx=p.get("cx", 36))
-    hull = hexcol(p.get("hull", "#8f8fb0"))
-    dark = shade(hull, 0.55)
-    L = p.get("length", 14)
-    s.poly(Ship.box(-L, -2, L * 0.6, 2), shade(hull, 0.9))
-    for k, xx in enumerate([-L * 0.7, -L * 0.25, L * 0.2]):
+    cl = p.get("center", 1.0)  # length of the central prong, relative
+    # body: a lumpy, ribbed teardrop trailing behind the prongs
+    body = [(-L * 0.05 + L * 0.45 * math.cos(a), W * 0.42 * math.sin(a) * (1 + 0.08 * math.sin(5 * a)))
+            for a in [i * 2 * math.pi / 40 for i in range(40)]]
+    s.poly(body, hull, bevel=3)
+    if p.get("pod"):  # spawning pod: swollen sacs on the flanks
         for sgn in (1, -1):
-            s.poly(Ship.ell(xx, sgn * 4, 3.3, 2.6), hull)
-            s.poly(Ship.ell(xx - 0.4, sgn * 4, 1.4, 1.1), hexcol("#f2f2f2"))  # ketracel white
-    s.poly(Ship.ell(L * 0.75, 0, 3.5, 3), shade(hull, 1.1))
-    s.tc_poly(Ship.box(-L * 0.95, -1.2, -L * 0.2, 1.2))
-    s.glow_dot(L * 0.95, 0, 0.9, (220, 150, 255, 240))
-    s.glow_dot(-L, 0, 1.1, (200, 140, 255, 220))
-    if p.get("command"):
-        s.poly(Ship.ell(L * 0.75, 0, 2, 4.5), shade(hull, 1.2), tc=False)
-        s.tc_poly(Ship.ell(L * 0.75, 0, 0.9, 3.6))
+            s.poly(Ship.ell(-L * 0.45, sgn * W * 0.42, L * 0.28, W * 0.24), shade(hull, 1.08), bevel=3)
+            s.glow_dot(-L * 0.45, sgn * W * 0.42, 1.0, (255, 230, 150, 160))
+    # prongs: two side claws curving forward and a straight central spike
+    for sgn in (1, -1):
+        path = _curve((-L * 0.15, sgn * W * 0.25), (L * 0.05, sgn * W * 1.15), (L * 0.85, sgn * W * 0.55))
+        s.poly(_tapered(path, W * 0.32), shade(hull, 0.95), bevel=2.5)
+        s.line(path[1:-3], dark, 0.35)
+        s.tc_poly(_tapered(path[1:5], W * 0.22))
+        s.glow_dot(*path[-2], 0.7, glow)
+    spike = _curve((-L * 0.05, 0), (L * 0.5 * cl, 0), (L * 0.95 * cl, 0), n=8)
+    s.poly(_tapered(spike, W * 0.3), shade(hull, 1.05), bevel=2.5)
+    s.line(spike[1:-2], dark, 0.3)
+    s.glow_dot(*spike[-2], 0.8, glow)
+    # ribs on the body
+    for k in range(4):
+        x = -L * 0.65 + k * L * 0.13
+        s.line([(x, -W * 0.3), (x + 0.8, 0), (x, W * 0.3)], dark, 0.3)
+    # bio-energy core
+    core = p.get("core", 1.8)
+    s.glow_dot(-L * 0.1, 0, core, glow)
+    s.glow_dot(-L * 0.1, 0, core * 0.45, (255, 255, 220, 255))
     return s.render()
+
+
+def draw_hologram(p):
+    """The Emergency Medical Hologram: a photonic figure standing on a mobile-emitter disc."""
+    s = Ship(tilt=0, scale=p.get("scale", 1.0), cx=36, cy=36)
+    uniform = hexcol("#2e3d55")
+    # emitter disc and light cone
+    s.glow_poly([(-6, 15), (6, 15), (2.5, -14), (-2.5, -14)], (120, 200, 255, 50))
+    s.poly(Ship.ell(0, 16, 8, 2.6), hexcol("#8a94a6"), bevel=1.5)
+    s.tc_poly(Ship.ell(0, 16, 8, 2.6, a0=0.2, a1=math.pi - 0.2, n=16) + [(0, 16)])
+    s.glow_dot(0, 15.6, 1.4, (150, 220, 255, 255))
+    # legs, torso (Starfleet medical uniform with team-colour shoulders), arms, head
+    s.poly(Ship.box(-3.2, 4, -0.6, 14.5), uniform, bevel=1.2)
+    s.poly(Ship.box(0.6, 4, 3.2, 14.5), uniform, bevel=1.2)
+    s.poly([(-5, -7), (5, -7), (4.2, 5), (-4.2, 5)], uniform, bevel=1.5)
+    s.poly([(-5, -7), (5, -7), (4.6, -3.5), (-4.6, -3.5)], shade(uniform, 1.3), tc=True, bevel=1.2)
+    s.poly([(-5, -6.5), (-7, 3), (-5.4, 3.3), (-3.8, -5)], uniform, bevel=1.2)
+    s.poly([(5, -6.5), (7, 3), (5.4, 3.3), (3.8, -5)], uniform, bevel=1.2)
+    s.poly(Ship.ell(-6.2, 3.8, 1.1, 1.1), hexcol("#d9b89c"), bevel=1)
+    s.poly(Ship.ell(6.2, 3.8, 1.1, 1.1), hexcol("#d9b89c"), bevel=1)
+    s.poly(Ship.box(-1.2, -9, 1.2, -7), hexcol("#d9b89c"), bevel=1)
+    s.poly(Ship.ell(0, -11.5, 3.1, 3.5), hexcol("#d9b89c"), bevel=2)
+    s.poly(Ship.ell(0, -13.3, 3.0, 1.6, a0=math.pi, a1=2 * math.pi, n=16), hexcol("#4a3a30"), bevel=1)
+    s.glow_dot(4, -6, 0.7, (140, 220, 255, 255))  # mobile emitter on the arm
+    img = s.render()
+    # photonic shimmer: blue tint and scan lines, slightly translucent
+    px = img.load()
+    for y in range(img.size[1]):
+        for x in range(img.size[0]):
+            r, g, b, a = px[x, y]
+            if a > 0:
+                k = 0.82 if y % 3 == 0 else 1.0
+                px[x, y] = (int(r * 0.8 * k), int(min(255, g * 0.9 + 12) * k), int(min(255, b + 40) * k),
+                            int(a * 0.9))
+    return img
 
 
 BORG_FACE = [hexcol("#4a4f52"), hexcol("#34383b"), hexcol("#25282a")]
@@ -638,12 +647,10 @@ def draw_borg(p):
 
 DRAWERS = {
     "federation": draw_federation,
-    "klingon": draw_klingon,
+    "vidiian": draw_vidiian,
     "romulan": draw_romulan,
-    "jemhadar": draw_jemhadar,
-    "cardassian": draw_cardassian,
-    "breen": draw_breen,
-    "ketracel": draw_ketracel,
+    "bioship": draw_bioship,
+    "hologram": draw_hologram,
     "borg": draw_borg,
 }
 
@@ -655,6 +662,8 @@ def draw_ship(style, params):
     params = dict(params)
     if style == "borg":
         params["scale"] = params.get("scale", 1.0) * 1.12
+    elif style == "bioship":  # organic hulls are drawn compact; enlarge them to match the other fleets
+        params["scale"] = params.get("scale", 1.0) * SPRITE_SCALE * 1.2
     else:
         params["scale"] = params.get("scale", 1.0) * SPRITE_SCALE
     return DRAWERS[style](params)

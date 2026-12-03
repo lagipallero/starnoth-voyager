@@ -1,6 +1,7 @@
 # Starnoth
 
-A Star Trek themed multiplayer add-on for [Battle for Wesnoth](https://www.wesnoth.org/) 1.18.
+A Star Trek themed multiplayer add-on for [Battle for Wesnoth](https://www.wesnoth.org/) 1.18, set in the
+Delta Quadrant of the Voyager era.
 It keeps Wesnoth's rules (hexes, time of day, villages, recruiting, XP, traits) and replaces
 the units, terrain and maps. There is no campaign. The soundtrack is original (see Music below).
 
@@ -23,37 +24,38 @@ and in the in-game Help.
 
 ### United Federation of Planets
 
-**Leader: Admiral Picard**, aboard the **USS Enterprise** (leadership). Alignment: lawful.
+**Leader: Captain Kathryn Janeway**, aboard **USS Voyager**, an Intrepid-class starship (leadership, 6 moves). Alignment: lawful.
 
-The Federation is an alliance of hundreds of worlds bound by a shared charter of peace and exploration. Starfleet is not built for war, yet its ships are the most versatile in the quadrant: every hull carries both phasers and torpedoes, and its science and hospital ships keep battered crews in the fight long after other fleets would have retreated.
+Stranded seventy thousand light years from home, Voyager has gathered a small Starfleet fleet around her. Every hull carries both phasers and torpedoes, shuttles scout far ahead, and the ship's holographic doctor keeps crews alive and turns stolen Borg nanoprobes into a weapon.
 
 | Recruit | Role | Upgrade path |
 |---|---|---|
 | Miranda Cruiser | frontline | Miranda Cruiser → Excelsior Cruiser → Sovereign Flagship |
 | Oberth Science Vessel | support | Oberth Science Vessel → Olympic Hospital Ship |
-| Danube Runabout | scout | Danube Runabout → Saber Interceptor |
+| Shuttlecraft | scout | Shuttlecraft → Delta Flyer |
 | Steamrunner Frigate | ranged | Steamrunner Frigate → Akira Strike Cruiser |
 | Saladin Destroyer | frontline | Saladin Destroyer → Defiant Escort |
+| Emergency Medical Hologram | support (unique) | none: one per side per game |
 
-**Strengths:** every ship has a solid close-range and long-range attack; healers: the Oberth heals +4, the Olympic cures and heals +8; torpedoes (pierce) are strong against the Borg; lawful: +25% damage during Solar High and Solar Wane.  
-**Weaknesses:** no cloaking ships and no special mobility on rough terrain; weaker at night (Deep Dark, Null Watch); few high-damage burst attacks.
+**Strengths:** every ship has a solid close-range and long-range attack; healers: the Oberth and the EMH heal +4, the Olympic cures and heals +8; the EMH's nanoprobes assimilate the ships he destroys; torpedoes (pierce) are strong against the Borg and Species 8472; lawful: +25% damage during Solar High and Solar Wane.  
+**Weaknesses:** no cloaking ships; weaker at night (Deep Dark, Null Watch); few high-damage burst attacks; only one EMH per game, so losing him is permanent.
 
-### Klingon Empire
+### Vidiian Sodality
 
-**Leader: Chancellor Martok**, aboard the **IKS Negh’Var** (leadership). Alignment: chaotic.
+**Leader: Chief Surgeon Sulan**, aboard the **Sodality Command Ship** (leadership). Alignment: chaotic.
 
-The Klingon Empire is a warrior culture that lives for honor and glory in battle. Its ships are rugged and heavily armed at close range, and its captains would rather ram an enemy than retreat. Klingon Birds-of-Prey pioneered tactical cloaking, appearing out of nebulae to strike without warning.
+For two thousand years the Phage has devoured the Vidiians' bodies, and they survive by harvesting organs from other species. Their ships are hunters: tractor beams to hold, surgical teams to take, and Phage bio-weapons to weaken.
 
 | Recruit | Role | Upgrade path |
 |---|---|---|
-| D7 Battlecruiser | frontline | D7 Battlecruiser → K’t’inga Battlecruiser → Vor’cha Attack Cruiser |
-| B’rel Bird-of-Prey | raider | B’rel Bird-of-Prey → K’vort Bird-of-Prey |
-| Raptor Scout | scout | Raptor Scout → Heavy Raptor |
-| Klingon Boarding Shuttle | frontline | Klingon Boarding Shuttle → Klingon Assault Transport |
-| Klingon Escort | ranged | Klingon Escort → Klingon Torpedo Cruiser |
+| Vidiian Warship | frontline | Vidiian Warship → Vidiian Battle Cruiser → Sodality Flagship |
+| Vidiian Harvester | raider | Vidiian Harvester → Vidiian Harvest Ship |
+| Vidiian Scout | scout | Vidiian Scout → Vidiian Interceptor |
+| Vidiian Bioweapon Frigate | ranged | Vidiian Bioweapon Frigate → Vidiian Plague Cruiser |
+| Vidiian Medical Ship | support | Vidiian Medical Ship → Vidiian Surgical Ship |
 
-**Strengths:** hard-hitting close-range disruptors (fire); berserk boarding parties that fight until one side is destroyed; birds-of-Prey cloak inside nebulae and ion storms; chaotic: +25% damage during Deep Dark and Null Watch.  
-**Weaknesses:** no healers: damaged ships must retreat to planets; weak long-range attacks; weaker in daylight (Solar High, Solar Wane).
+**Strengths:** harvesting and surgical teams drain (heal themselves as they hit); Phage bio-torpedoes poison; tractor beams slow; healers: the Medical Ship heals +4, the Surgical Ship cures and heals +8; chaotic: +25% damage during Deep Dark and Null Watch.  
+**Weaknesses:** the Phage: slightly weaker hulls than other factions; no cloaking ships; weaker in daylight; poison does nothing to the Borg.
 
 ### Romulan Star Empire
 
@@ -72,39 +74,39 @@ The Romulan Star Empire is secretive, patient and ruthless. Its warbirds rely on
 **Strengths:** huge single-shot plasma torpedoes (fire); several cloaking ships; the Tal Shiar Operative is invisible at night anywhere; backstab: Tal Shiar ships deal double damage when an enemy is flanked; reman ships drain life with thalaron (arcane) attacks.  
 **Weaknesses:** plasma torpedoes have only one strike, so damage is very swingy; fragile hulls and no healers; almost all damage is fire; enemies that resist fire are tough nuts.
 
-### Dominion Alliance
+### Species 8472
 
-**Leader: The Female Changeling**, aboard the **Founder Flagship** (leadership). Alignment: mixed (Jem'Hadar neutral, Cardassians lawful, Breen chaotic).
+**Leader: Valerie Archer**, aboard **Bioship Alpha** (leadership, regenerates). Alignment: liminal.
 
-The Dominion rules the Gamma Quadrant through the shapeshifting Founders. Its fleets are crewed by the genetically engineered Jem'Hadar, kept loyal by the drug ketracel-white, and commanded by the Vorta. In this war it fights alongside the Cardassian Union and the Breen Confederacy.
+Species 8472 come from fluidic space, a realm with no stars at all. When the Borg tried to assimilate them, they came through quantum singularities in living bioships and tore the Collective apart. Their cells reject nanoprobes and they are powerful telepaths.
 
 | Recruit | Role | Upgrade path |
 |---|---|---|
-| Jem’Hadar Attack Ship | frontline | Jem’Hadar Attack Ship → Jem’Hadar Battle Cruiser → Jem’Hadar Battleship |
-| Breen Frigate | raider | Breen Frigate → Breen Warship |
-| Galor Cruiser | ranged | Galor Cruiser → Keldon Cruiser |
-| Hideki Fighter | scout | Hideki Fighter → Hideki Wing Leader |
-| Ketracel Tender | support | Ketracel Tender → Vorta Command Ship |
+| Bioship | frontline | Bioship → Battle Bioship → Bioship Array |
+| Singularity Scout | scout | Singularity Scout → Singularity Hunter |
+| Lancer Bioship | ranged | Lancer Bioship → Siege Bioship |
+| Telepath Bioship | support | Telepath Bioship → Telepath Overseer |
+| Spawning Pod | support | Spawning Pod → Fluidic Nursery |
 
-**Strengths:** polaron weapons (cold) that few factions resist; breen energy dampeners slow enemy ships; healers: the Ketracel Tender heals +4, the Vorta Command Ship cures and heals +8; mixed alignments: Jem'Hadar are neutral, Cardassians lawful, Breen chaotic.  
-**Weaknesses:** no cloaking ships; cardassian and Breen ships are each strong only at their own time of day; jem'Hadar lack the heavy armor of other frontline ships.
+**Strengths:** bio-energy beams (arcane) devastate the Borg; organic hulls resist phasers, plasma and subspace; cannot be assimilated; telepath bioships slow their targets; liminal: +25% damage at Stellar Dawn and Ion Dusk and never weakened by the stellar cycle.  
+**Weaknesses:** torpedoes (pierce) do +20% damage (nanoprobe warheads); slightly lower base damage to make up for liminal; no cloaking ships.
 
 ### The Borg Collective
 
 **Leader: The Borg Queen**, aboard the **Queen’s Vessel** (leadership, self-repair). Alignment: neutral.
 
-The Borg Collective is a hive mind of cybernetic drones that assimilates entire civilizations. Borg vessels are slow and ugly, but their adaptive shielding learns to resist energy weapons, their tractor beams hold prey in place, and every ship they destroy can be turned into another Borg vessel. Resistance is futile.
+The Borg Collective is a hive mind of cybernetic drones, and the Delta Quadrant is its home. Cubes are everywhere: the Borg Cube is a cheap level-1 ship and the backbone of every Borg fleet. Adaptive shielding learns to resist energy weapons, tractor beams hold prey in place, and every ship they destroy can be turned into another Borg vessel. Resistance is futile.
 
 | Recruit | Role | Upgrade path |
 |---|---|---|
+| Borg Cube | frontline (most common) | Borg Cube → Borg Tactical Cube → Borg Unimatrix Cube |
 | Assimilated Vessel | frontline | Assimilated Vessel → Borg Drone Ship |
 | Borg Probe | scout | Borg Probe → Borg Sphere |
-| Borg Tactical Probe | frontline | Borg Tactical Probe → Borg Tactical Sphere → Borg Cube |
 | Borg Pyramid | ranged | Borg Pyramid → Borg Diamond |
 | Borg Regeneration Node | support | Borg Regeneration Node → Borg Interlink Hub |
 
 **Strengths:** adaptive shields: strong resistance to phasers (blade), plasma (fire) and polaron (cold); assimilation (plague): ships destroyed by it become Assimilated Vessels; many tractor beams that slow enemies; neutral: unaffected by the stellar cycle; cannot be poisoned or assimilated.  
-**Weaknesses:** slow: most Borg ships have only 4 moves; poor defense everywhere; Borg ships are easy to hit; vulnerable to torpedoes (pierce), kinetic (impact) and subspace (arcane) attacks; assimilation does not work on ships orbiting a planet.
+**Weaknesses:** slow: most Borg ships have only 4 moves; poor defense everywhere; vulnerable to torpedoes (pierce), kinetic (impact) and subspace (arcane) attacks, including Species 8472 bio-energy; assimilation does not work on ships orbiting a planet or on Species 8472.
 
 ## Rule mapping
 
@@ -116,8 +118,8 @@ Weapon types use Wesnoth's damage types, so the game still shows the original la
 | torpedo | pierce |
 | kinetic (ramming, tractor beams) | impact |
 | plasma / disruptor | fire |
-| polaron / dampener | cold |
-| subspace (Borg cutting beam, thalaron) | arcane |
+| polaron / dampener / telepathy | cold |
+| subspace (Borg cutting beam, nanoprobes, bio-energy, thalaron) | arcane |
 
 | Terrain | Behaves like |
 |---------|--------------|
@@ -132,7 +134,7 @@ Weapon types use Wesnoth's damage types, so the game still shows the original la
 | Star, Black Hole | impassable |
 
 Time of day is a "stellar cycle": Stellar Dawn → Solar High → Solar Wane → Ion Dusk →
-Deep Dark → Null Watch, with the usual lawful and chaotic bonuses.
+Deep Dark → Null Watch, with the usual lawful, chaotic and liminal bonuses.
 
 ## Starmap route line (affects all Wesnoth games)
 

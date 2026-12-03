@@ -47,6 +47,8 @@ MOVETYPES = {
     "sn_light":   mt([1, 1, 1, 2, 2, 1, 2, 1, 1], [50, 40, 40, 40, 60, 60, 70, 40, 40], [110, 90, 120, 110, 100, 100]),
     "sn_cloaker": mt([1, 1, 2, 3, 2, 2, 3, 1, 1], [60, 40, 50, 40, 60, 70, 80, 40, 40], [100, 110, 100, 90, 100, 100]),
     "sn_borg":    mt([1, 2, 2, 2, 2, 2, 2, 1, 1], [70, 60, 60, 60, 70, 70, 70, 60, 60], [70, 100, 110, 80, 80, 120]),
+    # Species 8472: organic hulls shrug off energy weapons; nanoprobe-laced torpedoes (pierce) hurt
+    "sn_bioship": mt([1, 1, 2, 3, 2, 2, 3, 1, 1], [60, 50, 50, 40, 60, 70, 80, 40, 40], [80, 120, 100, 90, 100, 80]),
 }
 
 # ---------------------------------------------------------------------------
@@ -67,10 +69,14 @@ FX = {
     "borg_t":    ("ball", (80, 255, 120), "torpedo", "magic-missile-2.ogg", "magic-missile-2-miss.ogg"),
     "thalaron":  ("ball", (170, 255, 170), "pulse", "magic-dark-big.ogg", "magic-dark-big-miss.ogg"),
     "pulse":     ("ball", (150, 200, 255), "pulse", "magic-holy-1.ogg", "magic-holy-miss-1.ogg"),
+    "phage":     ("ball", (200, 230, 90), "torpedo", "magic-missile-2.ogg", "magic-missile-2-miss.ogg"),
+    "bioenergy": ("bolt", (255, 200, 70), "beam", "magic-holy-1.ogg", "magic-holy-miss-1.ogg"),
+    "telepathy": ("ball", (220, 140, 255), "pulse", "magic-faeriefire.ogg", "magic-faeriefire-miss.ogg"),
     # melee-only effects (no projectile)
     "boarding":  (None, (255, 120, 80), "boarding", "axe.ogg", "miss-1.ogg"),
     "ram":       (None, (255, 200, 120), "ram", "mace.ogg", "mace-miss.ogg"),
     "assimilate": (None, (70, 255, 110), "assimilate", "magic-dark.ogg", "magic-dark-miss.ogg"),
+    "claws":     (None, (255, 210, 120), "ram", "claws.ogg", "miss-1.ogg"),
 }
 
 TYPE_WORD = {"blade": "phaser", "pierce": "torpedo", "impact": "kinetic", "fire": "plasma",
@@ -87,30 +93,30 @@ def A(id_, label, type_, range_, dmg, num, fx, specials=()):
 # ---------------------------------------------------------------------------
 FACTIONS = [
     dict(id="Federation", race="sn_federation", name="United Federation of Planets",
-         names="USS Enterprise|USS Defiant|USS Voyager|USS Reliant|USS Excalibur|USS Lexington|USS Hood|USS Yorktown|"
+         names="USS Enterprise|USS Defiant|USS Reliant|USS Excalibur|USS Lexington|USS Hood|USS Yorktown|"
                "USS Intrepid|USS Endeavour|USS Valiant|USS Saratoga|USS Melbourne|USS Farragut|USS Constellation|"
                "USS Potemkin|USS Republic|USS Bozeman|USS Titan|USS Cerritos|USS Kearsarge|USS Archer|USS Discovery|"
                "USS Ahwahnee|USS Merrimack|USS Prometheus|USS Shenzhou|USS Aventine|USS Equinox|USS Thunderchild",
-         description="The <bold>text='United Federation of Planets'</bold> fields a versatile, well-rounded fleet. "
-                     "Starfleet ships rely on accurate phaser arrays and torpedo spreads, backed by science vessels "
-                     "that keep damaged crews in the fight. Strongest in the light of a nearby star.",
-         recruit=["Miranda Cruiser", "Oberth Science Vessel", "Danube Runabout", "Steamrunner Frigate",
-                  "Saladin Destroyer"],
-         leader=["Excelsior Cruiser", "Olympic Hospital Ship", "Saber Interceptor", "Akira Strike Cruiser",
-                 "Defiant Escort"],
+         description="The <bold>text='United Federation of Planets'</bold> has come to the Delta Quadrant with "
+                     "USS Voyager and the ships that rallied to her. Starfleet relies on accurate phaser arrays and "
+                     "torpedo spreads, shuttles that scout ahead, and a holographic doctor who can turn the Borg's own "
+                     "nanoprobes against the enemy. Strongest in the light of a nearby star.",
+         recruit=["Miranda Cruiser", "Oberth Science Vessel", "Shuttlecraft", "Steamrunner Frigate",
+                  "Saladin Destroyer", "Emergency Medical Hologram"],
+         leader=["USS Voyager"],
          pattern="fighter,fighter,archer,mixed fighter,scout,healer"),
-    dict(id="Klingon", race="sn_klingon", name="Klingon Empire",
-         names="IKS Rotarran|IKS Bortas|IKS Negh'Tev|IKS Ch'Tang|IKS Hegh'ta|IKS Amar|IKS Buruk|IKS Gr'oth|"
-               "IKS Koraga|IKS Malpara|IKS Pagh|IKS Qu'Vat|IKS T'Ong|IKS Vorn|IKS Kla'Diyus|IKS Drovana|IKS M'Char|"
-               "IKS Toh'Kaht|IKS Ya'Vang|IKS Somraw|IKS Kronos One|IKS Fek'lhr|IKS Qaw'Duj|IKS QIb",
-         description="The <bold>text='Klingon Empire'</bold> brings brutal close-range firepower. Disruptor cannons, "
-                     "berserk boarding parties and cloaked Birds-of-Prey that strike from nebulae. They fight best "
-                     "in the darkness between stars and have no dedicated repair ships.",
-         recruit=["D7 Battlecruiser", "BRel Bird of Prey", "Raptor Scout", "Klingon Boarding Shuttle",
-                  "Klingon Escort"],
-         leader=["Ktinga Battlecruiser", "Kvort Bird of Prey", "Heavy Raptor", "Klingon Assault Transport",
-                 "Klingon Torpedo Cruiser"],
-         pattern="fighter,fighter,mixed fighter,scout,archer"),
+    dict(id="Vidiian", race="sn_vidiian", name="Vidiian Sodality",
+         names="Sodality Vessel Dereth|Motura's Hope|Sulan's Hand|Denara|Etheel|Harvester Kel|Phage Run|"
+               "Ninth Graft|Sodality Ship Rais|Vidiian 117|Vidiian 340|Long Harvest|Second Heart|Donor Fleet 9|"
+               "Healer's Due|Grafter Tav|Surgeon Pel|Silent Ward",
+         description="The <bold>text='Vidiian Sodality'</bold> is a dying people. For two thousand years the Phage "
+                     "has eaten away at their bodies, and they survive by harvesting organs from other species. "
+                     "Vidiian ships hold their prey with tractor beams, drain them with surgical boarding teams and "
+                     "infect them with Phage bio-weapons. They fight best in the darkness between stars.",
+         recruit=["Vidiian Warship", "Vidiian Harvester", "Vidiian Scout", "Vidiian Bioweapon Frigate",
+                  "Vidiian Medical Ship"],
+         leader=["Sodality Command Ship"],
+         pattern="fighter,fighter,mixed fighter,scout,archer,healer"),
     dict(id="Romulan", race="sn_romulan", name="Romulan Star Empire",
          names="IRW Valdore|IRW Khazara|IRW Decius|IRW T'Met|IRW Haakona|IRW Belak|IRW Terix|IRW Devoras|"
                "IRW Genorex|IRW Vrax|IRW Rakhar|IRW Aidoann|IRW Ranarth|IRW Talvath|IRW Sheuz|IRW Kevratas|"
@@ -122,34 +128,32 @@ FACTIONS = [
                   "Reman Assault Ship"],
          leader=["Valdore Warbird", "Shrike Warbird", "Norexan Recon Ship", "Tal Shiar Operative", "Reman Warbird"],
          pattern="fighter,mixed fighter,archer,scout,fighter"),
-    dict(id="Dominion", race="sn_dominion", name="Dominion Alliance",
-         names="Jem'Hadar 1|Jem'Hadar 7|Ninth Order|Third Battalion|Vorta Dispatch|Kel Vorta|Gamma Seven|"
-               "Ketracel Run|Founder's Hand|Order of Obedience|Cardassian Ninth|Galor Prime|Breen Shroud|"
-               "Breen Cold Front|Weyoun's Word|Keevan's Watch|Omet'iklan|Ikat'ika",
-         description="The <bold>text='Dominion Alliance'</bold> combines Jem'Hadar shock troops with Cardassian "
-                     "cruisers and Breen ships that drain enemy power with energy dampeners. Ketracel tenders keep "
-                     "the fleet supplied. A flexible faction mixing lawful, neutral and chaotic ships.",
-         recruit=["Jem'Hadar Attack Ship", "Breen Frigate", "Galor Cruiser", "Hideki Fighter", "Ketracel Tender"],
-         leader=["Jem'Hadar Battle Cruiser", "Breen Warship", "Keldon Cruiser", "Hideki Wing Leader",
-                 "Vorta Command Ship"],
+    dict(id="Species8472", race="sn_species8472", name="Species 8472",
+         names="Fluidic One|Singularity 3|Bioship 8472-A|Bioship 8472-C|The Weed|Undying|Tide of Flesh|Deep Current|"
+               "Third Prong|Rift Born|Pale Hunter|Spawn of the Fluid|Nine as One|Silent Tide|Cold Bloom|Old Swell",
+         description="<bold>text='Species 8472'</bold> come from fluidic space, a realm with no stars at all. Their "
+                     "living bioships tear through hulls with bio-energy that the Borg cannot adapt to, and their "
+                     "cells cannot be assimilated. They fight best in the twilight between light and dark.",
+         recruit=["Bioship", "Singularity Scout", "Lancer Bioship", "Telepath Bioship", "Spawning Pod"],
+         leader=["Bioship Alpha"],
          pattern="fighter,fighter,archer,mixed fighter,scout,healer"),
     dict(id="Borg", race="sn_borg", name="The Borg Collective",
          names="Cube 001|Cube 112|Cube 247|Cube 630|Sphere 9|Sphere 16|Unimatrix 01|Unimatrix 325|Probe 42|"
                "Tactical 13|Node 7|Vinculum 3|Cube 1138|Sphere 74|Diamond 2|Unimatrix Zero",
-         description="<bold>text='The Borg Collective'</bold> is slow and relentless. Adaptive shielding shrugs off "
-                     "phasers and disruptors, tractor beams pin enemies in place, and fallen foes are assimilated "
-                     "into new Borg vessels. Borg are vulnerable to torpedoes, ramming and subspace weapons.",
-         recruit=["Assimilated Vessel", "Borg Probe", "Borg Tactical Probe", "Borg Pyramid",
-                  "Borg Regeneration Node"],
-         leader=["Borg Sphere", "Borg Tactical Sphere", "Borg Diamond", "Borg Interlink Hub"],
-         pattern="fighter,fighter,mixed fighter,scout,archer"),
+         description="<bold>text='The Borg Collective'</bold> rules the Delta Quadrant. Its cubes are everywhere: "
+                     "cheap, slow and relentless. Adaptive shielding shrugs off phasers and disruptors, tractor beams "
+                     "pin enemies in place, and fallen foes are assimilated into new Borg vessels. Borg are vulnerable "
+                     "to torpedoes, ramming and subspace weapons.",
+         recruit=["Borg Cube", "Assimilated Vessel", "Borg Probe", "Borg Pyramid", "Borg Regeneration Node"],
+         leader=["Queens Vessel"],
+         pattern="fighter,fighter,fighter,mixed fighter,scout,archer,fighter"),
 ]
 
 RACES = {
     "sn_federation": ("Federation", "Federation"),
-    "sn_klingon": ("Klingon", "Klingons"),
+    "sn_vidiian": ("Vidiian", "Vidiians"),
     "sn_romulan": ("Romulan", "Romulans"),
-    "sn_dominion": ("Dominion", "Dominion"),
+    "sn_species8472": ("Species 8472", "Species 8472"),
     "sn_borg": ("Borg", "Borg"),
 }
 
@@ -199,16 +203,27 @@ U("Olympic Hospital Ship", F, 2, 30, 38, 5, 90, "sn_cruiser", "lawful", [], "hea
   ("federation", dict(saucer=(0, 0.1, 0.1), sphere=(6, 8.5), nacelles=[(-14, -2, 6.5, 2.4), (-14, -2, -6.5, 2.4)])),
   "A dedicated hospital ship. Its medical bays can cure poisonings and repair heavy damage to adjacent allies.",
   abilities=["cures", "heals8"])
-U("Danube Runabout", F, 1, 15, 30, 8, 36, "sn_light", "lawful", ["Saber Interceptor"], "scout",
+U("Shuttlecraft", F, 1, 14, 28, 8, 34, "sn_light", "lawful", ["Delta Flyer"], "scout",
   [A("phaser", "phaser", "blade", "melee", 5, 2, "phaser"),
    A("torpedo", "micro-torpedo", "pierce", "ranged", 4, 3, "torpedo")],
-  ("federation", dict(saucer=(0, 0.1, 0.1), shuttle=(8, 3.5), scale=1.0)),
-  "Fast, cheap and versatile, runabouts scout ahead of the fleet and claim planets quickly.")
-U("Saber Interceptor", F, 2, 26, 40, 9, 80, "sn_light", "lawful", [], "scout",
+  ("federation", dict(saucer=(0, 0.1, 0.1), shuttle=(7, 3.2), scale=0.95)),
+  "A Type-9 shuttlecraft: small, fast and expendable. Voyager loses them by the dozen, and builds more.")
+U("Delta Flyer", F, 2, 26, 40, 9, 80, "sn_light", "lawful", [], "scout",
   [A("phaser", "phaser", "blade", "melee", 7, 3, "phaser"),
-   A("torpedo", "micro-torpedo", "pierce", "ranged", 6, 3, "torpedo")],
-  ("federation", dict(saucer=(4, 9, 9), nacelles=[(-9, 2, 9, 2.0), (-9, 2, -9, 2.0)], scale=0.95)),
-  "A nimble escort that can slip past enemy picket lines.", abilities=["skirmisher"])
+   A("torpedo", "photon torpedo", "pierce", "ranged", 6, 3, "torpedo")],
+  ("federation", dict(saucer=(0, 0.1, 0.1), arrow=(11, 5), nacelles=[(-11, 3, 6.5, 1.8), (-11, 3, -6.5, 1.8)],
+                      scale=0.95, hull="#b7bcc6")),
+  "A shuttle hand-built by Voyager's crew, with Borg-derived armor and a parametallic hull. It slips past enemy "
+  "picket lines.", abilities=["skirmisher"])
+U("Emergency Medical Hologram", F, 1, 20, 30, 6, 50, "sn_light", "lawful", [], "healer",
+  [A("nanoprobe", "nanoprobe injection", "arcane", "melee", 6, 2, "assimilate", ["assimilate"]),
+   A("hypospray", "sedative hypospray", "cold", "ranged", 4, 2, "dampener", ["slows"])],
+  ("hologram", dict()),
+  "Please state the nature of the medical emergency. Voyager's doctor, a hologram running on a mobile emitter. "
+  "He repairs adjacent ships, and his Borg nanoprobes turn any ship he destroys into an Assimilated Vessel for the "
+  "Federation.\n\nUnique: a side can recruit only one Emergency Medical Hologram per game.",
+  abilities=["heals4"], resist={"blade": 120, "pierce": 70, "impact": 70, "fire": 100, "cold": 100, "arcane": 120},
+  id_="Emergency Medical Hologram")
 U("Steamrunner Frigate", F, 1, 15, 32, 5, 40, "sn_cruiser", "lawful", ["Akira Strike Cruiser"], "archer",
   [A("phaser", "phaser", "blade", "melee", 4, 2, "phaser"),
    A("torpedo", "photon torpedo", "pierce", "ranged", 6, 3, "torpedo")],
@@ -231,69 +246,71 @@ U("Defiant Escort", F, 2, 34, 62, 4, 100, "sn_heavy", "lawful", [], "fighter",
   ("federation", dict(saucer=(0, 0.1, 0.1), arrow=(13, 8), scale=1.05)),
   "Officially an escort. In practice, a warship built to fight the Borg.")
 
-# ---- Klingon (chaotic) ----
-K = "sn_klingon"
-U("D7 Battlecruiser", K, 1, 15, 42, 5, 40, "sn_cruiser", "chaotic", ["Ktinga Battlecruiser"], "fighter",
-  [A("disruptor", "disruptor cannons", "fire", "melee", 8, 2, "disruptor"),
-   A("torpedo", "photon torpedo", "pierce", "ranged", 5, 2, "torpedo")],
-  ("klingon", dict(head=(13, 4.5, 4), neck=(0, 10, 2.2), body=(-6, 7, 5), span=11, sweep=-4)),
-  "The backbone of the Klingon Defense Force. Built to close the distance and pound enemies with disruptors.",
-  id_="D7 Battlecruiser")
-U("Ktinga Battlecruiser", K, 2, 32, 58, 5, 100, "sn_cruiser", "chaotic", ["Vorcha Attack Cruiser"], "fighter",
-  [A("disruptor", "disruptor cannons", "fire", "melee", 12, 2, "disruptor"),
-   A("torpedo", "photon torpedo", "pierce", "ranged", 7, 2, "torpedo")],
-  ("klingon", dict(head=(15, 5, 4.5), neck=(0, 12, 2.4), body=(-6, 8, 6), span=13, sweep=-5, scale=1.05)),
-  "An upgraded D7 with heavier armor and refitted disruptor banks.")
-U("Vorcha Attack Cruiser", K, 3, 50, 76, 5, 150, "sn_cruiser", "chaotic", [], "fighter",
-  [A("disruptor", "disruptor cannons", "fire", "melee", 15, 3, "disruptor"),
-   A("torpedo", "photon torpedo", "pierce", "ranged", 9, 3, "torpedo")],
-  ("klingon", dict(head=(15, 5, 4.2), neck=(2, 12, 2.6), body=(-6, 10, 6.5), span=15, sweep=-2, scale=1.1)),
-  "A frontline attack cruiser whose captains lead from the front.", abilities=["leadership"])
-U("BRel Bird of Prey", K, 1, 16, 32, 6, 38, "sn_cloaker", "chaotic", ["Kvort Bird of Prey"], "mixed fighter",
-  [A("disruptor", "wing disruptors", "fire", "melee", 6, 3, "disruptor"),
-   A("torpedo", "photon torpedo", "pierce", "ranged", 5, 2, "torpedo")],
-  ("klingon", dict(head=(11, 4, 3.5), neck=(2, 8, 1.8), body=(-3, 5, 4), span=16, sweep=4, droop=2)),
-  "A light raider that can cloak inside nebulae and ion storms to ambush unwary ships.",
-  abilities=["cloak"])
-U("Kvort Bird of Prey", K, 2, 30, 46, 6, 90, "sn_cloaker", "chaotic", [], "mixed fighter",
-  [A("disruptor", "wing disruptors", "fire", "melee", 9, 3, "disruptor"),
-   A("torpedo", "photon torpedo", "pierce", "ranged", 7, 2, "torpedo")],
-  ("klingon", dict(head=(12, 4.5, 4), neck=(2, 9, 2), body=(-3, 6, 4.5), span=19, sweep=4, droop=3,
-                   scale=1.05)),
-  "A larger Bird-of-Prey with a stronger cloak and heavier wing disruptors.", abilities=["cloak"])
-U("Raptor Scout", K, 1, 14, 30, 8, 34, "sn_light", "chaotic", ["Heavy Raptor"], "scout",
+# ---- Vidiian Sodality (chaotic) ----
+# Replaces the Klingons. Same chaotic slot and similar firepower, but with drain (organ harvesting),
+# poison (Phage bio-weapons) and a healer, paid for with slightly thinner hulls (the Phage).
+V = "sn_vidiian"
+U("Vidiian Warship", V, 1, 15, 40, 5, 40, "sn_cruiser", "chaotic", ["Vidiian Battle Cruiser"], "fighter",
+  [A("disruptor", "particle disruptor", "fire", "melee", 8, 2, "disruptor"),
+   A("torpedo", "energy torpedo", "pierce", "ranged", 5, 2, "torpedo")],
+  ("vidiian", dict(length=14, width=9)),
+  "The standard Vidiian warship: an angular, heavily armed hull that closes in fast and pounds its prey at close "
+  "range.")
+U("Vidiian Battle Cruiser", V, 2, 32, 56, 5, 100, "sn_cruiser", "chaotic", ["Sodality Flagship"], "fighter",
+  [A("disruptor", "particle disruptor", "fire", "melee", 12, 2, "disruptor"),
+   A("torpedo", "energy torpedo", "pierce", "ranged", 7, 2, "torpedo")],
+  ("vidiian", dict(length=16, width=11, scale=1.05)),
+  "A larger Vidiian warship with reinforced armor and heavier disruptor banks.")
+U("Sodality Flagship", V, 3, 50, 74, 5, 150, "sn_cruiser", "chaotic", [], "fighter",
+  [A("disruptor", "particle disruptor", "fire", "melee", 15, 3, "disruptor"),
+   A("torpedo", "energy torpedo", "pierce", "ranged", 9, 3, "torpedo")],
+  ("vidiian", dict(length=19, width=13, scale=1.1, ridge=True)),
+  "A capital ship of the Vidiian Sodality. Its commanders coordinate the harvest fleets around it.",
+  abilities=["leadership"])
+U("Vidiian Harvester", V, 1, 17, 34, 5, 40, "sn_light", "chaotic", ["Vidiian Harvest Ship"], "mixed fighter",
+  [A("boarding", "harvesting team", "blade", "melee", 6, 3, "boarding", ["drains"]),
+   A("tractor", "tractor beam", "impact", "ranged", 4, 2, "tractor", ["slows"])],
+  ("vidiian", dict(length=12, width=8, pods=True, hull="#6b6a52")),
+  "A harvesting ship. Its tractor beam holds a victim in place while surgical teams beam aboard to take the organs "
+  "the Phage has destroyed in their own bodies.")
+U("Vidiian Harvest Ship", V, 2, 31, 48, 5, 90, "sn_light", "chaotic", [], "mixed fighter",
+  [A("boarding", "harvesting team", "blade", "melee", 8, 3, "boarding", ["drains"]),
+   A("tractor", "tractor beam", "impact", "ranged", 6, 2, "tractor", ["slows"])],
+  ("vidiian", dict(length=14, width=10, pods=True, hull="#6b6a52", scale=1.05)),
+  "A veteran harvest ship whose crews have taken organs from a hundred species.")
+U("Vidiian Scout", V, 1, 14, 30, 8, 34, "sn_light", "chaotic", ["Vidiian Interceptor"], "scout",
   [A("disruptor", "disruptor", "fire", "melee", 5, 3, "disruptor"),
-   A("torpedo", "photon torpedo", "pierce", "ranged", 4, 2, "torpedo")],
-  ("klingon", dict(head=(9, 5, 3.5), neck=None, body=(-2, 8, 4), span=8, sweep=-6, scale=0.95,
-                   hull="#7a6b52")),
-  "A fast scout used to hunt down enemy patrols and claim distant planets.")
-U("Heavy Raptor", K, 2, 26, 42, 8, 80, "sn_light", "chaotic", [], "scout",
+   A("torpedo", "energy torpedo", "pierce", "ranged", 4, 2, "torpedo")],
+  ("vidiian", dict(length=11, width=6, scale=0.95, hull="#5c6450")),
+  "A fast patrol ship that roams the Delta Quadrant looking for healthy crews to harvest.")
+U("Vidiian Interceptor", V, 2, 26, 42, 8, 80, "sn_light", "chaotic", [], "scout",
   [A("disruptor", "disruptor", "fire", "melee", 7, 3, "disruptor"),
-   A("torpedo", "photon torpedo", "pierce", "ranged", 6, 2, "torpedo")],
-  ("klingon", dict(head=(10, 5.5, 4), neck=None, body=(-2, 9, 5), span=10, sweep=-6, scale=1.0,
-                   hull="#7a6b52")),
-  "An up-gunned Raptor with an enlarged warp core.")
-U("Klingon Boarding Shuttle", K, 1, 19, 34, 5, 40, "sn_light", "chaotic", ["Klingon Assault Transport"],
-  "fighter",
-  [A("boarding", "bat'leth boarding party", "blade", "melee", 4, 4, "boarding", ["berserk"])],
-  ("klingon", dict(head=(7, 5, 4.5), neck=None, body=(-3, 7, 5), span=6, sweep=-5, scale=0.9,
-                   hull="#5e5a50")),
-  "Klingon warriors who beam aboard enemy ships and fight to the death. Once they engage, they do not stop.")
-U("Klingon Assault Transport", K, 2, 32, 48, 5, 90, "sn_light", "chaotic", [], "fighter",
-  [A("boarding", "bat'leth boarding party", "blade", "melee", 6, 4, "boarding", ["berserk"])],
-  ("klingon", dict(head=(9, 6, 5), neck=None, body=(-4, 9, 6), span=8, sweep=-5, scale=1.0, hull="#5e5a50")),
-  "A transport packed with seasoned warriors who die with honor and take their enemies with them.")
-U("Klingon Escort", K, 1, 15, 34, 5, 40, "sn_cruiser", "chaotic", ["Klingon Torpedo Cruiser"], "archer",
-  [A("disruptor", "disruptor", "fire", "melee", 5, 2, "disruptor"),
-   A("torpedo", "photon torpedo", "pierce", "ranged", 6, 3, "torpedo")],
-  ("klingon", dict(head=(12, 5, 4.5), neck=(2, 9, 2.6), body=(-4, 6, 4.5), span=10, sweep=-2, hull="#4f5e4a")),
-  "A torpedo escort that supports the battle line from range.")
-U("Klingon Torpedo Cruiser", K, 2, 30, 48, 5, 90, "sn_cruiser", "chaotic", [], "archer",
-  [A("disruptor", "disruptor", "fire", "melee", 7, 2, "disruptor"),
-   A("torpedo", "torpedo barrage", "pierce", "ranged", 9, 3, "torpedo")],
-  ("klingon", dict(head=(14, 5.5, 5), neck=(2, 11, 2.8), body=(-5, 7, 5), span=12, sweep=-2, hull="#4f5e4a",
-                   scale=1.05)),
-  "A heavy cruiser built around forward torpedo launchers.")
+   A("torpedo", "energy torpedo", "pierce", "ranged", 6, 2, "torpedo")],
+  ("vidiian", dict(length=12, width=7, hull="#5c6450")),
+  "An up-gunned patrol ship that runs down fleeing prey.")
+U("Vidiian Bioweapon Frigate", V, 1, 16, 32, 5, 40, "sn_cruiser", "chaotic", ["Vidiian Plague Cruiser"], "archer",
+  [A("disruptor", "disruptor", "fire", "melee", 4, 2, "disruptor"),
+   A("phage", "Phage bio-torpedo", "pierce", "ranged", 5, 2, "phage", ["poison"])],
+  ("vidiian", dict(length=13, width=8, hull="#56604a", tanks=True)),
+  "A frigate that fires torpedoes laced with the Phage. Infected crews keep weakening until they are cured or "
+  "reach a planet.")
+U("Vidiian Plague Cruiser", V, 2, 30, 46, 5, 90, "sn_cruiser", "chaotic", [], "archer",
+  [A("disruptor", "disruptor", "fire", "melee", 6, 2, "disruptor"),
+   A("phage", "Phage bio-torpedo", "pierce", "ranged", 7, 3, "phage", ["poison"])],
+  ("vidiian", dict(length=15, width=10, hull="#56604a", tanks=True, scale=1.05)),
+  "A heavy bio-weapon carrier. Few crews survive a full Phage barrage.")
+U("Vidiian Medical Ship", V, 1, 16, 28, 5, 34, "sn_cruiser", "chaotic", ["Vidiian Surgical Ship"], "healer",
+  [A("boarding", "surgical team", "blade", "melee", 4, 2, "boarding", ["drains"]),
+   A("disruptor", "disruptor", "fire", "ranged", 4, 2, "disruptor")],
+  ("vidiian", dict(length=12, width=8, hull="#7a7a66", medical=True)),
+  "The Vidiians are the finest surgeons in the quadrant. Their medical ships patch up adjacent ships every turn.",
+  abilities=["heals4"])
+U("Vidiian Surgical Ship", V, 2, 30, 38, 5, 90, "sn_cruiser", "chaotic", [], "healer",
+  [A("boarding", "surgical team", "blade", "melee", 5, 2, "boarding", ["drains"]),
+   A("disruptor", "disruptor", "fire", "ranged", 6, 2, "disruptor")],
+  ("vidiian", dict(length=14, width=10, hull="#7a7a66", medical=True, scale=1.05)),
+  "A floating surgical bay. It cures infections and repairs heavy damage on adjacent allies.",
+  abilities=["cures", "heals8"])
 
 # ---- Romulan (chaotic) ----
 R = "sn_romulan"
@@ -359,76 +376,79 @@ U("Reman Warbird", R, 2, 34, 58, 4, 100, "sn_heavy", "chaotic", [], "fighter",
                    beak_glow=True)),
   "A predatory Reman warship armed with an experimental thalaron array.")
 
-# ---- Dominion (mixed alignments) ----
-D = "sn_dominion"
-U("Jem'Hadar Attack Ship", D, 1, 15, 38, 6, 40, "sn_cruiser", "neutral", ["Jem'Hadar Battle Cruiser"], "fighter",
-  [A("polaron", "polaron beam", "cold", "melee", 7, 3, "polaron"),
-   A("torpedo", "polaron torpedo", "cold", "ranged", 6, 2, "polaron_t")],
-  ("jemhadar", dict(length=12, width=6.5)),
-  "Small, fast and fearless. Jem'Hadar attack ships press the attack without regard for losses.",
-  id_="Jemhadar Attack Ship")
-U("Jem'Hadar Battle Cruiser", D, 2, 32, 56, 5, 100, "sn_cruiser", "neutral", ["Jem'Hadar Battleship"], "fighter",
-  [A("polaron", "polaron beam", "cold", "melee", 10, 3, "polaron"),
-   A("torpedo", "polaron torpedo", "cold", "ranged", 8, 2, "polaron_t"),
-   A("ram", "ramming run", "impact", "melee", 20, 1, "ram")],
-  ("jemhadar", dict(length=15, width=9, scale=1.05)),
-  "A larger Jem'Hadar cruiser. Its crews will ram the enemy if ordered to.", id_="Jemhadar Battle Cruiser")
-U("Jem'Hadar Battleship", D, 3, 54, 80, 5, 150, "sn_heavy", "neutral", [], "fighter",
-  [A("polaron", "polaron beam", "cold", "melee", 13, 3, "polaron"),
-   A("torpedo", "polaron torpedo", "cold", "ranged", 11, 3, "polaron_t")],
-  ("jemhadar", dict(length=19, width=12, scale=1.08)),
-  "A massive battleship that anchors Dominion assaults.", abilities=["leadership"], id_="Jemhadar Battleship")
-U("Breen Frigate", D, 1, 16, 34, 5, 40, "sn_cruiser", "chaotic", ["Breen Warship"], "mixed fighter",
-  [A("disruptor", "disruptor", "fire", "melee", 5, 2, "disruptor"),
-   A("dampener", "energy dampener", "cold", "ranged", 6, 2, "dampener", ["slows"])],
-  ("breen", dict(length=12, width=10)),
-  "Breen ships carry energy dampeners that drain a target's power, leaving it crippled and slow.")
-U("Breen Warship", D, 2, 32, 48, 5, 90, "sn_cruiser", "chaotic", [], "mixed fighter",
-  [A("disruptor", "disruptor", "fire", "melee", 8, 2, "disruptor"),
-   A("dampener", "energy dampener", "cold", "ranged", 9, 2, "dampener", ["slows"])],
-  ("breen", dict(length=15, width=12, scale=1.05)),
-  "A heavy Breen warship whose dampener can shut down an entire flagship.")
-U("Galor Cruiser", D, 1, 16, 40, 5, 40, "sn_cruiser", "lawful", ["Keldon Cruiser"], "archer",
-  [A("phaser", "phaser", "blade", "melee", 4, 2, "phaser"),
-   A("spiral", "spiral-wave disruptor", "fire", "ranged", 6, 3, "spiral")],
-  ("cardassian", dict(length=14, head=5, wing=8)),
-  "A Cardassian cruiser whose spiral-wave disruptor makes it a dependable line ship.")
-U("Keldon Cruiser", D, 2, 30, 52, 5, 90, "sn_cruiser", "lawful", [], "archer",
-  [A("phaser", "phaser", "blade", "melee", 6, 2, "phaser"),
-   A("spiral", "spiral-wave disruptor", "fire", "ranged", 9, 3, "spiral")],
-  ("cardassian", dict(length=16, head=6, wing=10, scale=1.05)),
-  "An up-armored Galor variant with a reinforced disruptor emitter.")
-U("Hideki Fighter", D, 1, 13, 26, 8, 32, "sn_light", "lawful", ["Hideki Wing Leader"], "scout",
-  [A("disruptor", "disruptor", "fire", "melee", 5, 2, "spiral"),
-   A("spiral", "disruptor", "fire", "ranged", 4, 2, "spiral")],
-  ("cardassian", dict(length=9, head=3.5, wing=7, hull="#a58c62", scale=0.9)),
-  "A small Cardassian patrol fighter.")
-U("Hideki Wing Leader", D, 2, 26, 36, 8, 80, "sn_light", "lawful", [], "scout",
-  [A("disruptor", "disruptor", "fire", "melee", 6, 3, "spiral"),
-   A("spiral", "disruptor", "fire", "ranged", 5, 3, "spiral")],
-  ("cardassian", dict(length=10, head=4, wing=8, hull="#a58c62")),
-  "A veteran Hideki pilot who coordinates the fighters around them.", abilities=["leadership"])
-U("Ketracel Tender", D, 1, 16, 28, 5, 34, "sn_cruiser", "neutral", ["Vorta Command Ship"], "healer",
-  [A("ram", "deflector ram", "impact", "melee", 4, 2, "ram"),
-   A("polaron", "polaron beam", "cold", "ranged", 4, 2, "polaron")],
-  ("ketracel", dict(length=12)),
-  "A supply ship that carries ketracel-white to the Jem'Hadar and makes field repairs to adjacent ships.",
-  abilities=["heals4"])
-U("Vorta Command Ship", D, 2, 30, 38, 5, 90, "sn_cruiser", "neutral", [], "healer",
-  [A("ram", "deflector ram", "impact", "melee", 5, 2, "ram"),
-   A("polaron", "polaron beam", "cold", "ranged", 7, 2, "polaron")],
-  ("ketracel", dict(length=14, command=True, scale=1.05)),
-  "A Vorta supervisor's ship. Its well-stocked bays cure and repair adjacent allies.",
+# ---- Species 8472 (liminal) ----
+# Replaces the Dominion. Liminal ships peak at Stellar Dawn and Ion Dusk and never take a time-of-day
+# penalty (about +8% on average), so base damage is a little lower than the other factions'.
+# Bio-energy (arcane) shreds the Borg; nanoprobe-laced torpedoes (pierce) are their weakness.
+S = "sn_species8472"
+U("Bioship", S, 1, 16, 40, 5, 40, "sn_bioship", "liminal", ["Battle Bioship"], "fighter",
+  [A("claws", "bio-claws", "impact", "melee", 6, 3, "claws"),
+   A("bioenergy", "bio-energy beam", "arcane", "ranged", 5, 2, "bioenergy")],
+  ("bioship", dict(length=13, width=10)),
+  "A living ship grown in fluidic space. Its three hooked prongs tear into enemy hulls, and its organic armor shrugs "
+  "off energy weapons.")
+U("Battle Bioship", S, 2, 32, 56, 5, 100, "sn_bioship", "liminal", ["Bioship Array"], "fighter",
+  [A("claws", "bio-claws", "impact", "melee", 9, 3, "claws"),
+   A("bioenergy", "bio-energy beam", "arcane", "ranged", 7, 3, "bioenergy")],
+  ("bioship", dict(length=15, width=12, scale=1.05)),
+  "A mature bioship. A single one can cripple a Borg cube.")
+U("Bioship Array", S, 3, 52, 74, 5, 150, "sn_bioship", "liminal", [], "fighter",
+  [A("claws", "bio-claws", "impact", "melee", 12, 3, "claws"),
+   A("bioenergy", "focused bio-energy", "arcane", "ranged", 11, 3, "bioenergy")],
+  ("bioship", dict(length=17, width=14, scale=1.1, core=2.4)),
+  "The lead ship of a bioship formation. Linked together, nine of them can destroy a planet.",
+  abilities=["leadership"])
+U("Singularity Scout", S, 1, 15, 30, 8, 34, "sn_bioship", "liminal", ["Singularity Hunter"], "scout",
+  [A("claws", "bio-claws", "impact", "melee", 5, 2, "claws"),
+   A("bioenergy", "bio-energy beam", "arcane", "ranged", 4, 2, "bioenergy")],
+  ("bioship", dict(length=10, width=7, scale=0.9, hull="#b8a77e")),
+  "A small bioship that slips out of fluidic space through a quantum singularity to scout ahead of the swarm.")
+U("Singularity Hunter", S, 2, 26, 40, 9, 80, "sn_bioship", "liminal", [], "scout",
+  [A("claws", "bio-claws", "impact", "melee", 7, 2, "claws"),
+   A("bioenergy", "bio-energy beam", "arcane", "ranged", 5, 3, "bioenergy")],
+  ("bioship", dict(length=11, width=8, hull="#b8a77e")),
+  "A hunter that moves through enemy lines as if they were not there.", abilities=["skirmisher"])
+U("Lancer Bioship", S, 1, 16, 32, 5, 40, "sn_bioship", "liminal", ["Siege Bioship"], "archer",
+  [A("claws", "bio-claws", "impact", "melee", 4, 2, "claws"),
+   A("bioenergy", "bio-energy lance", "arcane", "ranged", 6, 3, "bioenergy")],
+  ("bioship", dict(length=14, width=8, center=1.3)),
+  "A bioship with an elongated central prong that focuses its bio-energy into a long-range lance.")
+U("Siege Bioship", S, 2, 30, 46, 5, 90, "sn_bioship", "liminal", [], "archer",
+  [A("claws", "bio-claws", "impact", "melee", 6, 2, "claws"),
+   A("bioenergy", "bio-energy lance", "arcane", "ranged", 7, 4, "bioenergy", ["marksman"])],
+  ("bioship", dict(length=16, width=9, center=1.35, scale=1.05)),
+  "A siege bioship whose lance rarely misses.")
+U("Telepath Bioship", S, 1, 16, 32, 5, 40, "sn_bioship", "liminal", ["Telepath Overseer"], "mixed fighter",
+  [A("claws", "bio-claws", "impact", "melee", 5, 2, "claws"),
+   A("telepathy", "telepathic assault", "cold", "ranged", 5, 2, "telepathy", ["slows"])],
+  ("bioship", dict(length=12, width=10, hull="#a89878", core=2.0, glow=(220, 140, 255, 240))),
+  "Species 8472 are powerful telepaths. This bioship floods enemy crews with alien thoughts, leaving them slow and "
+  "confused.")
+U("Telepath Overseer", S, 2, 32, 44, 5, 90, "sn_bioship", "liminal", [], "mixed fighter",
+  [A("claws", "bio-claws", "impact", "melee", 7, 2, "claws"),
+   A("telepathy", "telepathic assault", "cold", "ranged", 8, 2, "telepathy", ["slows"])],
+  ("bioship", dict(length=14, width=12, hull="#a89878", core=2.4, glow=(220, 140, 255, 240), scale=1.05)),
+  "A telepathic overseer that can paralyse a whole bridge crew.")
+U("Spawning Pod", S, 1, 16, 28, 5, 34, "sn_bioship", "liminal", ["Fluidic Nursery"], "healer",
+  [A("claws", "bio-claws", "impact", "melee", 4, 2, "claws"),
+   A("bioenergy", "bio-energy beam", "arcane", "ranged", 4, 2, "bioenergy")],
+  ("bioship", dict(length=11, width=9, hull="#cbb991", pod=True)),
+  "A soft-bodied pod that secretes healing fluid onto adjacent bioships.", abilities=["heals4"])
+U("Fluidic Nursery", S, 2, 30, 38, 5, 90, "sn_bioship", "liminal", [], "healer",
+  [A("claws", "bio-claws", "impact", "melee", 5, 2, "claws"),
+   A("bioenergy", "bio-energy beam", "arcane", "ranged", 6, 2, "bioenergy")],
+  ("bioship", dict(length=13, width=11, hull="#cbb991", pod=True, scale=1.05)),
+  "A nursery ship that regrows damaged tissue on adjacent allies and cures infections.",
   abilities=["cures", "heals8"])
 
 # ---- Borg (neutral) ----
 B = "sn_borg"
-U("Assimilated Vessel", B, 0, 8, 20, 4, 24, "sn_borg", "neutral", ["Borg Drone Ship"], "fighter",
+U("Assimilated Vessel", B, 0, 8, 20, 4, 24, "sn_borg", "neutral", ["Borg Drone Ship"], "mixed fighter",
   [A("assimilate", "assimilation", "arcane", "melee", 5, 2, "assimilate", ["assimilate"])],
   ("borg", dict(kind="assimilated", seed=3)),
   "A captured ship that has been grafted with Borg technology. Slow and weak, but any ship it destroys outside a "
   "planet's orbit is assimilated into a new vessel for the Collective.")
-U("Borg Drone Ship", B, 1, 15, 32, 4, 50, "sn_borg", "neutral", [], "fighter",
+U("Borg Drone Ship", B, 1, 15, 32, 4, 50, "sn_borg", "neutral", [], "mixed fighter",
   [A("assimilate", "assimilation", "arcane", "melee", 7, 3, "assimilate", ["assimilate"])],
   ("borg", dict(kind="probe", scale=0.75, seed=4)),
   "A vessel fully rebuilt by the Collective, carrying many drones.")
@@ -443,22 +463,23 @@ U("Borg Sphere", B, 2, 28, 46, 7, 80, "sn_borg", "neutral", [], "scout",
    A("tractor", "tractor beam", "impact", "ranged", 6, 2, "tractor", ["slows"])],
   ("borg", dict(kind="sphere", scale=0.85, seed=6)),
   "A fast-moving Borg sphere that is often deployed ahead of a cube.", costs={"forest": 1, "hills": 1})
-U("Borg Tactical Probe", B, 1, 17, 42, 4, 42, "sn_borg", "neutral", ["Borg Tactical Sphere"], "fighter",
+U("Borg Cube", B, 1, 16, 42, 4, 42, "sn_borg", "neutral", ["Borg Tactical Cube"], "fighter",
   [A("cutting", "cutting beam", "arcane", "melee", 8, 2, "cutting"),
-   A("torpedo", "Borg torpedo", "pierce", "ranged", 6, 2, "borg_t")],
-  ("borg", dict(kind="probe", scale=1.0, seed=7)),
-  "A heavily armed Borg probe that cuts through enemy hulls.")
-U("Borg Tactical Sphere", B, 2, 32, 60, 4, 100, "sn_borg", "neutral", ["Borg Cube"], "fighter",
+   A("torpedo", "Borg torpedo", "pierce", "ranged", 5, 2, "borg_t")],
+  ("borg", dict(kind="cube", scale=0.62, seed=7)),
+  "Resistance is futile. The Collective builds cubes faster than anyone can destroy them: the most common Borg ship "
+  "and the backbone of every Borg fleet.")
+U("Borg Tactical Cube", B, 2, 32, 60, 4, 100, "sn_borg", "neutral", ["Borg Unimatrix Cube"], "fighter",
   [A("cutting", "cutting beam", "arcane", "melee", 11, 3, "cutting"),
    A("torpedo", "Borg torpedo", "pierce", "ranged", 8, 2, "borg_t")],
-  ("borg", dict(kind="sphere", scale=1.0, seed=8)),
-  "A tactical sphere with reinforced armor and adaptive shielding.")
-U("Borg Cube", B, 3, 60, 92, 4, 150, "sn_borg", "neutral", [], "fighter",
+  ("borg", dict(kind="cube", scale=0.82, seed=8, armor=True)),
+  "A cube wrapped in extra armor plating, built to hold the line against Species 8472 and Starfleet alike.")
+U("Borg Unimatrix Cube", B, 3, 60, 90, 4, 150, "sn_borg", "neutral", [], "fighter",
   [A("cutting", "cutting beam", "arcane", "melee", 14, 3, "cutting"),
    A("torpedo", "Borg torpedo", "pierce", "ranged", 10, 2, "borg_t"),
    A("tractor", "tractor beam", "impact", "ranged", 10, 2, "tractor", ["slows"])],
-  ("borg", dict(kind="cube", scale=1.0, seed=9)),
-  "Resistance is futile. A Borg cube repairs itself, even in the middle of battle.",
+  ("borg", dict(kind="cube", scale=1.0, seed=9, armor=True)),
+  "A command cube housing a whole unimatrix of drones. It repairs itself, even in the middle of battle.",
   abilities=["regenerates"])
 U("Borg Pyramid", B, 1, 16, 34, 4, 40, "sn_borg", "neutral", ["Borg Diamond"], "archer",
   [A("cutting", "cutting beam", "arcane", "melee", 5, 2, "cutting"),
@@ -484,27 +505,28 @@ U("Borg Interlink Hub", B, 2, 30, 42, 4, 90, "sn_borg", "neutral", [], "healer",
 # ---- Hero leaders: every faction is always led by its named character ----
 # HEROES[faction id] = (ship type, character name given to the leader at game start)
 HEROES = {
-    "Federation": ("USS Enterprise", "Admiral Picard"),
-    "Klingon": ("IKS Neghvar", "Chancellor Martok"),
+    "Federation": ("USS Voyager", "Captain Kathryn Janeway"),
+    "Vidiian": ("Sodality Command Ship", "Chief Surgeon Sulan"),
     "Romulan": ("IRW Khazara", "Commander Sela"),
-    "Dominion": ("Founder Flagship", "The Female Changeling"),
+    "Species8472": ("Bioship Alpha", "Valerie Archer"),
     "Borg": ("Queens Vessel", "The Borg Queen"),
 }
 
-U("USS Enterprise", F, 2, 36, 60, 5, 120, "sn_cruiser", "lawful", [], "fighter",
-  [A("phaser", "phaser array", "blade", "melee", 10, 3, "phaser"),
-   A("torpedo", "quantum torpedo", "pierce", "ranged", 11, 2, "quantum")],
-  ("federation", dict(saucer=(8, 13, 9), neck=(-4, 2, 3), secondary=(-8, 9, 3), hull="#c8cdd5",
-                      nacelles=[(-22, -6, 8.5, 2.4), (-22, -6, -8.5, 2.4)], scale=1.1, cx=37)),
-  "The Sovereign-class flagship of Starfleet under the command of Admiral Picard. Its crew is the best in the "
-  "fleet, and nearby ships fight harder knowing the Enterprise is with them.", abilities=["leadership"])
-U("IKS Neghvar", K, 2, 36, 64, 5, 120, "sn_cruiser", "chaotic", [], "fighter",
-  [A("disruptor", "disruptor cannons", "fire", "melee", 13, 3, "disruptor"),
-   A("torpedo", "photon torpedo", "pierce", "ranged", 7, 2, "torpedo")],
-  ("klingon", dict(head=(16, 5.5, 4.5), neck=(2, 13, 2.8), body=(-7, 11, 7), span=16, sweep=-3, scale=1.08,
-                   hull="#5b6b4a")),
-  "The flagship of the Klingon Empire, commanded by Chancellor Martok. Martok leads from the front, and every "
-  "warrior near him fights for glory.", abilities=["leadership"])
+U("USS Voyager", F, 2, 36, 56, 6, 120, "sn_cruiser", "lawful", [], "fighter",
+  [A("phaser", "phaser array", "blade", "melee", 9, 3, "phaser"),
+   A("torpedo", "photon torpedo", "pierce", "ranged", 10, 2, "torpedo")],
+  ("federation", dict(saucer=(7, 13, 8), neck=(-6, 0, 3.4), secondary=(-6, 9, 3), hull="#c8cdd5",
+                      nacelles=[(-20, -7, 8, 2.2), (-20, -7, -8, 2.2)], scale=1.08, cx=37)),
+  "An Intrepid-class starship, small and fast, with bio-neural gel packs and variable-geometry nacelles. Captain "
+  "Kathryn Janeway has brought her crew through seventy thousand light years of hostile space, and every ship "
+  "near her fights harder for it.", abilities=["leadership"])
+U("Sodality Command Ship", V, 2, 36, 60, 5, 120, "sn_cruiser", "chaotic", [], "fighter",
+  [A("disruptor", "particle disruptor", "fire", "melee", 12, 3, "disruptor"),
+   A("tractor", "tractor beam", "impact", "ranged", 7, 2, "tractor", ["slows"])],
+  ("vidiian", dict(length=18, width=12, scale=1.06, ridge=True, hull="#5e6a4e")),
+  "The command ship of Sulan, a Vidiian surgeon who has spent his life fighting the Phage. He is brilliant, "
+  "polite and utterly without mercy, and his captains follow him for the organs his raids bring home.",
+  abilities=["leadership"])
 U("IRW Khazara", R, 2, 36, 56, 5, 120, "sn_cruiser", "chaotic", [], "fighter",
   [A("disruptor", "disruptor", "fire", "melee", 9, 3, "disruptor"),
    A("plasma", "plasma torpedo", "fire", "ranged", 18, 1, "plasma")],
@@ -512,12 +534,12 @@ U("IRW Khazara", R, 2, 36, 56, 5, 120, "sn_cruiser", "chaotic", [], "fighter",
                    beak_glow=True, hull="#3f7a5a")),
   "A D’deridex-class warbird under Commander Sela, daughter of Tasha Yar and a Romulan general. Sela is cunning "
   "and patient, and her warbird can vanish into a nebula.", abilities=["leadership", "cloak"])
-U("Founder Flagship", D, 2, 36, 62, 5, 120, "sn_cruiser", "neutral", [], "fighter",
-  [A("polaron", "polaron beam", "cold", "melee", 10, 3, "polaron"),
-   A("torpedo", "polaron torpedo", "cold", "ranged", 9, 3, "polaron_t")],
-  ("jemhadar", dict(length=18, width=12, scale=1.0, hull="#8a7aa8")),
-  "The command ship of the Female Changeling, leader of the Founders. The Jem’Hadar around her would die without "
-  "hesitation to carry out her will.", abilities=["leadership"])
+U("Bioship Alpha", S, 2, 36, 58, 5, 120, "sn_bioship", "liminal", [], "fighter",
+  [A("claws", "bio-claws", "impact", "melee", 9, 3, "claws"),
+   A("bioenergy", "bio-energy beam", "arcane", "ranged", 9, 2, "bioenergy")],
+  ("bioship", dict(length=16, width=13, scale=1.08, core=2.6, hull="#d0bb8c")),
+  "The bioship of Valerie Archer, a Species 8472 infiltrator who once wore a human face to study Starfleet. Its "
+  "living hull regrows damage, and the bioships around it move as one.", abilities=["leadership", "regenerates"])
 U("Queens Vessel", B, 2, 36, 64, 4, 120, "sn_borg", "neutral", [], "fighter",
   [A("cutting", "cutting beam", "arcane", "melee", 10, 3, "cutting"),
    A("assimilate", "assimilation", "arcane", "melee", 7, 2, "assimilate", ["assimilate"]),

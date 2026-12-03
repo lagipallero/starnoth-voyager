@@ -7,28 +7,31 @@ polaron=cold, subspace=arcane.
 
 UNITED FEDERATION OF PLANETS
 ------------------------------------------------------------
-The United Federation of Planets fields a versatile, well-rounded fleet. Starfleet ships rely on accurate phaser arrays and torpedo spreads, backed by science vessels that keep damaged crews in the fight. Strongest in the light of a nearby star.
+The United Federation of Planets has come to the Delta Quadrant with USS Voyager and the ships that rallied to her. Starfleet relies on accurate phaser arrays and torpedo spreads, shuttles that scout ahead, and a holographic doctor who can turn the Borg's own nanoprobes against the enemy. Strongest in the light of a nearby star.
 
 Alignment: lawful
-Leader:    Admiral Picard (USS Enterprise)
-Recruits:  Miranda Cruiser, Oberth Science Vessel, Danube Runabout, Steamrunner Frigate, Saladin Destroyer
+Leader:    Captain Kathryn Janeway (USS Voyager)
+Recruits:  Miranda Cruiser, Oberth Science Vessel, Shuttlecraft, Steamrunner Frigate, Saladin Destroyer, Emergency Medical Hologram
 
 LEADER
-  USS Enterprise  (L2, lawful)
-    Cost 36 | HP 60 | Moves 5 | XP 120 | Hull: cruiser
+  USS Voyager  (L2, lawful)
+    Cost 36 | HP 56 | Moves 6 | XP 120 | Hull: cruiser
     Advances to: — (max level)
     Abilities: leadership
-    - phaser array: 10-3 melee, phaser
-    - quantum torpedo: 11-2 ranged, torpedo
-    The Sovereign-class flagship of Starfleet under the command of Admiral Picard. Its crew is the best in the fleet, and nearby ships fight harder knowing the Enterprise is with them.
+    - phaser array: 9-3 melee, phaser
+    - photon torpedo: 10-2 ranged, torpedo
+    An Intrepid-class starship, small and fast, with bio-neural gel packs and variable-geometry nacelles. Captain Kathryn Janeway has brought her crew through seventy thousand light years of hostile space, and every ship near her fights harder for it.
 
 SHIPS
-  Danube Runabout  (L1, lawful)
-    Cost 15 | HP 30 | Moves 8 | XP 36 | Hull: light craft
-    Advances to: Saber Interceptor
-    - phaser: 5-2 melee, phaser
-    - micro-torpedo: 4-3 ranged, torpedo
-    Fast, cheap and versatile, runabouts scout ahead of the fleet and claim planets quickly.
+  Emergency Medical Hologram  (L1, lawful)
+    Cost 20 | HP 30 | Moves 6 | XP 50 | Hull: light craft
+    Advances to: — (max level)
+    Abilities: heals +4
+    - nanoprobe injection: 6-2 melee, subspace [assimilate]
+    - sedative hypospray: 4-2 ranged, polaron [slows]
+    Please state the nature of the medical emergency. Voyager's doctor, a hologram running on a mobile emitter. He repairs adjacent ships, and his Borg nanoprobes turn any ship he destroys into an Assimilated Vessel for the Federation.
+
+Unique: a side can recruit only one Emergency Medical Hologram per game.
 
   Miranda Cruiser  (L1, lawful)
     Cost 15 | HP 40 | Moves 5 | XP 40 | Hull: cruiser
@@ -52,6 +55,13 @@ SHIPS
     - photon torpedo: 5-1 ranged, torpedo
     A heavily armored destroyer built to absorb punishment. Slow, but a solid wall in front of a shipyard.
 
+  Shuttlecraft  (L1, lawful)
+    Cost 14 | HP 28 | Moves 8 | XP 34 | Hull: light craft
+    Advances to: Delta Flyer
+    - phaser: 5-2 melee, phaser
+    - micro-torpedo: 4-3 ranged, torpedo
+    A Type-9 shuttlecraft: small, fast and expendable. Voyager loses them by the dozen, and builds more.
+
   Steamrunner Frigate  (L1, lawful)
     Cost 15 | HP 32 | Moves 5 | XP 40 | Hull: cruiser
     Advances to: Akira Strike Cruiser
@@ -73,6 +83,14 @@ SHIPS
     - quantum torpedo: 14-1 ranged, torpedo
     Officially an escort. In practice, a warship built to fight the Borg.
 
+  Delta Flyer  (L2, lawful)
+    Cost 26 | HP 40 | Moves 9 | XP 80 | Hull: light craft
+    Advances to: — (max level)
+    Abilities: skirmisher
+    - phaser: 7-3 melee, phaser
+    - photon torpedo: 6-3 ranged, torpedo
+    A shuttle hand-built by Voyager's crew, with Borg-derived armor and a parametallic hull. It slips past enemy picket lines.
+
   Excelsior Cruiser  (L2, lawful)
     Cost 32 | HP 56 | Moves 5 | XP 100 | Hull: cruiser
     Advances to: Sovereign Flagship
@@ -88,14 +106,6 @@ SHIPS
     - tractor beam: 7-2 ranged, kinetic [slows]
     A dedicated hospital ship. Its medical bays can cure poisonings and repair heavy damage to adjacent allies.
 
-  Saber Interceptor  (L2, lawful)
-    Cost 26 | HP 40 | Moves 9 | XP 80 | Hull: light craft
-    Advances to: — (max level)
-    Abilities: skirmisher
-    - phaser: 7-3 melee, phaser
-    - micro-torpedo: 6-3 ranged, torpedo
-    A nimble escort that can slip past enemy picket lines.
-
   Sovereign Flagship  (L3, lawful)
     Cost 52 | HP 74 | Moves 5 | XP 150 | Hull: cruiser
     Advances to: — (max level)
@@ -105,101 +115,103 @@ SHIPS
     The pride of Starfleet. A Sovereign-class flagship coordinates every ship around it.
 
 
-KLINGON EMPIRE
+VIDIIAN SODALITY
 ------------------------------------------------------------
-The Klingon Empire brings brutal close-range firepower. Disruptor cannons, berserk boarding parties and cloaked Birds-of-Prey that strike from nebulae. They fight best in the darkness between stars and have no dedicated repair ships.
+The Vidiian Sodality is a dying people. For two thousand years the Phage has eaten away at their bodies, and they survive by harvesting organs from other species. Vidiian ships hold their prey with tractor beams, drain them with surgical boarding teams and infect them with Phage bio-weapons. They fight best in the darkness between stars.
 
 Alignment: chaotic
-Leader:    Chancellor Martok (IKS Negh’Var)
-Recruits:  D7 Battlecruiser, B’rel Bird-of-Prey, Raptor Scout, Klingon Boarding Shuttle, Klingon Escort
+Leader:    Chief Surgeon Sulan (Sodality Command Ship)
+Recruits:  Vidiian Warship, Vidiian Harvester, Vidiian Scout, Vidiian Bioweapon Frigate, Vidiian Medical Ship
 
 LEADER
-  IKS Negh’Var  (L2, chaotic)
-    Cost 36 | HP 64 | Moves 5 | XP 120 | Hull: cruiser
+  Sodality Command Ship  (L2, chaotic)
+    Cost 36 | HP 60 | Moves 5 | XP 120 | Hull: cruiser
     Advances to: — (max level)
     Abilities: leadership
-    - disruptor cannons: 13-3 melee, plasma
-    - photon torpedo: 7-2 ranged, torpedo
-    The flagship of the Klingon Empire, commanded by Chancellor Martok. Martok leads from the front, and every warrior near him fights for glory.
+    - particle disruptor: 12-3 melee, plasma
+    - tractor beam: 7-2 ranged, kinetic [slows]
+    The command ship of Sulan, a Vidiian surgeon who has spent his life fighting the Phage. He is brilliant, polite and utterly without mercy, and his captains follow him for the organs his raids bring home.
 
 SHIPS
-  B’rel Bird-of-Prey  (L1, chaotic)
-    Cost 16 | HP 32 | Moves 6 | XP 38 | Hull: cloaker
-    Advances to: K’vort Bird-of-Prey
-    Abilities: cloak (hidden in nebula/ion storm)
-    - wing disruptors: 6-3 melee, plasma
-    - photon torpedo: 5-2 ranged, torpedo
-    A light raider that can cloak inside nebulae and ion storms to ambush unwary ships.
+  Vidiian Bioweapon Frigate  (L1, chaotic)
+    Cost 16 | HP 32 | Moves 5 | XP 40 | Hull: cruiser
+    Advances to: Vidiian Plague Cruiser
+    - disruptor: 4-2 melee, plasma
+    - Phage bio-torpedo: 5-2 ranged, torpedo [poison]
+    A frigate that fires torpedoes laced with the Phage. Infected crews keep weakening until they are cured or reach a planet.
 
-  D7 Battlecruiser  (L1, chaotic)
-    Cost 15 | HP 42 | Moves 5 | XP 40 | Hull: cruiser
-    Advances to: K’t’inga Battlecruiser
-    - disruptor cannons: 8-2 melee, plasma
-    - photon torpedo: 5-2 ranged, torpedo
-    The backbone of the Klingon Defense Force. Built to close the distance and pound enemies with disruptors.
+  Vidiian Harvester  (L1, chaotic)
+    Cost 17 | HP 34 | Moves 5 | XP 40 | Hull: light craft
+    Advances to: Vidiian Harvest Ship
+    - harvesting team: 6-3 melee, phaser [drains]
+    - tractor beam: 4-2 ranged, kinetic [slows]
+    A harvesting ship. Its tractor beam holds a victim in place while surgical teams beam aboard to take the organs the Phage has destroyed in their own bodies.
 
-  Klingon Boarding Shuttle  (L1, chaotic)
-    Cost 19 | HP 34 | Moves 5 | XP 40 | Hull: light craft
-    Advances to: Klingon Assault Transport
-    - bat'leth boarding party: 4-4 melee, phaser [berserk]
-    Klingon warriors who beam aboard enemy ships and fight to the death. Once they engage, they do not stop.
+  Vidiian Medical Ship  (L1, chaotic)
+    Cost 16 | HP 28 | Moves 5 | XP 34 | Hull: cruiser
+    Advances to: Vidiian Surgical Ship
+    Abilities: heals +4
+    - surgical team: 4-2 melee, phaser [drains]
+    - disruptor: 4-2 ranged, plasma
+    The Vidiians are the finest surgeons in the quadrant. Their medical ships patch up adjacent ships every turn.
 
-  Klingon Escort  (L1, chaotic)
-    Cost 15 | HP 34 | Moves 5 | XP 40 | Hull: cruiser
-    Advances to: Klingon Torpedo Cruiser
-    - disruptor: 5-2 melee, plasma
-    - photon torpedo: 6-3 ranged, torpedo
-    A torpedo escort that supports the battle line from range.
-
-  Raptor Scout  (L1, chaotic)
+  Vidiian Scout  (L1, chaotic)
     Cost 14 | HP 30 | Moves 8 | XP 34 | Hull: light craft
-    Advances to: Heavy Raptor
+    Advances to: Vidiian Interceptor
     - disruptor: 5-3 melee, plasma
-    - photon torpedo: 4-2 ranged, torpedo
-    A fast scout used to hunt down enemy patrols and claim distant planets.
+    - energy torpedo: 4-2 ranged, torpedo
+    A fast patrol ship that roams the Delta Quadrant looking for healthy crews to harvest.
 
-  Heavy Raptor  (L2, chaotic)
+  Vidiian Warship  (L1, chaotic)
+    Cost 15 | HP 40 | Moves 5 | XP 40 | Hull: cruiser
+    Advances to: Vidiian Battle Cruiser
+    - particle disruptor: 8-2 melee, plasma
+    - energy torpedo: 5-2 ranged, torpedo
+    The standard Vidiian warship: an angular, heavily armed hull that closes in fast and pounds its prey at close range.
+
+  Vidiian Battle Cruiser  (L2, chaotic)
+    Cost 32 | HP 56 | Moves 5 | XP 100 | Hull: cruiser
+    Advances to: Sodality Flagship
+    - particle disruptor: 12-2 melee, plasma
+    - energy torpedo: 7-2 ranged, torpedo
+    A larger Vidiian warship with reinforced armor and heavier disruptor banks.
+
+  Vidiian Harvest Ship  (L2, chaotic)
+    Cost 31 | HP 48 | Moves 5 | XP 90 | Hull: light craft
+    Advances to: — (max level)
+    - harvesting team: 8-3 melee, phaser [drains]
+    - tractor beam: 6-2 ranged, kinetic [slows]
+    A veteran harvest ship whose crews have taken organs from a hundred species.
+
+  Vidiian Interceptor  (L2, chaotic)
     Cost 26 | HP 42 | Moves 8 | XP 80 | Hull: light craft
     Advances to: — (max level)
     - disruptor: 7-3 melee, plasma
-    - photon torpedo: 6-2 ranged, torpedo
-    An up-gunned Raptor with an enlarged warp core.
+    - energy torpedo: 6-2 ranged, torpedo
+    An up-gunned patrol ship that runs down fleeing prey.
 
-  Klingon Assault Transport  (L2, chaotic)
-    Cost 32 | HP 48 | Moves 5 | XP 90 | Hull: light craft
+  Vidiian Plague Cruiser  (L2, chaotic)
+    Cost 30 | HP 46 | Moves 5 | XP 90 | Hull: cruiser
     Advances to: — (max level)
-    - bat'leth boarding party: 6-4 melee, phaser [berserk]
-    A transport packed with seasoned warriors who die with honor and take their enemies with them.
+    - disruptor: 6-2 melee, plasma
+    - Phage bio-torpedo: 7-3 ranged, torpedo [poison]
+    A heavy bio-weapon carrier. Few crews survive a full Phage barrage.
 
-  Klingon Torpedo Cruiser  (L2, chaotic)
-    Cost 30 | HP 48 | Moves 5 | XP 90 | Hull: cruiser
+  Vidiian Surgical Ship  (L2, chaotic)
+    Cost 30 | HP 38 | Moves 5 | XP 90 | Hull: cruiser
     Advances to: — (max level)
-    - disruptor: 7-2 melee, plasma
-    - torpedo barrage: 9-3 ranged, torpedo
-    A heavy cruiser built around forward torpedo launchers.
+    Abilities: cures (heals +8, cures poison)
+    - surgical team: 5-2 melee, phaser [drains]
+    - disruptor: 6-2 ranged, plasma
+    A floating surgical bay. It cures infections and repairs heavy damage on adjacent allies.
 
-  K’t’inga Battlecruiser  (L2, chaotic)
-    Cost 32 | HP 58 | Moves 5 | XP 100 | Hull: cruiser
-    Advances to: Vor’cha Attack Cruiser
-    - disruptor cannons: 12-2 melee, plasma
-    - photon torpedo: 7-2 ranged, torpedo
-    An upgraded D7 with heavier armor and refitted disruptor banks.
-
-  K’vort Bird-of-Prey  (L2, chaotic)
-    Cost 30 | HP 46 | Moves 6 | XP 90 | Hull: cloaker
-    Advances to: — (max level)
-    Abilities: cloak (hidden in nebula/ion storm)
-    - wing disruptors: 9-3 melee, plasma
-    - photon torpedo: 7-2 ranged, torpedo
-    A larger Bird-of-Prey with a stronger cloak and heavier wing disruptors.
-
-  Vor’cha Attack Cruiser  (L3, chaotic)
-    Cost 50 | HP 76 | Moves 5 | XP 150 | Hull: cruiser
+  Sodality Flagship  (L3, chaotic)
+    Cost 50 | HP 74 | Moves 5 | XP 150 | Hull: cruiser
     Advances to: — (max level)
     Abilities: leadership
-    - disruptor cannons: 15-3 melee, plasma
-    - photon torpedo: 9-3 ranged, torpedo
-    A frontline attack cruiser whose captains lead from the front.
+    - particle disruptor: 15-3 melee, plasma
+    - energy torpedo: 9-3 ranged, torpedo
+    A capital ship of the Vidiian Sodality. Its commanders coordinate the harvest fleets around it.
 
 
 ROMULAN STAR EMPIRE
@@ -302,114 +314,113 @@ SHIPS
     An enormous warbird that can hide in a nebula despite its size.
 
 
-DOMINION ALLIANCE
+SPECIES 8472
 ------------------------------------------------------------
-The Dominion Alliance combines Jem'Hadar shock troops with Cardassian cruisers and Breen ships that drain enemy power with energy dampeners. Ketracel tenders keep the fleet supplied. A flexible faction mixing lawful, neutral and chaotic ships.
+Species 8472 come from fluidic space, a realm with no stars at all. Their living bioships tear through hulls with bio-energy that the Borg cannot adapt to, and their cells cannot be assimilated. They fight best in the twilight between light and dark.
 
-Alignment: chaotic, lawful, neutral
-Leader:    The Female Changeling (Founder Flagship)
-Recruits:  Jem’Hadar Attack Ship, Breen Frigate, Galor Cruiser, Hideki Fighter, Ketracel Tender
+Alignment: liminal
+Leader:    Valerie Archer (Bioship Alpha)
+Recruits:  Bioship, Singularity Scout, Lancer Bioship, Telepath Bioship, Spawning Pod
 
 LEADER
-  Founder Flagship  (L2, neutral)
-    Cost 36 | HP 62 | Moves 5 | XP 120 | Hull: cruiser
+  Bioship Alpha  (L2, liminal)
+    Cost 36 | HP 58 | Moves 5 | XP 120 | Hull: bioship
     Advances to: — (max level)
-    Abilities: leadership
-    - polaron beam: 10-3 melee, polaron
-    - polaron torpedo: 9-3 ranged, polaron
-    The command ship of the Female Changeling, leader of the Founders. The Jem’Hadar around her would die without hesitation to carry out her will.
+    Abilities: leadership, regenerates
+    - bio-claws: 9-3 melee, kinetic
+    - bio-energy beam: 9-2 ranged, subspace
+    The bioship of Valerie Archer, a Species 8472 infiltrator who once wore a human face to study Starfleet. Its living hull regrows damage, and the bioships around it move as one.
 
 SHIPS
-  Breen Frigate  (L1, chaotic)
-    Cost 16 | HP 34 | Moves 5 | XP 40 | Hull: cruiser
-    Advances to: Breen Warship
-    - disruptor: 5-2 melee, plasma
-    - energy dampener: 6-2 ranged, polaron [slows]
-    Breen ships carry energy dampeners that drain a target's power, leaving it crippled and slow.
+  Bioship  (L1, liminal)
+    Cost 16 | HP 40 | Moves 5 | XP 40 | Hull: bioship
+    Advances to: Battle Bioship
+    - bio-claws: 6-3 melee, kinetic
+    - bio-energy beam: 5-2 ranged, subspace
+    A living ship grown in fluidic space. Its three hooked prongs tear into enemy hulls, and its organic armor shrugs off energy weapons.
 
-  Galor Cruiser  (L1, lawful)
-    Cost 16 | HP 40 | Moves 5 | XP 40 | Hull: cruiser
-    Advances to: Keldon Cruiser
-    - phaser: 4-2 melee, phaser
-    - spiral-wave disruptor: 6-3 ranged, plasma
-    A Cardassian cruiser whose spiral-wave disruptor makes it a dependable line ship.
+  Lancer Bioship  (L1, liminal)
+    Cost 16 | HP 32 | Moves 5 | XP 40 | Hull: bioship
+    Advances to: Siege Bioship
+    - bio-claws: 4-2 melee, kinetic
+    - bio-energy lance: 6-3 ranged, subspace
+    A bioship with an elongated central prong that focuses its bio-energy into a long-range lance.
 
-  Hideki Fighter  (L1, lawful)
-    Cost 13 | HP 26 | Moves 8 | XP 32 | Hull: light craft
-    Advances to: Hideki Wing Leader
-    - disruptor: 5-2 melee, plasma
-    - disruptor: 4-2 ranged, plasma
-    A small Cardassian patrol fighter.
+  Singularity Scout  (L1, liminal)
+    Cost 15 | HP 30 | Moves 8 | XP 34 | Hull: bioship
+    Advances to: Singularity Hunter
+    - bio-claws: 5-2 melee, kinetic
+    - bio-energy beam: 4-2 ranged, subspace
+    A small bioship that slips out of fluidic space through a quantum singularity to scout ahead of the swarm.
 
-  Jem’Hadar Attack Ship  (L1, neutral)
-    Cost 15 | HP 38 | Moves 6 | XP 40 | Hull: cruiser
-    Advances to: Jem’Hadar Battle Cruiser
-    - polaron beam: 7-3 melee, polaron
-    - polaron torpedo: 6-2 ranged, polaron
-    Small, fast and fearless. Jem'Hadar attack ships press the attack without regard for losses.
-
-  Ketracel Tender  (L1, neutral)
-    Cost 16 | HP 28 | Moves 5 | XP 34 | Hull: cruiser
-    Advances to: Vorta Command Ship
+  Spawning Pod  (L1, liminal)
+    Cost 16 | HP 28 | Moves 5 | XP 34 | Hull: bioship
+    Advances to: Fluidic Nursery
     Abilities: heals +4
-    - deflector ram: 4-2 melee, kinetic
-    - polaron beam: 4-2 ranged, polaron
-    A supply ship that carries ketracel-white to the Jem'Hadar and makes field repairs to adjacent ships.
+    - bio-claws: 4-2 melee, kinetic
+    - bio-energy beam: 4-2 ranged, subspace
+    A soft-bodied pod that secretes healing fluid onto adjacent bioships.
 
-  Breen Warship  (L2, chaotic)
-    Cost 32 | HP 48 | Moves 5 | XP 90 | Hull: cruiser
-    Advances to: — (max level)
-    - disruptor: 8-2 melee, plasma
-    - energy dampener: 9-2 ranged, polaron [slows]
-    A heavy Breen warship whose dampener can shut down an entire flagship.
+  Telepath Bioship  (L1, liminal)
+    Cost 16 | HP 32 | Moves 5 | XP 40 | Hull: bioship
+    Advances to: Telepath Overseer
+    - bio-claws: 5-2 melee, kinetic
+    - telepathic assault: 5-2 ranged, polaron [slows]
+    Species 8472 are powerful telepaths. This bioship floods enemy crews with alien thoughts, leaving them slow and confused.
 
-  Hideki Wing Leader  (L2, lawful)
-    Cost 26 | HP 36 | Moves 8 | XP 80 | Hull: light craft
-    Advances to: — (max level)
-    Abilities: leadership
-    - disruptor: 6-3 melee, plasma
-    - disruptor: 5-3 ranged, plasma
-    A veteran Hideki pilot who coordinates the fighters around them.
+  Battle Bioship  (L2, liminal)
+    Cost 32 | HP 56 | Moves 5 | XP 100 | Hull: bioship
+    Advances to: Bioship Array
+    - bio-claws: 9-3 melee, kinetic
+    - bio-energy beam: 7-3 ranged, subspace
+    A mature bioship. A single one can cripple a Borg cube.
 
-  Jem’Hadar Battle Cruiser  (L2, neutral)
-    Cost 32 | HP 56 | Moves 5 | XP 100 | Hull: cruiser
-    Advances to: Jem’Hadar Battleship
-    - polaron beam: 10-3 melee, polaron
-    - polaron torpedo: 8-2 ranged, polaron
-    - ramming run: 20-1 melee, kinetic
-    A larger Jem'Hadar cruiser. Its crews will ram the enemy if ordered to.
-
-  Keldon Cruiser  (L2, lawful)
-    Cost 30 | HP 52 | Moves 5 | XP 90 | Hull: cruiser
-    Advances to: — (max level)
-    - phaser: 6-2 melee, phaser
-    - spiral-wave disruptor: 9-3 ranged, plasma
-    An up-armored Galor variant with a reinforced disruptor emitter.
-
-  Vorta Command Ship  (L2, neutral)
-    Cost 30 | HP 38 | Moves 5 | XP 90 | Hull: cruiser
+  Fluidic Nursery  (L2, liminal)
+    Cost 30 | HP 38 | Moves 5 | XP 90 | Hull: bioship
     Advances to: — (max level)
     Abilities: cures (heals +8, cures poison)
-    - deflector ram: 5-2 melee, kinetic
-    - polaron beam: 7-2 ranged, polaron
-    A Vorta supervisor's ship. Its well-stocked bays cure and repair adjacent allies.
+    - bio-claws: 5-2 melee, kinetic
+    - bio-energy beam: 6-2 ranged, subspace
+    A nursery ship that regrows damaged tissue on adjacent allies and cures infections.
 
-  Jem’Hadar Battleship  (L3, neutral)
-    Cost 54 | HP 80 | Moves 5 | XP 150 | Hull: heavy
+  Siege Bioship  (L2, liminal)
+    Cost 30 | HP 46 | Moves 5 | XP 90 | Hull: bioship
+    Advances to: — (max level)
+    - bio-claws: 6-2 melee, kinetic
+    - bio-energy lance: 7-4 ranged, subspace [marksman]
+    A siege bioship whose lance rarely misses.
+
+  Singularity Hunter  (L2, liminal)
+    Cost 26 | HP 40 | Moves 9 | XP 80 | Hull: bioship
+    Advances to: — (max level)
+    Abilities: skirmisher
+    - bio-claws: 7-2 melee, kinetic
+    - bio-energy beam: 5-3 ranged, subspace
+    A hunter that moves through enemy lines as if they were not there.
+
+  Telepath Overseer  (L2, liminal)
+    Cost 32 | HP 44 | Moves 5 | XP 90 | Hull: bioship
+    Advances to: — (max level)
+    - bio-claws: 7-2 melee, kinetic
+    - telepathic assault: 8-2 ranged, polaron [slows]
+    A telepathic overseer that can paralyse a whole bridge crew.
+
+  Bioship Array  (L3, liminal)
+    Cost 52 | HP 74 | Moves 5 | XP 150 | Hull: bioship
     Advances to: — (max level)
     Abilities: leadership
-    - polaron beam: 13-3 melee, polaron
-    - polaron torpedo: 11-3 ranged, polaron
-    A massive battleship that anchors Dominion assaults.
+    - bio-claws: 12-3 melee, kinetic
+    - focused bio-energy: 11-3 ranged, subspace
+    The lead ship of a bioship formation. Linked together, nine of them can destroy a planet.
 
 
 THE BORG COLLECTIVE
 ------------------------------------------------------------
-The Borg Collective is slow and relentless. Adaptive shielding shrugs off phasers and disruptors, tractor beams pin enemies in place, and fallen foes are assimilated into new Borg vessels. Borg are vulnerable to torpedoes, ramming and subspace weapons.
+The Borg Collective rules the Delta Quadrant. Its cubes are everywhere: cheap, slow and relentless. Adaptive shielding shrugs off phasers and disruptors, tractor beams pin enemies in place, and fallen foes are assimilated into new Borg vessels. Borg are vulnerable to torpedoes, ramming and subspace weapons.
 
 Alignment: neutral
 Leader:    The Borg Queen (Queen’s Vessel)
-Recruits:  Assimilated Vessel, Borg Probe, Borg Tactical Probe, Borg Pyramid, Borg Regeneration Node
+Recruits:  Borg Cube, Assimilated Vessel, Borg Probe, Borg Pyramid, Borg Regeneration Node
 
 LEADER
   Queen’s Vessel  (L2, neutral)
@@ -427,6 +438,13 @@ SHIPS
     Advances to: Borg Drone Ship
     - assimilation: 5-2 melee, subspace [assimilate]
     A captured ship that has been grafted with Borg technology. Slow and weak, but any ship it destroys outside a planet's orbit is assimilated into a new vessel for the Collective.
+
+  Borg Cube  (L1, neutral)
+    Cost 16 | HP 42 | Moves 4 | XP 42 | Hull: Borg
+    Advances to: Borg Tactical Cube
+    - cutting beam: 8-2 melee, subspace
+    - Borg torpedo: 5-2 ranged, torpedo
+    Resistance is futile. The Collective builds cubes faster than anyone can destroy them: the most common Borg ship and the backbone of every Borg fleet.
 
   Borg Drone Ship  (L1, neutral)
     Cost 15 | HP 32 | Moves 4 | XP 50 | Hull: Borg
@@ -456,13 +474,6 @@ SHIPS
     - tractor beam: 4-2 ranged, kinetic [slows]
     Two linked Borg modules that coordinate repairs on adjacent vessels.
 
-  Borg Tactical Probe  (L1, neutral)
-    Cost 17 | HP 42 | Moves 4 | XP 42 | Hull: Borg
-    Advances to: Borg Tactical Sphere
-    - cutting beam: 8-2 melee, subspace
-    - Borg torpedo: 6-2 ranged, torpedo
-    A heavily armed Borg probe that cuts through enemy hulls.
-
   Borg Diamond  (L2, neutral)
     Cost 32 | HP 48 | Moves 4 | XP 90 | Hull: Borg
     Advances to: — (max level)
@@ -486,19 +497,19 @@ SHIPS
     - tractor beam: 6-2 ranged, kinetic [slows]
     A fast-moving Borg sphere that is often deployed ahead of a cube.
 
-  Borg Tactical Sphere  (L2, neutral)
+  Borg Tactical Cube  (L2, neutral)
     Cost 32 | HP 60 | Moves 4 | XP 100 | Hull: Borg
-    Advances to: Borg Cube
+    Advances to: Borg Unimatrix Cube
     - cutting beam: 11-3 melee, subspace
     - Borg torpedo: 8-2 ranged, torpedo
-    A tactical sphere with reinforced armor and adaptive shielding.
+    A cube wrapped in extra armor plating, built to hold the line against Species 8472 and Starfleet alike.
 
-  Borg Cube  (L3, neutral)
-    Cost 60 | HP 92 | Moves 4 | XP 150 | Hull: Borg
+  Borg Unimatrix Cube  (L3, neutral)
+    Cost 60 | HP 90 | Moves 4 | XP 150 | Hull: Borg
     Advances to: — (max level)
     Abilities: regenerates
     - cutting beam: 14-3 melee, subspace
     - Borg torpedo: 10-2 ranged, torpedo
     - tractor beam: 10-2 ranged, kinetic [slows]
-    Resistance is futile. A Borg cube repairs itself, even in the middle of battle.
+    A command cube housing a whole unimatrix of drones. It repairs itself, even in the middle of battle.
 

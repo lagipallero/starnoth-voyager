@@ -10,37 +10,44 @@ Help markup: <header>text='...'</header>, <bold>text='...'</bold>, <italic>text=
 GUIDES = {
     "Federation": dict(
         lore="The Federation is an alliance of hundreds of worlds bound by a shared charter of peace and "
-             "exploration. Starfleet is not built for war, yet its ships are the most versatile in the quadrant: "
-             "every hull carries both phasers and torpedoes, and its science and hospital ships keep battered "
-             "crews in the fight long after other fleets would have retreated.",
+             "exploration. Flung seventy thousand light years from home, USS Voyager has gathered a small fleet "
+             "of Starfleet ships around her. Every hull carries both phasers and torpedoes, shuttles scout far "
+             "ahead, and Voyager's holographic doctor keeps the crews alive and turns stolen Borg nanoprobes "
+             "into a weapon.",
         strengths=["Every ship has a solid close-range and long-range attack",
-                   "Healers: the Oberth heals +4, the Olympic cures and heals +8",
-                   "Torpedoes (pierce) are strong against the Borg",
+                   "Healers: the Oberth heals +4, the Olympic cures and heals +8, the EMH heals +4",
+                   "The Emergency Medical Hologram assimilates the ships it destroys (one per game)",
+                   "Torpedoes (pierce) are strong against the Borg and Species 8472",
                    "Lawful: +25% damage during Solar High and Solar Wane"],
         weaknesses=["No cloaking ships and no special mobility on rough terrain",
                     "Weaker at night (Deep Dark, Null Watch)",
-                    "Few high-damage burst attacks"],
+                    "Few high-damage burst attacks",
+                    "Only one Emergency Medical Hologram per game: losing him is permanent"],
         tactics=["Hold a line of Miranda Cruisers and Saladin Destroyers by day and pull back at night.",
-                 "Park an Oberth behind the front line; its heals keep your cheap cruisers alive.",
-                 "Use Danube Runabouts to grab planets early, then let them level into skirmishing Sabers.",
-                 "Against the Borg, mass Steamrunner and Akira torpedoes. Borg shields shrug off phasers."],
-        key=["Miranda Cruiser", "Oberth Science Vessel", "Saladin Destroyer", "Sovereign Flagship"]),
-    "Klingon": dict(
-        lore="The Klingon Empire is a warrior culture that lives for honor and glory in battle. Its ships are "
-             "rugged and heavily armed at close range, and its captains would rather ram an enemy than retreat. "
-             "Klingon Birds-of-Prey pioneered tactical cloaking, appearing out of nebulae to strike without warning.",
-        strengths=["Hard-hitting close-range disruptors (fire)",
-                   "Berserk boarding parties that fight until one side is destroyed",
-                   "Birds-of-Prey cloak inside nebulae and ion storms",
+                 "Recruit the EMH early, keep him behind the line, and let him finish off weakened ships to "
+                 "assimilate them.",
+                 "Send Shuttlecraft to grab planets early; they level into skirmishing Delta Flyers.",
+                 "Against the Borg and Species 8472, mass Steamrunner and Akira torpedoes. Both resist phasers."],
+        key=["Miranda Cruiser", "Emergency Medical Hologram", "Shuttlecraft", "Sovereign Flagship"]),
+    "Vidiian": dict(
+        lore="The Vidiian Sodality was once a civilization of artists and explorers. Then came the Phage, a "
+             "disease that devours its victims' organs and tissue. For two thousand years the Vidiians have "
+             "survived by harvesting healthy organs from other species, and their ships have become hunting "
+             "vessels: tractor beams to hold, surgical teams to take, and bio-weapons to weaken.",
+        strengths=["Harvesting and surgical teams drain: they heal themselves as they hit",
+                   "Phage bio-torpedoes poison enemy crews",
+                   "Tractor beams slow enemy ships",
+                   "Healers: the Medical Ship heals +4, the Surgical Ship cures and heals +8",
                    "Chaotic: +25% damage during Deep Dark and Null Watch"],
-        weaknesses=["No healers: damaged ships must retreat to planets",
-                    "Weak long-range attacks",
-                    "Weaker in daylight (Solar High, Solar Wane)"],
+        weaknesses=["The Phage: Vidiian hulls are a little weaker than other factions' ships",
+                    "No cloaking ships",
+                    "Weaker in daylight (Solar High, Solar Wane)",
+                    "Poison is useless against the Borg"],
         tactics=["Strike at night. Advance at Ion Dusk and hit hard during Deep Dark.",
-                 "Hide Birds-of-Prey in nebulae near enemy planets and ambush the ships that come to claim them.",
-                 "Send Boarding Shuttles against healers and archers that have weak close-range attacks.",
-                 "Use Klingon Escorts to soften up targets before your battlecruisers move in."],
-        key=["D7 Battlecruiser", "BRel Bird of Prey", "Klingon Boarding Shuttle", "Vorcha Attack Cruiser"]),
+                 "Open with Bioweapon Frigates so the Phage wears targets down while you close in.",
+                 "Slow a dangerous ship with a Harvester's tractor beam, then drain it with harvesting teams.",
+                 "Keep a Medical Ship behind your Warships; drain and heals make a Vidiian line hard to wear down."],
+        key=["Vidiian Warship", "Vidiian Harvester", "Vidiian Bioweapon Frigate", "Sodality Flagship"]),
     "Romulan": dict(
         lore="The Romulan Star Empire is secretive, patient and ruthless. Its warbirds rely on cloaking devices "
              "and the dreaded plasma torpedo, a single slow shot that can cripple a ship outright. The Tal Shiar "
@@ -57,25 +64,27 @@ GUIDES = {
                  "Put Reman Assault Ships at the front. Their drain keeps them healthy without healers.",
                  "Hold nebulae and ion storms: they hide your Birds-of-Prey and Warbirds."],
         key=["Mogai Escort", "Romulan Bird of Prey", "Tal Shiar Infiltrator", "Dderidex Warbird"]),
-    "Dominion": dict(
-        lore="The Dominion rules the Gamma Quadrant through the shapeshifting Founders. Its fleets are crewed by "
-             "the genetically engineered Jem'Hadar, kept loyal by the drug ketracel-white, and commanded by the "
-             "Vorta. In this war it fights alongside the Cardassian Union and the Breen Confederacy.",
-        strengths=["Polaron weapons (cold) that few factions resist",
-                   "Breen energy dampeners slow enemy ships",
-                   "Healers: the Ketracel Tender heals +4, the Vorta Command Ship cures and heals +8",
-                   "Mixed alignments: Jem'Hadar are neutral, Cardassians lawful, Breen chaotic"],
-        weaknesses=["No cloaking ships",
-                    "Cardassian and Breen ships are each strong only at their own time of day",
-                    "Jem'Hadar lack the heavy armor of other frontline ships"],
-        tactics=["Lead with Jem'Hadar Attack Ships. They are neutral, so they fight equally well day and night.",
-                 "Slow the toughest enemy ship with a Breen Frigate before attacking it.",
-                 "Use Galor Cruisers by day and Breen Frigates by night.",
-                 "Keep a Ketracel Tender beside your front line."],
-        key=["Jem'Hadar Attack Ship", "Breen Frigate", "Galor Cruiser", "Jem'Hadar Battleship"]),
+    "Species8472": dict(
+        lore="Species 8472 live in fluidic space, a realm of organic fluid with no stars and no planets. When "
+             "the Borg tried to assimilate them, they came through quantum singularities in living bioships and "
+             "tore the Collective apart. Their cells reject nanoprobes, their bio-energy weapons cut through any "
+             "shield, and they are powerful telepaths. They see every other species as a threat to be purged.",
+        strengths=["Bio-energy beams (arcane) devastate the Borg",
+                   "Organic hulls resist phasers (blade), plasma (fire) and subspace (arcane)",
+                   "Fluidic biology: cannot be assimilated",
+                   "Telepath bioships slow their targets",
+                   "Liminal: +25% damage at Stellar Dawn and Ion Dusk, and never weakened by the stellar cycle"],
+        weaknesses=["Torpedoes (pierce) hurt: nanoprobe-laced warheads are their bane",
+                    "Slightly lower base damage than the other factions",
+                    "No cloaking ships"],
+        tactics=["Time your big attacks for Stellar Dawn and Ion Dusk.",
+                 "Hunt the Borg: bio-energy beams hit Borg ships for +20% and assimilation cannot touch you.",
+                 "Against the Federation, kill torpedo ships first and keep Spawning Pods close.",
+                 "Slow the enemy's best ship with a Telepath Bioship before your Bioships close in."],
+        key=["Bioship", "Lancer Bioship", "Telepath Bioship", "Bioship Array"]),
     "Borg": dict(
-        lore="The Borg Collective is a hive mind of cybernetic drones that assimilates entire civilizations. Borg "
-             "vessels are slow and ugly, but their adaptive shielding learns to resist energy weapons, their "
+        lore="The Borg Collective is a hive mind of cybernetic drones that assimilates entire civilizations, and "
+             "the Delta Quadrant is its home. Cubes are everywhere. Borg vessels are slow and ugly, but their adaptive shielding learns to resist energy weapons, their "
              "tractor beams hold prey in place, and every ship they destroy can be turned into another Borg vessel. "
              "Resistance is futile.",
         strengths=["Adaptive shields: strong resistance to phasers (blade), plasma (fire) and polaron (cold)",
@@ -86,18 +95,21 @@ GUIDES = {
         weaknesses=["Slow: most Borg ships have only 4 moves",
                     "Poor defense everywhere; Borg ships are easy to hit",
                     "Vulnerable to torpedoes (pierce), kinetic (impact) and subspace (arcane) attacks",
-                    "Assimilation does not work on ships orbiting a planet"],
-        tactics=["Recruit cheap Assimilated Vessels early. Every kill they make adds another ship to your fleet.",
+                    "Assimilation does not work on ships orbiting a planet or on Species 8472",
+                    "Species 8472 bio-energy (arcane) tears through Borg hulls"],
+        tactics=["Borg Cubes are your workhorse: cheap, tough and built in numbers. Make them most of your fleet.",
+                 "Mix in cheap Assimilated Vessels. Every kill they make adds another ship to your fleet.",
                  "Slow the enemy with Pyramids and Probes, then finish slowed ships with assimilation.",
                  "Drive enemies off planets first; assimilation fails against ships in planet orbit.",
                  "Keep a Regeneration Node with your main group; Borg are slow to retreat for repairs."],
-        key=["Assimilated Vessel", "Borg Tactical Probe", "Borg Pyramid", "Borg Cube"]),
+        key=["Borg Cube", "Assimilated Vessel", "Borg Pyramid", "Borg Unimatrix Cube"]),
 }
 
 ERA_OVERVIEW = (
-    "Five spacefaring powers battle for control of the quadrant: the Federation, the Klingon Empire, the "
-    "Romulan Star Empire, the Dominion Alliance and the Borg Collective. The rules are standard Wesnoth "
-    "rules; only the ships, terrain and maps are new."
+    "Seventy thousand light years from home, USS Voyager and her allies fight for survival in the Delta "
+    "Quadrant. Five powers battle for control: the Federation, the Vidiian Sodality, the Romulan Star Empire, "
+    "Species 8472 and the Borg Collective. The rules are standard Wesnoth rules; only the ships, terrain and "
+    "maps are new."
 )
 
 DAMAGE_TABLE = [
@@ -105,8 +117,8 @@ DAMAGE_TABLE = [
     ("torpedo", "pierce", "photon, quantum and Borg torpedoes"),
     ("kinetic", "impact", "ramming, deflector pulses and tractor beams"),
     ("plasma", "fire", "disruptors and plasma torpedoes"),
-    ("polaron", "cold", "polaron beams and Breen energy dampeners"),
-    ("subspace", "arcane", "Borg cutting beams, assimilation and thalaron radiation"),
+    ("polaron", "cold", "dampening fields, sedatives and Species 8472 telepathy"),
+    ("subspace", "arcane", "Borg cutting beams, nanoprobes, Species 8472 bio-energy and thalaron radiation"),
 ]
 
 TERRAIN_TABLE = [
@@ -120,6 +132,7 @@ TIME_TABLE = [
     ("Stellar Dawn", "neutral"), ("Solar High", "lawful +25%, chaotic -25%"),
     ("Solar Wane", "lawful +25%, chaotic -25%"), ("Ion Dusk", "neutral"),
     ("Deep Dark", "chaotic +25%, lawful -25%"), ("Null Watch", "chaotic +25%, lawful -25%"),
+    ("Liminal ships", "+25% at Stellar Dawn and Ion Dusk, no penalty at other times"),
 ]
 
 HULLS = [
@@ -128,6 +141,7 @@ HULLS = [
     ("Light craft", "fast and agile, but fragile against kinetic attacks"),
     ("Cloaker", "moves freely through nebulae and defends well there"),
     ("Borg", "slow and easy to hit, but resists energy weapons"),
+    ("Bioship", "living hull: moves freely through nebulae, resists energy weapons, weak to torpedoes"),
 ]
 
 TRAITS_TEXT = (
@@ -135,5 +149,6 @@ TRAITS_TEXT = (
     "<italic>text='veteran crew'</italic> (20% less XP needed), <italic>text='tuned engines'</italic> "
     "(+1 move, -5% HP), <italic>text='overcharged weapons'</italic> (+1 close-range damage) or "
     "<italic>text='targeting scanners'</italic> (+1 long-range damage). Borg ships always have "
-    "<italic>text='collective'</italic> plus one random trait."
+    "<italic>text='collective'</italic> and Species 8472 ships <italic>text='fluidic biology'</italic>, "
+    "plus one random trait."
 )

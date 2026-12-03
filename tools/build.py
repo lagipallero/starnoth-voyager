@@ -22,15 +22,13 @@ VERSION = "0.9.0"
 TD = "wesnoth-Starnoth"
 
 DISPLAY = {
-    "Ktinga Battlecruiser": "K’t’inga Battlecruiser",
-    "Vorcha Attack Cruiser": "Vor’cha Attack Cruiser",
-    "BRel Bird of Prey": "B’rel Bird-of-Prey",
-    "Kvort Bird of Prey": "K’vort Bird-of-Prey",
     "Romulan Bird of Prey": "Romulan Bird-of-Prey",
     "Dderidex Warbird": "D’deridex Warbird",
-    "IKS Neghvar": "IKS Negh’Var",
     "Queens Vessel": "Queen’s Vessel",
 }
+
+# Units a side may recruit only once per game.
+UNIQUE_RECRUITS = ["Emergency Medical Hologram"]
 
 # Terrain: code, id, name, alias, image stem, variants, editor group, extra keys
 TERRAINS = [
@@ -90,10 +88,11 @@ SPECIAL_MACROS = {
     "berserk": "{WEAPON_SPECIAL_BERSERK}",
     "backstab": "{WEAPON_SPECIAL_BACKSTAB}",
     "drains": "{WEAPON_SPECIAL_DRAIN}",
+    "poison": "{WEAPON_SPECIAL_POISON}",
     "assimilate": "{SN_WEAPON_SPECIAL_ASSIMILATE}",
 }
-FACTION_DIR = {"sn_federation": "federation", "sn_klingon": "klingon", "sn_romulan": "romulan",
-               "sn_dominion": "dominion", "sn_borg": "borg"}
+FACTION_DIR = {"sn_federation": "federation", "sn_vidiian": "vidiian", "sn_romulan": "romulan",
+               "sn_species8472": "species8472", "sn_borg": "borg"}
 
 
 def uid(name):
@@ -249,7 +248,7 @@ Enemy units cannot see this unit while it is hidden, except if they have units n
     [plague]
         id=sn_assimilate
         name= _ "assimilate"
-        description= _ "When a ship is destroyed by this attack, it is assimilated: it is replaced by an Assimilated Vessel on the side of the attacking ship. This does not work on Borg ships or on ships orbiting a planet."
+        description= _ "When a ship is destroyed by this attack, it is assimilated: it is replaced by an Assimilated Vessel on the side of the attacking ship. This does not work on Borg or Species 8472 ships, or on ships orbiting a planet."
         type=sn_Assimilated_Vessel
     [/plague]
 #enddef
@@ -541,33 +540,41 @@ def era_help():
             f"<header>text='Traits'</header>\n{lore.TRAITS_TEXT}")
 
 
+# Built-in race traits (always present, on top of one random ship trait).
+RACE_TRAITS = {
+    "sn_borg": ("sn_collective", "collective",
+                "<italic>text='Collective'</italic>: Borg vessels cannot be assimilated or poisoned.",
+                ["unpoisonable", "unplagueable"]),
+    "sn_species8472": ("sn_fluidic", "fluidic biology",
+                       "<italic>text='Fluidic biology'</italic>: Species 8472 cells reject Borg nanoprobes, so "
+                       "their ships cannot be assimilated.",
+                       ["unplagueable"]),
+}
+
+
 def races_wml():
     out = []
     by_race = {f["race"]: f for f in FACTIONS}
     for rid, (single, plural) in RACES.items():
         f = by_race[rid]
         names = f["names"]
-        if rid == "sn_borg":
-            traits = """    num_traits=1
+        if rid in RACE_TRAITS:
+            tid, tname, thelp, statuses = RACE_TRAITS[rid]
+            effects = "".join(f"""
+        [effect]
+            apply_to=status
+            add={st}
+        [/effect]""" for st in statuses)
+            traits = f"""    num_traits=2
     ignore_global_traits=yes
     [trait]
-        id=sn_collective
+        id={tid}
         availability=musthave
-        male_name= _ "collective"
-        female_name= _ "collective"
-        help_text= _ "<italic>text='Collective'</italic>: Borg vessels cannot be assimilated or poisoned."
-        [effect]
-            apply_to=status
-            add=unpoisonable
-        [/effect]
-        [effect]
-            apply_to=status
-            add=unplagueable
-        [/effect]
+        male_name= _ "{tname}"
+        female_name= _ "{tname}"
+        help_text= _ "{thelp}"{effects}
     [/trait]
-    {SN_SHIP_TRAITS}"""
-            num = "2"
-            traits = traits.replace("num_traits=1", f"num_traits={num}")
+    {{SN_SHIP_TRAITS}}"""
         else:
             traits = """    num_traits=2
     ignore_global_traits=yes
@@ -733,6 +740,20 @@ def era_cfg():
             name= _ "{who}"
             unrenamable=yes
         [/modify_unit]""" for ship, who in HEROES.values())
+    unique_events = "".join(f"""
+    # {disp(n)}: one per side per game. Once recruited, it leaves the recruit list for good.
+    [event]
+        name=recruit
+        first_time_only=no
+        [filter]
+            type={uid(n)}
+        [/filter]
+        [disallow_recruit]
+            side=$unit.side
+            type={uid(n)}
+        [/disallow_recruit]
+    [/event]
+""" for n in UNIQUE_RECRUITS)
     return f"""#textdomain {TD}
 [era]
     id=sn_era
@@ -775,6 +796,7 @@ retitle("income", _"Net income" .. NL .. _"The dilithium you gain or lose each t
         [/lua]
     [/event]
 
+{unique_events}
     # Name each faction's hero leader when the game starts.
     [event]
         name=prestart
@@ -908,7 +930,7 @@ def build():
 type="mp_era"
 version="{VERSION}"
 author="topi"
-description="Star Trek themed multiplayer era: five starfaring factions with hero leaders, space terrain, four maps, an LCARS interface and an original soundtrack. Fan project for private games."
+description="Star Trek themed multiplayer era: five Delta Quadrant factions (Voyager era) with hero leaders, space terrain, four maps, an LCARS interface and an original soundtrack. Fan project for private games."
 """)
     write("translations/README.txt", "Translation (.mo) files for the wesnoth-Starnoth text domain go here.\n")
     write("macros.cfg", macros_cfg())

@@ -30,10 +30,10 @@ def recolor(img, rgb):
 
 
 def unit_sheet():
-    cols = 11
     by_race = {}
     for u in UNITS:
         by_race.setdefault(u["race"], []).append(u)
+    cols = max(len(v) for v in by_race.values())
     cell = 150
     W = cols * cell
     H = len(by_race) * (cell + 20)
