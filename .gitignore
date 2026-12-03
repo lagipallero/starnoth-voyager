@@ -1,0 +1,9 @@
+# Large or re-creatable files (see README)
+starnoth-ost/
+soundfonts/
+music-build/
+
+# Python / macOS clutter
+__pycache__/
+*.pyc
+.DS_Store

@@ -1,0 +1,504 @@
+STARNOTH — FACTIONS AND UNITS
+============================================================
+
+Weapon types: phaser=blade, torpedo=pierce, kinetic=impact, plasma/disruptor=fire,
+polaron=cold, subspace=arcane.
+
+
+UNITED FEDERATION OF PLANETS
+------------------------------------------------------------
+The United Federation of Planets fields a versatile, well-rounded fleet. Starfleet ships rely on accurate phaser arrays and torpedo spreads, backed by science vessels that keep damaged crews in the fight. Strongest in the light of a nearby star.
+
+Alignment: lawful
+Leader:    Admiral Picard (USS Enterprise)
+Recruits:  Miranda Cruiser, Oberth Science Vessel, Danube Runabout, Steamrunner Frigate, Saladin Destroyer
+
+LEADER
+  USS Enterprise  (L2, lawful)
+    Cost 36 | HP 60 | Moves 5 | XP 120 | Hull: cruiser
+    Advances to: — (max level)
+    Abilities: leadership
+    - phaser array: 10-3 melee, phaser
+    - quantum torpedo: 11-2 ranged, torpedo
+    The Sovereign-class flagship of Starfleet under the command of Admiral Picard. Its crew is the best in the fleet, and nearby ships fight harder knowing the Enterprise is with them.
+
+SHIPS
+  Danube Runabout  (L1, lawful)
+    Cost 15 | HP 30 | Moves 8 | XP 36 | Hull: light craft
+    Advances to: Saber Interceptor
+    - phaser: 5-2 melee, phaser
+    - micro-torpedo: 4-3 ranged, torpedo
+    Fast, cheap and versatile, runabouts scout ahead of the fleet and claim planets quickly.
+
+  Miranda Cruiser  (L1, lawful)
+    Cost 15 | HP 40 | Moves 5 | XP 40 | Hull: cruiser
+    Advances to: Excelsior Cruiser
+    - phaser burst: 7-3 melee, phaser
+    - photon torpedo: 6-2 ranged, torpedo
+    A sturdy workhorse of Starfleet. The Miranda class lacks a secondary hull but carries a weapons pod capable of trading blows at close range.
+
+  Oberth Science Vessel  (L1, lawful)
+    Cost 16 | HP 26 | Moves 5 | XP 34 | Hull: cruiser
+    Advances to: Olympic Hospital Ship
+    Abilities: heals +4
+    - deflector pulse: 4-2 melee, kinetic
+    - tractor beam: 5-2 ranged, kinetic [slows]
+    A small science ship with extensive sickbay facilities. Its medical teams patch up adjacent ships each turn, and its tractor beam can hold an enemy in place.
+
+  Saladin Destroyer  (L1, lawful)
+    Cost 19 | HP 46 | Moves 4 | XP 42 | Hull: heavy
+    Advances to: Defiant Escort
+    - phaser cannon: 10-2 melee, phaser
+    - photon torpedo: 5-1 ranged, torpedo
+    A heavily armored destroyer built to absorb punishment. Slow, but a solid wall in front of a shipyard.
+
+  Steamrunner Frigate  (L1, lawful)
+    Cost 15 | HP 32 | Moves 5 | XP 40 | Hull: cruiser
+    Advances to: Akira Strike Cruiser
+    - phaser: 4-2 melee, phaser
+    - photon torpedo: 6-3 ranged, torpedo
+    A frigate built around its torpedo launchers. Dangerous at range, but vulnerable up close.
+
+  Akira Strike Cruiser  (L2, lawful)
+    Cost 30 | HP 46 | Moves 5 | XP 90 | Hull: cruiser
+    Advances to: — (max level)
+    - phaser: 6-2 melee, phaser
+    - torpedo spread: 8-4 ranged, torpedo [marksman]
+    A carrier-cruiser bristling with torpedo launchers. Its targeting computers rarely miss.
+
+  Defiant Escort  (L2, lawful)
+    Cost 34 | HP 62 | Moves 4 | XP 100 | Hull: heavy
+    Advances to: — (max level)
+    - pulse phaser cannons: 13-3 melee, phaser
+    - quantum torpedo: 14-1 ranged, torpedo
+    Officially an escort. In practice, a warship built to fight the Borg.
+
+  Excelsior Cruiser  (L2, lawful)
+    Cost 32 | HP 56 | Moves 5 | XP 100 | Hull: cruiser
+    Advances to: Sovereign Flagship
+    - phaser array: 10-3 melee, phaser
+    - photon torpedo: 8-3 ranged, torpedo
+    A long-serving heavy cruiser with an improved warp core. Excelsior-class ships anchor Starfleet battle lines.
+
+  Olympic Hospital Ship  (L2, lawful)
+    Cost 30 | HP 38 | Moves 5 | XP 90 | Hull: cruiser
+    Advances to: — (max level)
+    Abilities: cures (heals +8, cures poison)
+    - deflector pulse: 5-2 melee, kinetic
+    - tractor beam: 7-2 ranged, kinetic [slows]
+    A dedicated hospital ship. Its medical bays can cure poisonings and repair heavy damage to adjacent allies.
+
+  Saber Interceptor  (L2, lawful)
+    Cost 26 | HP 40 | Moves 9 | XP 80 | Hull: light craft
+    Advances to: — (max level)
+    Abilities: skirmisher
+    - phaser: 7-3 melee, phaser
+    - micro-torpedo: 6-3 ranged, torpedo
+    A nimble escort that can slip past enemy picket lines.
+
+  Sovereign Flagship  (L3, lawful)
+    Cost 52 | HP 74 | Moves 5 | XP 150 | Hull: cruiser
+    Advances to: — (max level)
+    Abilities: leadership
+    - phaser array: 13-3 melee, phaser
+    - quantum torpedo: 12-3 ranged, torpedo
+    The pride of Starfleet. A Sovereign-class flagship coordinates every ship around it.
+
+
+KLINGON EMPIRE
+------------------------------------------------------------
+The Klingon Empire brings brutal close-range firepower. Disruptor cannons, berserk boarding parties and cloaked Birds-of-Prey that strike from nebulae. They fight best in the darkness between stars and have no dedicated repair ships.
+
+Alignment: chaotic
+Leader:    Chancellor Martok (IKS Negh’Var)
+Recruits:  D7 Battlecruiser, B’rel Bird-of-Prey, Raptor Scout, Klingon Boarding Shuttle, Klingon Escort
+
+LEADER
+  IKS Negh’Var  (L2, chaotic)
+    Cost 36 | HP 64 | Moves 5 | XP 120 | Hull: cruiser
+    Advances to: — (max level)
+    Abilities: leadership
+    - disruptor cannons: 13-3 melee, plasma
+    - photon torpedo: 7-2 ranged, torpedo
+    The flagship of the Klingon Empire, commanded by Chancellor Martok. Martok leads from the front, and every warrior near him fights for glory.
+
+SHIPS
+  B’rel Bird-of-Prey  (L1, chaotic)
+    Cost 16 | HP 32 | Moves 6 | XP 38 | Hull: cloaker
+    Advances to: K’vort Bird-of-Prey
+    Abilities: cloak (hidden in nebula/ion storm)
+    - wing disruptors: 6-3 melee, plasma
+    - photon torpedo: 5-2 ranged, torpedo
+    A light raider that can cloak inside nebulae and ion storms to ambush unwary ships.
+
+  D7 Battlecruiser  (L1, chaotic)
+    Cost 15 | HP 42 | Moves 5 | XP 40 | Hull: cruiser
+    Advances to: K’t’inga Battlecruiser
+    - disruptor cannons: 8-2 melee, plasma
+    - photon torpedo: 5-2 ranged, torpedo
+    The backbone of the Klingon Defense Force. Built to close the distance and pound enemies with disruptors.
+
+  Klingon Boarding Shuttle  (L1, chaotic)
+    Cost 19 | HP 34 | Moves 5 | XP 40 | Hull: light craft
+    Advances to: Klingon Assault Transport
+    - bat'leth boarding party: 4-4 melee, phaser [berserk]
+    Klingon warriors who beam aboard enemy ships and fight to the death. Once they engage, they do not stop.
+
+  Klingon Escort  (L1, chaotic)
+    Cost 15 | HP 34 | Moves 5 | XP 40 | Hull: cruiser
+    Advances to: Klingon Torpedo Cruiser
+    - disruptor: 5-2 melee, plasma
+    - photon torpedo: 6-3 ranged, torpedo
+    A torpedo escort that supports the battle line from range.
+
+  Raptor Scout  (L1, chaotic)
+    Cost 14 | HP 30 | Moves 8 | XP 34 | Hull: light craft
+    Advances to: Heavy Raptor
+    - disruptor: 5-3 melee, plasma
+    - photon torpedo: 4-2 ranged, torpedo
+    A fast scout used to hunt down enemy patrols and claim distant planets.
+
+  Heavy Raptor  (L2, chaotic)
+    Cost 26 | HP 42 | Moves 8 | XP 80 | Hull: light craft
+    Advances to: — (max level)
+    - disruptor: 7-3 melee, plasma
+    - photon torpedo: 6-2 ranged, torpedo
+    An up-gunned Raptor with an enlarged warp core.
+
+  Klingon Assault Transport  (L2, chaotic)
+    Cost 32 | HP 48 | Moves 5 | XP 90 | Hull: light craft
+    Advances to: — (max level)
+    - bat'leth boarding party: 6-4 melee, phaser [berserk]
+    A transport packed with seasoned warriors who die with honor and take their enemies with them.
+
+  Klingon Torpedo Cruiser  (L2, chaotic)
+    Cost 30 | HP 48 | Moves 5 | XP 90 | Hull: cruiser
+    Advances to: — (max level)
+    - disruptor: 7-2 melee, plasma
+    - torpedo barrage: 9-3 ranged, torpedo
+    A heavy cruiser built around forward torpedo launchers.
+
+  K’t’inga Battlecruiser  (L2, chaotic)
+    Cost 32 | HP 58 | Moves 5 | XP 100 | Hull: cruiser
+    Advances to: Vor’cha Attack Cruiser
+    - disruptor cannons: 12-2 melee, plasma
+    - photon torpedo: 7-2 ranged, torpedo
+    An upgraded D7 with heavier armor and refitted disruptor banks.
+
+  K’vort Bird-of-Prey  (L2, chaotic)
+    Cost 30 | HP 46 | Moves 6 | XP 90 | Hull: cloaker
+    Advances to: — (max level)
+    Abilities: cloak (hidden in nebula/ion storm)
+    - wing disruptors: 9-3 melee, plasma
+    - photon torpedo: 7-2 ranged, torpedo
+    A larger Bird-of-Prey with a stronger cloak and heavier wing disruptors.
+
+  Vor’cha Attack Cruiser  (L3, chaotic)
+    Cost 50 | HP 76 | Moves 5 | XP 150 | Hull: cruiser
+    Advances to: — (max level)
+    Abilities: leadership
+    - disruptor cannons: 15-3 melee, plasma
+    - photon torpedo: 9-3 ranged, torpedo
+    A frontline attack cruiser whose captains lead from the front.
+
+
+ROMULAN STAR EMPIRE
+------------------------------------------------------------
+The Romulan Star Empire wages war from the shadows. Cloaked warbirds hide in nebulae, Tal Shiar operatives strike exposed flanks, and slow but devastating plasma torpedoes finish the job. Romulan hulls are fragile and they have no repair ships.
+
+Alignment: chaotic
+Leader:    Commander Sela (IRW Khazara)
+Recruits:  Mogai Escort, Romulan Bird-of-Prey, Talon Scout, Tal Shiar Infiltrator, Reman Assault Ship
+
+LEADER
+  IRW Khazara  (L2, chaotic)
+    Cost 36 | HP 56 | Moves 5 | XP 120 | Hull: cruiser
+    Advances to: — (max level)
+    Abilities: leadership, cloak (hidden in nebula/ion storm)
+    - disruptor: 9-3 melee, plasma
+    - plasma torpedo: 18-1 ranged, plasma
+    A D’deridex-class warbird under Commander Sela, daughter of Tasha Yar and a Romulan general. Sela is cunning and patient, and her warbird can vanish into a nebula.
+
+SHIPS
+  Mogai Escort  (L1, chaotic)
+    Cost 16 | HP 38 | Moves 5 | XP 40 | Hull: cruiser
+    Advances to: Valdore Warbird
+    - disruptor: 7-3 melee, plasma
+    - plasma torpedo: 12-1 ranged, plasma
+    A modern Romulan escort with disruptor banks and a single heavy plasma torpedo.
+
+  Reman Assault Ship  (L1, chaotic)
+    Cost 18 | HP 40 | Moves 4 | XP 42 | Hull: heavy
+    Advances to: Reman Warbird
+    - Reman boarding party: 6-3 melee, phaser
+    - thalaron pulse: 6-2 ranged, subspace [drains]
+    A dark, heavily armored ship crewed by Remans. Its thalaron emitters sap the life from enemy crews to sustain its own.
+
+  Romulan Bird-of-Prey  (L1, chaotic)
+    Cost 16 | HP 30 | Moves 6 | XP 38 | Hull: cloaker
+    Advances to: Shrike Warbird
+    Abilities: cloak (hidden in nebula/ion storm)
+    - disruptor: 5-2 melee, plasma
+    - plasma torpedo: 13-1 ranged, plasma
+    A cloaking raider that hides in nebulae and ion storms before unleashing a plasma torpedo.
+
+  Tal Shiar Infiltrator  (L1, chaotic)
+    Cost 17 | HP 30 | Moves 6 | XP 40 | Hull: cloaker
+    Advances to: Tal Shiar Operative
+    - sabotage team: 5-3 melee, phaser [backstab]
+    - disruptor: 4-2 ranged, plasma
+    A Tal Shiar ship whose operatives beam into the exposed flanks of enemy vessels to sabotage them.
+
+  Talon Scout  (L1, chaotic)
+    Cost 14 | HP 28 | Moves 8 | XP 34 | Hull: light craft
+    Advances to: Norexan Recon Ship
+    - disruptor: 5-2 melee, plasma
+    - plasma charge: 7-1 ranged, plasma
+    A small reconnaissance ship that relies on speed rather than armor.
+
+  Norexan Recon Ship  (L2, chaotic)
+    Cost 25 | HP 38 | Moves 9 | XP 80 | Hull: light craft
+    Advances to: — (max level)
+    - disruptor: 6-3 melee, plasma
+    - plasma charge: 10-1 ranged, plasma
+    A long-range recon vessel used to spy on and harass enemy supply lines.
+
+  Reman Warbird  (L2, chaotic)
+    Cost 34 | HP 58 | Moves 4 | XP 100 | Hull: heavy
+    Advances to: — (max level)
+    - Reman boarding party: 9-3 melee, phaser
+    - thalaron pulse: 9-3 ranged, subspace [drains]
+    A predatory Reman warship armed with an experimental thalaron array.
+
+  Shrike Warbird  (L2, chaotic)
+    Cost 30 | HP 42 | Moves 6 | XP 90 | Hull: cloaker
+    Advances to: — (max level)
+    Abilities: cloak (hidden in nebula/ion storm)
+    - disruptor: 7-2 melee, plasma
+    - plasma torpedo: 17-1 ranged, plasma [marksman]
+    A fast-attack warbird that hides in nebulae and ion storms. Its targeting systems make its plasma torpedo hard to dodge.
+
+  Tal Shiar Operative  (L2, chaotic)
+    Cost 30 | HP 40 | Moves 7 | XP 90 | Hull: cloaker
+    Advances to: — (max level)
+    Abilities: deep cloak (hidden in nebula/ion storm or at night)
+    - sabotage team: 8-3 melee, phaser [backstab]
+    - disruptor: 6-2 ranged, plasma
+    Elite Tal Shiar agents. Nobody sees them coming.
+
+  Valdore Warbird  (L2, chaotic)
+    Cost 32 | HP 54 | Moves 5 | XP 100 | Hull: cruiser
+    Advances to: D’deridex Warbird
+    - disruptor: 10-3 melee, plasma
+    - plasma torpedo: 17-1 ranged, plasma
+    A powerful warbird whose double-winged hull carries heavy plasma armaments.
+
+  D’deridex Warbird  (L3, chaotic)
+    Cost 54 | HP 78 | Moves 5 | XP 150 | Hull: cruiser
+    Advances to: — (max level)
+    Abilities: cloak (hidden in nebula/ion storm)
+    - disruptor: 13-3 melee, plasma
+    - plasma torpedo: 22-1 ranged, plasma
+    An enormous warbird that can hide in a nebula despite its size.
+
+
+DOMINION ALLIANCE
+------------------------------------------------------------
+The Dominion Alliance combines Jem'Hadar shock troops with Cardassian cruisers and Breen ships that drain enemy power with energy dampeners. Ketracel tenders keep the fleet supplied. A flexible faction mixing lawful, neutral and chaotic ships.
+
+Alignment: chaotic, lawful, neutral
+Leader:    The Female Changeling (Founder Flagship)
+Recruits:  Jem’Hadar Attack Ship, Breen Frigate, Galor Cruiser, Hideki Fighter, Ketracel Tender
+
+LEADER
+  Founder Flagship  (L2, neutral)
+    Cost 36 | HP 62 | Moves 5 | XP 120 | Hull: cruiser
+    Advances to: — (max level)
+    Abilities: leadership
+    - polaron beam: 10-3 melee, polaron
+    - polaron torpedo: 9-3 ranged, polaron
+    The command ship of the Female Changeling, leader of the Founders. The Jem’Hadar around her would die without hesitation to carry out her will.
+
+SHIPS
+  Breen Frigate  (L1, chaotic)
+    Cost 16 | HP 34 | Moves 5 | XP 40 | Hull: cruiser
+    Advances to: Breen Warship
+    - disruptor: 5-2 melee, plasma
+    - energy dampener: 6-2 ranged, polaron [slows]
+    Breen ships carry energy dampeners that drain a target's power, leaving it crippled and slow.
+
+  Galor Cruiser  (L1, lawful)
+    Cost 16 | HP 40 | Moves 5 | XP 40 | Hull: cruiser
+    Advances to: Keldon Cruiser
+    - phaser: 4-2 melee, phaser
+    - spiral-wave disruptor: 6-3 ranged, plasma
+    A Cardassian cruiser whose spiral-wave disruptor makes it a dependable line ship.
+
+  Hideki Fighter  (L1, lawful)
+    Cost 13 | HP 26 | Moves 8 | XP 32 | Hull: light craft
+    Advances to: Hideki Wing Leader
+    - disruptor: 5-2 melee, plasma
+    - disruptor: 4-2 ranged, plasma
+    A small Cardassian patrol fighter.
+
+  Jem’Hadar Attack Ship  (L1, neutral)
+    Cost 15 | HP 38 | Moves 6 | XP 40 | Hull: cruiser
+    Advances to: Jem’Hadar Battle Cruiser
+    - polaron beam: 7-3 melee, polaron
+    - polaron torpedo: 6-2 ranged, polaron
+    Small, fast and fearless. Jem'Hadar attack ships press the attack without regard for losses.
+
+  Ketracel Tender  (L1, neutral)
+    Cost 16 | HP 28 | Moves 5 | XP 34 | Hull: cruiser
+    Advances to: Vorta Command Ship
+    Abilities: heals +4
+    - deflector ram: 4-2 melee, kinetic
+    - polaron beam: 4-2 ranged, polaron
+    A supply ship that carries ketracel-white to the Jem'Hadar and makes field repairs to adjacent ships.
+
+  Breen Warship  (L2, chaotic)
+    Cost 32 | HP 48 | Moves 5 | XP 90 | Hull: cruiser
+    Advances to: — (max level)
+    - disruptor: 8-2 melee, plasma
+    - energy dampener: 9-2 ranged, polaron [slows]
+    A heavy Breen warship whose dampener can shut down an entire flagship.
+
+  Hideki Wing Leader  (L2, lawful)
+    Cost 26 | HP 36 | Moves 8 | XP 80 | Hull: light craft
+    Advances to: — (max level)
+    Abilities: leadership
+    - disruptor: 6-3 melee, plasma
+    - disruptor: 5-3 ranged, plasma
+    A veteran Hideki pilot who coordinates the fighters around them.
+
+  Jem’Hadar Battle Cruiser  (L2, neutral)
+    Cost 32 | HP 56 | Moves 5 | XP 100 | Hull: cruiser
+    Advances to: Jem’Hadar Battleship
+    - polaron beam: 10-3 melee, polaron
+    - polaron torpedo: 8-2 ranged, polaron
+    - ramming run: 20-1 melee, kinetic
+    A larger Jem'Hadar cruiser. Its crews will ram the enemy if ordered to.
+
+  Keldon Cruiser  (L2, lawful)
+    Cost 30 | HP 52 | Moves 5 | XP 90 | Hull: cruiser
+    Advances to: — (max level)
+    - phaser: 6-2 melee, phaser
+    - spiral-wave disruptor: 9-3 ranged, plasma
+    An up-armored Galor variant with a reinforced disruptor emitter.
+
+  Vorta Command Ship  (L2, neutral)
+    Cost 30 | HP 38 | Moves 5 | XP 90 | Hull: cruiser
+    Advances to: — (max level)
+    Abilities: cures (heals +8, cures poison)
+    - deflector ram: 5-2 melee, kinetic
+    - polaron beam: 7-2 ranged, polaron
+    A Vorta supervisor's ship. Its well-stocked bays cure and repair adjacent allies.
+
+  Jem’Hadar Battleship  (L3, neutral)
+    Cost 54 | HP 80 | Moves 5 | XP 150 | Hull: heavy
+    Advances to: — (max level)
+    Abilities: leadership
+    - polaron beam: 13-3 melee, polaron
+    - polaron torpedo: 11-3 ranged, polaron
+    A massive battleship that anchors Dominion assaults.
+
+
+THE BORG COLLECTIVE
+------------------------------------------------------------
+The Borg Collective is slow and relentless. Adaptive shielding shrugs off phasers and disruptors, tractor beams pin enemies in place, and fallen foes are assimilated into new Borg vessels. Borg are vulnerable to torpedoes, ramming and subspace weapons.
+
+Alignment: neutral
+Leader:    The Borg Queen (Queen’s Vessel)
+Recruits:  Assimilated Vessel, Borg Probe, Borg Tactical Probe, Borg Pyramid, Borg Regeneration Node
+
+LEADER
+  Queen’s Vessel  (L2, neutral)
+    Cost 36 | HP 64 | Moves 4 | XP 120 | Hull: Borg
+    Advances to: — (max level)
+    Abilities: leadership, regenerates
+    - cutting beam: 10-3 melee, subspace
+    - assimilation: 7-2 melee, subspace [assimilate]
+    - tractor beam: 7-2 ranged, kinetic [slows]
+    The vessel of the Borg Queen, the voice of the Collective. She brings order to chaos, and her ship repairs itself while she directs the drones around her.
+
+SHIPS
+  Assimilated Vessel  (L0, neutral)
+    Cost 8 | HP 20 | Moves 4 | XP 24 | Hull: Borg
+    Advances to: Borg Drone Ship
+    - assimilation: 5-2 melee, subspace [assimilate]
+    A captured ship that has been grafted with Borg technology. Slow and weak, but any ship it destroys outside a planet's orbit is assimilated into a new vessel for the Collective.
+
+  Borg Drone Ship  (L1, neutral)
+    Cost 15 | HP 32 | Moves 4 | XP 50 | Hull: Borg
+    Advances to: — (max level)
+    - assimilation: 7-3 melee, subspace [assimilate]
+    A vessel fully rebuilt by the Collective, carrying many drones.
+
+  Borg Probe  (L1, neutral)
+    Cost 15 | HP 30 | Moves 7 | XP 36 | Hull: Borg
+    Advances to: Borg Sphere
+    - cutting beam: 5-2 melee, subspace
+    - tractor beam: 4-2 ranged, kinetic [slows]
+    A fast Borg scout. Its tractor beam holds targets until heavier ships arrive.
+
+  Borg Pyramid  (L1, neutral)
+    Cost 16 | HP 34 | Moves 4 | XP 40 | Hull: Borg
+    Advances to: Borg Diamond
+    - cutting beam: 5-2 melee, subspace
+    - tractor beam: 6-2 ranged, kinetic [slows]
+    A Borg support vessel that uses its tractor beam to slow and hold enemy ships.
+
+  Borg Regeneration Node  (L1, neutral)
+    Cost 16 | HP 30 | Moves 4 | XP 34 | Hull: Borg
+    Advances to: Borg Interlink Hub
+    Abilities: heals +4
+    - cutting beam: 4-2 melee, subspace
+    - tractor beam: 4-2 ranged, kinetic [slows]
+    Two linked Borg modules that coordinate repairs on adjacent vessels.
+
+  Borg Tactical Probe  (L1, neutral)
+    Cost 17 | HP 42 | Moves 4 | XP 42 | Hull: Borg
+    Advances to: Borg Tactical Sphere
+    - cutting beam: 8-2 melee, subspace
+    - Borg torpedo: 6-2 ranged, torpedo
+    A heavily armed Borg probe that cuts through enemy hulls.
+
+  Borg Diamond  (L2, neutral)
+    Cost 32 | HP 48 | Moves 4 | XP 90 | Hull: Borg
+    Advances to: — (max level)
+    Abilities: leadership
+    - cutting beam: 7-2 melee, subspace
+    - tractor beam: 8-2 ranged, kinetic [slows]
+    A command vessel that links nearby Borg ships more tightly into the Collective.
+
+  Borg Interlink Hub  (L2, neutral)
+    Cost 30 | HP 42 | Moves 4 | XP 90 | Hull: Borg
+    Advances to: — (max level)
+    Abilities: cures (heals +8, cures poison)
+    - cutting beam: 6-2 melee, subspace
+    - tractor beam: 6-2 ranged, kinetic [slows]
+    A Borg interlink hub that cures and repairs adjacent Borg vessels.
+
+  Borg Sphere  (L2, neutral)
+    Cost 28 | HP 46 | Moves 7 | XP 80 | Hull: Borg
+    Advances to: — (max level)
+    - cutting beam: 7-3 melee, subspace
+    - tractor beam: 6-2 ranged, kinetic [slows]
+    A fast-moving Borg sphere that is often deployed ahead of a cube.
+
+  Borg Tactical Sphere  (L2, neutral)
+    Cost 32 | HP 60 | Moves 4 | XP 100 | Hull: Borg
+    Advances to: Borg Cube
+    - cutting beam: 11-3 melee, subspace
+    - Borg torpedo: 8-2 ranged, torpedo
+    A tactical sphere with reinforced armor and adaptive shielding.
+
+  Borg Cube  (L3, neutral)
+    Cost 60 | HP 92 | Moves 4 | XP 150 | Hull: Borg
+    Advances to: — (max level)
+    Abilities: regenerates
+    - cutting beam: 14-3 melee, subspace
+    - Borg torpedo: 10-2 ranged, torpedo
+    - tractor beam: 10-2 ranged, kinetic [slows]
+    Resistance is futile. A Borg cube repairs itself, even in the middle of battle.
+
