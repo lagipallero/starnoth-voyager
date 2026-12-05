@@ -68,7 +68,7 @@ SHIPS
     A shuttle hand-built by Voyager's crew, with Borg-derived armor and a parametallic hull. It slips past enemy picket lines.
 
   Emergency Medical Hologram  (L2, lawful)
-    Cost 60 | HP 90 | Moves 6 | XP 150 | Hull: light craft
+    Cost 70 | HP 90 | Moves 6 | XP 150 | Hull: light craft
     Advances to: — (max level)
     Abilities: cures (heals +8, cures poison), regenerates
     - nanoprobes: 15-3 melee, subspace [assimilate]
@@ -233,14 +233,14 @@ LEADER
 
 SHIPS
   Bioship  (L1, liminal)
-    Cost 16 | HP 40 | Moves 5 | XP 40 | Hull: bioship
+    Cost 16 | HP 44 | Moves 5 | XP 40 | Hull: bioship
     Advances to: Battle Bioship
     - bio-claws: 6-3 melee, kinetic
     - bio-beam: 5-2 ranged, subspace
     A living ship grown in fluidic space. Its three hooked prongs tear into enemy hulls, and its organic armor shrugs off energy weapons.
 
   Lancer Bioship  (L1, liminal)
-    Cost 16 | HP 32 | Moves 5 | XP 40 | Hull: bioship
+    Cost 16 | HP 36 | Moves 5 | XP 40 | Hull: bioship
     Advances to: Siege Bioship
     - bio-claws: 4-2 melee, kinetic
     - bio-lance: 6-3 ranged, subspace
@@ -316,7 +316,7 @@ SHIPS
 
 THE BORG COLLECTIVE
 ------------------------------------------------------------
-The Borg Collective rules the Delta Quadrant. Its cubes are everywhere: cheap, slow and relentless. Adaptive shielding shrugs off phasers and disruptors, tractor beams pin enemies in place, and fallen foes are assimilated into new Borg vessels. Borg are vulnerable to torpedoes, ramming and subspace weapons.
+The Borg Collective rules the Delta Quadrant. Its cubes are everywhere: cheap, slow and relentless. Adaptive shielding shrugs off phasers and disruptors, tractor beams pin enemies in place, and fallen foes are assimilated into new Borg vessels. Torpedoes, ramming and subspace weapons get past their shields.
 
 Alignment: neutral
 Leader:    The Borg Queen (Queen’s Vessel)
@@ -334,13 +334,13 @@ LEADER
 
 SHIPS
   Assimilated Vessel  (L0, neutral)
-    Cost 8 | HP 24 | Moves 4 | XP 24 | Hull: Borg
+    Cost 8 | HP 28 | Moves 4 | XP 24 | Hull: Borg
     Advances to: Borg Drone Ship
-    - assimilation: 5-2 melee, subspace [assimilate]
+    - assimilation: 6-2 melee, subspace [assimilate]
     A captured ship that has been grafted with Borg technology. Slow and weak, but any ship it destroys outside a planet's orbit is assimilated into a new vessel for the Collective.
 
   Borg Cube  (L1, neutral)
-    Cost 16 | HP 48 | Moves 4 | XP 42 | Hull: Borg
+    Cost 14 | HP 48 | Moves 4 | XP 42 | Hull: Borg
     Advances to: Borg Tactical Cube
     - cutting beam: 8-2 melee, subspace
     - Borg torpedo: 5-2 ranged, torpedo
@@ -360,14 +360,14 @@ SHIPS
     A fast Borg scout. Its tractor beam holds targets until heavier ships arrive.
 
   Borg Pyramid  (L1, neutral)
-    Cost 16 | HP 40 | Moves 4 | XP 40 | Hull: Borg
+    Cost 15 | HP 40 | Moves 4 | XP 40 | Hull: Borg
     Advances to: Borg Diamond
     - cutting beam: 5-2 melee, subspace
     - tractor beam: 6-2 ranged, kinetic [slows]
     A Borg support vessel that uses its tractor beam to slow and hold enemy ships.
 
   Borg Regeneration Node  (L1, neutral)
-    Cost 16 | HP 34 | Moves 4 | XP 34 | Hull: Borg
+    Cost 15 | HP 34 | Moves 4 | XP 34 | Hull: Borg
     Advances to: Borg Interlink Hub
     Abilities: heals +4
     - cutting beam: 4-2 melee, subspace

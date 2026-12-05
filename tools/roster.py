@@ -45,9 +45,9 @@ MOVETYPES = {
     "sn_cruiser": mt([1, 2, 2, 3, 3, 2, 3, 1, 1], [60, 50, 50, 40, 70, 70, 80, 40, 40], [100, 100, 100, 100, 100, 100]),
     "sn_heavy":   mt([1, 2, 3, X, 3, 2, 4, 1, 1], [70, 60, 60, 60, 80, 80, 80, 50, 40], [80, 90, 80, 100, 110, 110]),
     "sn_light":   mt([1, 1, 1, 2, 2, 1, 2, 1, 1], [50, 40, 40, 40, 60, 60, 70, 40, 40], [110, 90, 120, 110, 100, 100]),
-    "sn_borg":    mt([1, 2, 2, 2, 2, 2, 2, 1, 1], [70, 60, 60, 60, 70, 70, 70, 60, 60], [60, 100, 110, 70, 70, 110]),
-    # Species 8472: organic hulls shrug off energy weapons; nanoprobe-laced torpedoes (pierce) hurt
-    "sn_bioship": mt([1, 1, 2, 3, 2, 2, 3, 1, 1], [60, 50, 50, 40, 60, 70, 80, 40, 40], [80, 110, 100, 90, 100, 80]),
+    "sn_borg":    mt([1, 2, 2, 2, 2, 2, 2, 1, 1], [70, 60, 60, 60, 70, 70, 70, 60, 60], [60, 100, 110, 70, 70, 100]),
+    # Species 8472: organic hulls shrug off energy weapons; torpedoes (pierce) get through
+    "sn_bioship": mt([1, 1, 2, 3, 2, 2, 3, 1, 1], [60, 50, 50, 40, 60, 70, 80, 40, 40], [80, 100, 100, 90, 100, 100]),
 }
 
 # ---------------------------------------------------------------------------
@@ -127,8 +127,8 @@ FACTIONS = [
                "Tactical 13|Node 7|Vinculum 3|Cube 1138|Sphere 74|Diamond 2|Unimatrix Zero",
          description="<bold>text='The Borg Collective'</bold> rules the Delta Quadrant. Its cubes are everywhere: "
                      "cheap, slow and relentless. Adaptive shielding shrugs off phasers and disruptors, tractor beams "
-                     "pin enemies in place, and fallen foes are assimilated into new Borg vessels. Borg are vulnerable "
-                     "to torpedoes, ramming and subspace weapons.",
+                     "pin enemies in place, and fallen foes are assimilated into new Borg vessels. Torpedoes, ramming "
+                     "and subspace weapons get past their shields.",
          recruit=["Borg Cube", "Assimilated Vessel", "Borg Probe", "Borg Pyramid", "Borg Regeneration Node",
                   "Borg Assault Cube"],
          leader=["Queens Vessel"],
@@ -206,7 +206,7 @@ U("Delta Flyer", F, 2, 26, 40, 9, 80, "sn_light", "lawful", [], "scout",
                       scale=0.95, hull="#b7bcc6")),
   "A shuttle hand-built by Voyager's crew, with Borg-derived armor and a parametallic hull. It slips past enemy "
   "picket lines.", abilities=["skirmisher"])
-U("Emergency Medical Hologram", F, 2, 60, 90, 6, 150, "sn_light", "lawful", [], "healer",
+U("Emergency Medical Hologram", F, 2, 70, 90, 6, 150, "sn_light", "lawful", [], "healer",
   [A("nanoprobe", "nanoprobes", "arcane", "melee", 15, 3, "assimilate", ["assimilate"]),
    A("hypospray", "hypospray", "cold", "ranged", 12, 3, "dampener", ["slows"])],
   ("hologram", dict()),
@@ -314,7 +314,7 @@ U("Vidiian Surgical Ship", V, 2, 30, 41, 5, 90, "sn_cruiser", "chaotic", [], "he
 # penalty (about +8% on average), so base damage is a little lower than the other factions'.
 # Bio-energy (arcane) shreds the Borg; nanoprobe-laced torpedoes (pierce) are their weakness.
 S = "sn_species8472"
-U("Bioship", S, 1, 16, 40, 5, 40, "sn_bioship", "liminal", ["Battle Bioship"], "fighter",
+U("Bioship", S, 1, 16, 44, 5, 40, "sn_bioship", "liminal", ["Battle Bioship"], "fighter",
   [A("claws", "bio-claws", "impact", "melee", 6, 3, "claws"),
    A("bioenergy", "bio-beam", "arcane", "ranged", 5, 2, "bioenergy")],
   ("bioship", dict(length=13, width=10)),
@@ -341,7 +341,7 @@ U("Singularity Hunter", S, 2, 26, 40, 9, 80, "sn_bioship", "liminal", [], "scout
    A("bioenergy", "bio-beam", "arcane", "ranged", 5, 3, "bioenergy")],
   ("bioship", dict(form="scout", length=12, width=9, scale=1.15, hull="#9fb08a", glow=(170, 255, 150, 240))),
   "A hunter that moves through enemy lines as if they were not there.", abilities=["skirmisher"])
-U("Lancer Bioship", S, 1, 16, 32, 5, 40, "sn_bioship", "liminal", ["Siege Bioship"], "archer",
+U("Lancer Bioship", S, 1, 16, 36, 5, 40, "sn_bioship", "liminal", ["Siege Bioship"], "archer",
   [A("claws", "bio-claws", "impact", "melee", 4, 2, "claws"),
    A("bioenergy", "bio-lance", "arcane", "ranged", 6, 3, "bioenergy")],
   ("bioship", dict(form="lancer", length=12, width=8, hull="#b08868", glow=(255, 140, 70, 245))),
@@ -376,8 +376,8 @@ U("Fluidic Nursery", S, 2, 30, 38, 5, 90, "sn_bioship", "liminal", [], "healer",
 
 # ---- Borg (neutral) ----
 B = "sn_borg"
-U("Assimilated Vessel", B, 0, 8, 24, 4, 24, "sn_borg", "neutral", ["Borg Drone Ship"], "mixed fighter",
-  [A("assimilate", "assimilation", "arcane", "melee", 5, 2, "assimilate", ["assimilate"])],
+U("Assimilated Vessel", B, 0, 8, 28, 4, 24, "sn_borg", "neutral", ["Borg Drone Ship"], "mixed fighter",
+  [A("assimilate", "assimilation", "arcane", "melee", 6, 2, "assimilate", ["assimilate"])],
   ("borg", dict(kind="assimilated", seed=3)),
   "A captured ship that has been grafted with Borg technology. Slow and weak, but any ship it destroys outside a "
   "planet's orbit is assimilated into a new vessel for the Collective.")
@@ -396,7 +396,7 @@ U("Borg Sphere", B, 2, 28, 52, 7, 80, "sn_borg", "neutral", [], "scout",
    A("tractor", "tractor beam", "impact", "ranged", 6, 2, "tractor", ["slows"])],
   ("borg", dict(kind="sphere", scale=0.85, seed=6)),
   "A fast-moving Borg sphere that is often deployed ahead of a cube.", costs={"forest": 1, "hills": 1})
-U("Borg Cube", B, 1, 16, 48, 4, 42, "sn_borg", "neutral", ["Borg Tactical Cube"], "fighter",
+U("Borg Cube", B, 1, 14, 48, 4, 42, "sn_borg", "neutral", ["Borg Tactical Cube"], "fighter",
   [A("cutting", "cutting beam", "arcane", "melee", 8, 2, "cutting"),
    A("torpedo", "Borg torpedo", "pierce", "ranged", 5, 2, "borg_t")],
   ("borg", dict(kind="cube", scale=0.62, seed=7)),
@@ -414,7 +414,7 @@ U("Borg Unimatrix Cube", B, 3, 60, 102, 4, 150, "sn_borg", "neutral", [], "fight
   ("borg", dict(kind="cube", scale=1.0, seed=9, armor=True)),
   "A command cube housing a whole unimatrix of drones. It repairs itself, even in the middle of battle.",
   abilities=["regenerates"])
-U("Borg Pyramid", B, 1, 16, 40, 4, 40, "sn_borg", "neutral", ["Borg Diamond"], "archer",
+U("Borg Pyramid", B, 1, 15, 40, 4, 40, "sn_borg", "neutral", ["Borg Diamond"], "archer",
   [A("cutting", "cutting beam", "arcane", "melee", 5, 2, "cutting"),
    A("tractor", "tractor beam", "impact", "ranged", 6, 2, "tractor", ["slows"])],
   ("borg", dict(kind="pyramid", scale=0.85, seed=10)),
@@ -424,7 +424,7 @@ U("Borg Diamond", B, 2, 32, 56, 4, 90, "sn_borg", "neutral", [], "archer",
    A("tractor", "tractor beam", "impact", "ranged", 8, 2, "tractor", ["slows"])],
   ("borg", dict(kind="diamond", scale=0.8, seed=11)),
   "A command vessel that links nearby Borg ships more tightly into the Collective.", abilities=["leadership"])
-U("Borg Regeneration Node", B, 1, 16, 34, 4, 34, "sn_borg", "neutral", ["Borg Interlink Hub"], "healer",
+U("Borg Regeneration Node", B, 1, 15, 34, 4, 34, "sn_borg", "neutral", ["Borg Interlink Hub"], "healer",
   [A("cutting", "cutting beam", "arcane", "melee", 4, 2, "cutting"),
    A("tractor", "tractor beam", "impact", "ranged", 4, 2, "tractor", ["slows"])],
   ("borg", dict(kind="node", scale=0.8, seed=12)),
@@ -441,7 +441,7 @@ U("Borg Assault Cube", B, 2, 40, 84, 3, 120, "sn_borg", "neutral", [], "fighter"
   ("borg", dict(kind="cube", scale=0.95, seed=14, siege=True)),
   "A siege cube: armor plating several layers deep around a core of fusion beam emitters. It crawls across the "
   "sector at half the speed of a normal cube, and whatever it reaches does not survive. The Collective's tank.",
-  resist={"blade": 50, "pierce": 90, "impact": 100, "fire": 60, "cold": 60, "arcane": 100})
+  resist={"blade": 50, "pierce": 90, "impact": 100, "fire": 60, "cold": 60, "arcane": 90})
 
 # ---- Hero leaders: every faction is always led by its named character ----
 # HEROES[faction id] = (ship type, character name given to the leader at game start)

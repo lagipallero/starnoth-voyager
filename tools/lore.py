@@ -19,7 +19,7 @@ GUIDES = {
                    "The Emergency Medical Hologram is a one-of-a-kind powerhouse: huge HP, devastating attacks, "
                    "self-repair, and it assimilates the ships it destroys",
                    "Diverse fleet: fast Intrepids, heavy Excelsiors, fragile but hard-hitting Maquis raiders",
-                   "Torpedoes (pierce) are strong against the Borg and Species 8472",
+                   "Torpedoes (pierce) get past the phaser resistance of the Borg and Species 8472",
                    "Lawful: +25% damage during Solar High and Solar Wane"],
         weaknesses=["No special mobility on rough terrain",
                     "Weaker at night (Deep Dark, Null Watch)",
@@ -55,15 +55,15 @@ GUIDES = {
              "the Borg tried to assimilate them, they came through quantum singularities in living bioships and "
              "tore the Collective apart. Their cells reject nanoprobes, their bio-energy weapons cut through any "
              "shield, and they are powerful telepaths. They see every other species as a threat to be purged.",
-        strengths=["Bio-energy beams (arcane) devastate the Borg",
-                   "Organic hulls resist phasers (blade), plasma (fire) and subspace (arcane)",
+        strengths=["Bio-energy beams (arcane) ignore the Borg's adaptive shields",
+                   "Organic hulls resist phasers (blade) and plasma (fire)",
                    "Fluidic biology: cannot be assimilated",
                    "Telepath bioships slow their targets",
                    "Liminal: +25% damage at Stellar Dawn and Ion Dusk, and never weakened by the stellar cycle"],
-        weaknesses=["Torpedoes (pierce) hurt: nanoprobe-laced warheads are their bane",
+        weaknesses=["Torpedoes (pierce) are not resisted at all, unlike energy weapons",
                     "Slightly lower base damage than the other factions"],
         tactics=["Time your big attacks for Stellar Dawn and Ion Dusk.",
-                 "Hunt the Borg: bio-energy beams hit Borg ships for +10% and assimilation cannot touch you.",
+                 "Hunt the Borg: bio-energy beams get past their shields and assimilation cannot touch you.",
                  "Against the Federation, kill torpedo ships first and keep Spawning Pods close.",
                  "Slow the enemy's best ship with a Telepath Bioship before your Bioships close in."],
         key=["Bioship", "Lancer Bioship", "Telepath Bioship", "Bioship Array"]),
@@ -81,9 +81,8 @@ GUIDES = {
                    "Cannot be poisoned or assimilated"],
         weaknesses=["Slow: most Borg ships have only 4 moves, the Assault Cube only 3",
                     "Poor defense everywhere; Borg ships are easy to hit",
-                    "Vulnerable to torpedoes (pierce), kinetic (impact) and subspace (arcane) attacks",
-                    "Assimilation does not work on ships orbiting a planet or on Species 8472",
-                    "Species 8472 bio-energy (arcane) tears through Borg hulls"],
+                    "Vulnerable to kinetic (impact) attacks; torpedoes and subspace (arcane) get past adaptive shields",
+                    "Assimilation does not work on ships orbiting a planet or on Species 8472"],
         tactics=["Borg Cubes are your workhorse: cheap, tough and built in numbers. Make them most of your fleet.",
                  "Mix in cheap Assimilated Vessels. Every kill they make adds another ship to your fleet.",
                  "Slow the enemy with Pyramids and Probes, then finish slowed ships with assimilation.",
@@ -130,7 +129,7 @@ HULLS = [
     ("Heavy", "armored and slow; cannot enter dense asteroids"),
     ("Light craft", "fast and agile, but fragile against kinetic attacks"),
     ("Borg", "slow and easy to hit, but resists energy weapons"),
-    ("Bioship", "living hull: moves freely through nebulae, resists energy weapons, weak to torpedoes"),
+    ("Bioship", "living hull: moves freely through nebulae, resists energy weapons, but not torpedoes"),
 ]
 
 TRAITS_TEXT = (
