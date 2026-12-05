@@ -405,7 +405,7 @@ def mockup(path, map_png=None, w=1024, h=768):
     img.alpha_composite(L("themes/sn/elbow-bottom.png"), (sx, h - 40))
     f10, f11, f13, f15, f17 = font(10), font(11), font(13), font(15), font(17)
     d.text((sx + 86, 0), "Starnoth", font=f10, fill=(0, 0, 0))
-    d.text((sx + 146, 0), "1.0a", font=f10, fill=(0, 0, 0))
+    d.text((sx + 146, 0), "1.1", font=f10, fill=(0, 0, 0))
     # top bar: menus and readouts
     for x, label, im in ((2, "MENU", "menu"), (104, "ACTIONS", "menu2")):
         img.alpha_composite(L(f"buttons/sn/{im}_H20.png"), (x, 1))

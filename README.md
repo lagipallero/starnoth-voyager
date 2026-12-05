@@ -10,7 +10,7 @@ set in the Delta Quadrant.
 
 Tested on macOS Tahoe 26.7.3. You need Battle for Wesnoth 1.18 (Steam or [wesnoth.org](https://www.wesnoth.org/)).
 
-1. Unzip `Starnoth-1.0a-macOS.zip`.
+1. Unzip `Starnoth-1.1-macOS.zip`.
 2. Double-click **Install Starnoth.command**.
 3. If macOS blocks it, go to **System Settings → Privacy & Security** and click **Open Anyway**.
 4. Wait for the installer in Terminal to finish.

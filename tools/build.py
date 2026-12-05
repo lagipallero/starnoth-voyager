@@ -19,7 +19,7 @@ from roster import FACTIONS, FX, HEROES, MOVETYPES, RACES, TERRAIN_KEYS, TYPE_WO
 
 ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "Starnoth")
 ADDON = "Starnoth"
-VERSION = "1.0a"
+VERSION = "1.1"
 TD = "wesnoth-Starnoth"
 
 DISPLAY = {
