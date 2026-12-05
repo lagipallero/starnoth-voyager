@@ -1,19 +1,23 @@
-# Starnoth
+# Starnoth: Voyager
 
-A Star Trek themed multiplayer add-on for [Battle for Wesnoth](https://www.wesnoth.org/) 1.18, set in the
-Delta Quadrant of the Voyager era. It keeps Wesnoth's rules and replaces the units, terrain, maps, sounds
-and music. There is no campaign.
+A Star Trek: Voyager themed multiplayer add-on for [Battle for Wesnoth](https://www.wesnoth.org/) 1.18,
+set in the Delta Quadrant.
 
-## Install
+- Keeps Wesnoth's rules and replaces the units, terrain, maps, sounds and music.
+- Includes 4 multiplayer maps and a random map generator.
 
-You need Battle for Wesnoth 1.18 (Steam or [wesnoth.org](https://www.wesnoth.org/)).
+## Install (macOS)
 
-- **Players (macOS):** unzip `Starnoth-1.0a-macOS.zip` and double-click **Install Starnoth.command**
-  (the zip's `READ ME FIRST.txt` explains the one-time macOS prompt). **Uninstall Starnoth.command** removes it.
-- **From this repository:** run `./install.sh` (`--uninstall` to remove, `--no-overrides` to skip the route
-  line). If it can't find Wesnoth, pass the User Data path from Wesnoth's Game Version dialog:
-  `./install.sh "<path>"`.
-- **Making the player zip:** `./tools/package.sh` builds `dist/Starnoth-<version>-macOS.zip`.
+Tested on macOS Tahoe 26.7.3. You need Battle for Wesnoth 1.18 (Steam or [wesnoth.org](https://www.wesnoth.org/)).
+
+1. Unzip `Starnoth-1.0a-macOS.zip`.
+2. Double-click **Install Starnoth.command**.
+3. If macOS blocks it, go to **System Settings → Privacy & Security** and click **Open Anyway**.
+4. Wait for the installer in Terminal to finish.
+5. Start Wesnoth, go to **Multiplayer → Local Game**, and choose the **Starnoth** era.
+
+To remove it, double-click **Uninstall Starnoth.command**. To install from this repository instead,
+run `./install.sh` (see [REBUILDING.md](REBUILDING.md)).
 
 ## Factions
 
