@@ -23,10 +23,28 @@ run `./install.sh` (see [REBUILDING.md](REBUILDING.md)).
 
 | Faction | Leader | Alignment | Style |
 |---|---|---|---|
-| United Federation of Planets | Captain Kathryn Janeway (USS Voyager) | lawful | varied fleet (fast Intrepids, heavy Excelsiors, fragile Maquis raiders) and a one-of-a-kind EMH |
+| United Federation of Planets | Captain Kathryn Janeway (USS Voyager) | lawful | varied fleet: fast Intrepids, heavy Excelsiors, fragile but hard-hitting Maquis raiders, and a one-of-a-kind EMH |
 | Vidiian Sodality | Surgeon Sulan | chaotic | draining, poison and slowing |
-| Species 8472 | Valerie Archer (Bioship Alpha) | liminal | bio-energy that devastates the Borg, can't be assimilated |
-| The Borg Collective | The Borg Queen | neutral | slow, heavily armored cubes and an Assault Cube tank; assimilation turns kills into Borg ships |
+| Species 8472 | Valerie Archer (Bioship Alpha) | liminal | tough organic hulls that resist energy weapons; can't be assimilated |
+| The Borg Collective | The Borg Queen | neutral | cheap, slow, heavily armored cubes and an Assault Cube tank; assimilation turns kills into Borg ships |
+
+### Recruits
+
+| Faction | Recruits (cost in gold) |
+|---|---|
+| Federation | Intrepid Cruiser 16, Excelsior Cruiser 19, Nova Science Vessel 16, Shuttlecraft 13, Maquis Raider 16, Emergency Medical Hologram 70 |
+| Vidiian | Warship 15, Harvester 17, Scout 14, Phage Frigate 16, Medical Ship 16 |
+| Species 8472 | Bioship 16, Singularity Scout 15, Lancer Bioship 16, Telepath Bioship 16, Spawning Pod 16 |
+| Borg | Borg Cube 14, Assimilated Vessel 8, Borg Probe 15, Borg Pyramid 15, Borg Regeneration Node 15, Borg Assault Cube 40 |
+
+**Special units:**
+
+- **Emergency Medical Hologram** (Federation, level 2, one per game): 90 HP, 15×3 nanoprobes that assimilate
+  what they destroy, 12×3 slowing hypospray; cures, heals +8 and repairs itself.
+- **Borg Assault Cube** (Borg, level 2): the Collective's tank. 84 HP, only 3 moves, 16×3 fusion beam and
+  12×2 torpedoes, with heavier armor than any other Borg ship.
+- **Excelsior Cruiser** (Federation): a slow heavy cruiser with 48 HP and 9×2 torpedoes; can't enter dense
+  asteroid fields. Advances to the Excelsior Refit.
 
 Full unit stats are in [FACTIONS.txt](FACTIONS.txt) and the in-game Help.
 
