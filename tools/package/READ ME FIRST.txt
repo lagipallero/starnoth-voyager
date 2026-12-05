@@ -29,6 +29,3 @@ In Finder choose Go -> Go to Folder... and paste:
     ~/Library/Application Support/Wesnoth_1.18/data/add-ons
 (create the "add-ons" folder if it is missing), then drag the "Starnoth"
 folder from here into it. Restart Wesnoth.
-
-Star Trek names belong to Paramount. This is a fan project for private games;
-please do not upload it to the official Wesnoth add-on server.

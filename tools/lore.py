@@ -11,10 +11,10 @@ GUIDES = {
     "Federation": dict(
         lore="The Federation is an alliance of hundreds of worlds bound by a shared charter of peace and "
              "exploration. Flung seventy thousand light years from home, USS Voyager has gathered a small fleet "
-             "of Starfleet ships around her. Every hull carries both phasers and torpedoes, shuttles scout far "
+             "of Starfleet ships around her. Most hulls carry both phasers and torpedoes, shuttles scout far "
              "ahead, and Voyager's holographic doctor keeps the crews alive and turns stolen Borg nanoprobes "
              "into a weapon.",
-        strengths=["Every ship has a solid close-range and long-range attack",
+        strengths=["Most ships have both a close-range and a long-range attack",
                    "Healers: the Nova heals +4; the Nova Refit and the EMH cure and heal +8",
                    "The Emergency Medical Hologram is a one-of-a-kind powerhouse: huge HP, devastating attacks, "
                    "self-repair, and it assimilates the ships it destroys",
@@ -42,7 +42,7 @@ GUIDES = {
                    "Tractor beams slow enemy ships",
                    "Healers: the Medical Ship heals +4, the Surgical Ship cures and heals +8",
                    "Chaotic: +25% damage during Deep Dark and Null Watch"],
-        weaknesses=["The Phage: Vidiian hulls are a little weaker than other factions' ships",
+        weaknesses=["Short reach: most Vidiian firepower is close-range; their torpedoes are weak",
                     "Weaker in daylight (Solar High, Solar Wane)",
                     "Poison is useless against the Borg"],
         tactics=["Strike at night. Advance at Ion Dusk and hit hard during Deep Dark.",
@@ -95,8 +95,8 @@ GUIDES = {
 ERA_OVERVIEW = (
     "Seventy thousand light years from home, USS Voyager and her allies fight for survival in the Delta "
     "Quadrant. Four powers battle for control: the Federation, the Vidiian Sodality, "
-    "Species 8472 and the Borg Collective. The rules are standard Wesnoth rules; only the ships, terrain and "
-    "maps are new."
+    "Species 8472 and the Borg Collective. The rules are standard Wesnoth rules; the ships, terrain, maps, "
+    "sounds and music are new."
 )
 
 DAMAGE_TABLE = [
