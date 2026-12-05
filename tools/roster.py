@@ -45,9 +45,9 @@ MOVETYPES = {
     "sn_cruiser": mt([1, 2, 2, 3, 3, 2, 3, 1, 1], [60, 50, 50, 40, 70, 70, 80, 40, 40], [100, 100, 100, 100, 100, 100]),
     "sn_heavy":   mt([1, 2, 3, X, 3, 2, 4, 1, 1], [70, 60, 60, 60, 80, 80, 80, 50, 40], [80, 90, 80, 100, 110, 110]),
     "sn_light":   mt([1, 1, 1, 2, 2, 1, 2, 1, 1], [50, 40, 40, 40, 60, 60, 70, 40, 40], [110, 90, 120, 110, 100, 100]),
-    "sn_borg":    mt([1, 2, 2, 2, 2, 2, 2, 1, 1], [70, 60, 60, 60, 70, 70, 70, 60, 60], [60, 100, 110, 70, 70, 120]),
+    "sn_borg":    mt([1, 2, 2, 2, 2, 2, 2, 1, 1], [70, 60, 60, 60, 70, 70, 70, 60, 60], [60, 100, 110, 70, 70, 110]),
     # Species 8472: organic hulls shrug off energy weapons; nanoprobe-laced torpedoes (pierce) hurt
-    "sn_bioship": mt([1, 1, 2, 3, 2, 2, 3, 1, 1], [60, 50, 50, 40, 60, 70, 80, 40, 40], [80, 120, 100, 90, 100, 80]),
+    "sn_bioship": mt([1, 1, 2, 3, 2, 2, 3, 1, 1], [60, 50, 50, 40, 60, 70, 80, 40, 40], [80, 110, 100, 90, 100, 80]),
 }
 
 # ---------------------------------------------------------------------------
@@ -441,7 +441,7 @@ U("Borg Assault Cube", B, 2, 40, 84, 3, 120, "sn_borg", "neutral", [], "fighter"
   ("borg", dict(kind="cube", scale=0.95, seed=14, siege=True)),
   "A siege cube: armor plating several layers deep around a core of fusion beam emitters. It crawls across the "
   "sector at half the speed of a normal cube, and whatever it reaches does not survive. The Collective's tank.",
-  resist={"blade": 50, "pierce": 90, "impact": 100, "fire": 60, "cold": 60, "arcane": 110})
+  resist={"blade": 50, "pierce": 90, "impact": 100, "fire": 60, "cold": 60, "arcane": 100})
 
 # ---- Hero leaders: every faction is always led by its named character ----
 # HEROES[faction id] = (ship type, character name given to the leader at game start)

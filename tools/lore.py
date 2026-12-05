@@ -63,7 +63,7 @@ GUIDES = {
         weaknesses=["Torpedoes (pierce) hurt: nanoprobe-laced warheads are their bane",
                     "Slightly lower base damage than the other factions"],
         tactics=["Time your big attacks for Stellar Dawn and Ion Dusk.",
-                 "Hunt the Borg: bio-energy beams hit Borg ships for +20% and assimilation cannot touch you.",
+                 "Hunt the Borg: bio-energy beams hit Borg ships for +10% and assimilation cannot touch you.",
                  "Against the Federation, kill torpedo ships first and keep Spawning Pods close.",
                  "Slow the enemy's best ship with a Telepath Bioship before your Bioships close in."],
         key=["Bioship", "Lancer Bioship", "Telepath Bioship", "Bioship Array"]),
