@@ -46,8 +46,3 @@ Time of day is a "stellar cycle": Stellar Dawn → Solar High → Solar Wane →
 The installer replaces Wesnoth's movement footprints with a blue starmap course line. Wesnoth only allows
 this from its user-data `images/` folder, so it affects **every** Wesnoth game, not just Starnoth.
 Run `./install.sh --remove-overrides` to restore the original footprints, then restart Wesnoth.
-
-## Sound and music
-
-Weapon sounds were made with ElevenLabs Sound Effects; the seven-track orchestral soundtrack was made with
-Higgsfield/Suno. See [REBUILDING.md](REBUILDING.md) for swapping sounds and rebuilding the add-on.
