@@ -23,10 +23,10 @@ run `./install.sh` (see [REBUILDING.md](REBUILDING.md)).
 
 | Faction | Leader | Alignment | Style |
 |---|---|---|---|
-| United Federation of Planets | Captain Kathryn Janeway (USS Voyager) | lawful | balanced ships with phasers and torpedoes, healers |
+| United Federation of Planets | Captain Kathryn Janeway (USS Voyager) | lawful | varied fleet (fast Intrepids, heavy Excelsiors, fragile Maquis raiders) and a one-of-a-kind EMH |
 | Vidiian Sodality | Surgeon Sulan | chaotic | draining, poison and slowing |
 | Species 8472 | Valerie Archer (Bioship Alpha) | liminal | bio-energy that devastates the Borg, can't be assimilated |
-| The Borg Collective | The Borg Queen | neutral | slow, tough cubes; assimilation turns kills into Borg ships |
+| The Borg Collective | The Borg Queen | neutral | slow, heavily armored cubes and an Assault Cube tank; assimilation turns kills into Borg ships |
 
 Full unit stats are in [FACTIONS.txt](FACTIONS.txt) and the in-game Help.
 

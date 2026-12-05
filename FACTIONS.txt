@@ -11,7 +11,7 @@ The United Federation of Planets has come to the Delta Quadrant with USS Voyager
 
 Alignment: lawful
 Leader:    Kathryn Janeway (USS Voyager)
-Recruits:  Intrepid Cruiser, Nova Science Vessel, Shuttlecraft, Maquis Raider, Emergency Medical Hologram
+Recruits:  Intrepid Cruiser, Excelsior Cruiser, Nova Science Vessel, Shuttlecraft, Maquis Raider, Emergency Medical Hologram
 
 LEADER
   USS Voyager  (L2, lawful)
@@ -23,29 +23,26 @@ LEADER
     An Intrepid-class starship, small and fast, with bio-neural gel packs and variable-geometry nacelles. Captain Kathryn Janeway has brought her crew through seventy thousand light years of hostile space, and every ship near her fights harder for it.
 
 SHIPS
-  Emergency Medical Hologram  (L1, lawful)
-    Cost 20 | HP 30 | Moves 6 | XP 50 | Hull: light craft
-    Advances to: — (max level)
-    Abilities: heals +4
-    - nanoprobes: 6-2 melee, subspace [assimilate]
-    - hypospray: 4-2 ranged, polaron [slows]
-    Please state the nature of the medical emergency. Voyager's doctor, a hologram running on a mobile emitter. He repairs adjacent ships, and his Borg nanoprobes turn any ship he destroys into an Assimilated Vessel for the Federation.
-
-Unique: a side can recruit only one Emergency Medical Hologram per game.
+  Excelsior Cruiser  (L1, lawful)
+    Cost 19 | HP 48 | Moves 5 | XP 44 | Hull: heavy
+    Advances to: Excelsior Refit
+    - phaser array: 6-2 melee, phaser
+    - photon spread: 9-2 ranged, torpedo
+    An old Excelsior-class cruiser, like Captain Sulu's USS Excelsior: heavy, slow to turn and built to last. Its thick hull soaks up punishment and its torpedo launchers hit hard, but it struggles through rough terrain.
 
   Intrepid Cruiser  (L1, lawful)
-    Cost 16 | HP 38 | Moves 6 | XP 40 | Hull: cruiser
+    Cost 16 | HP 36 | Moves 7 | XP 40 | Hull: cruiser
     Advances to: Prometheus Cruiser
     - phaser array: 7-3 melee, phaser
     - photons: 6-2 ranged, torpedo
     A sister ship of Voyager: fast, agile and packed with bio-neural circuitry. The Intrepid class was built for long missions far from any starbase.
 
   Maquis Raider  (L1, lawful)
-    Cost 15 | HP 32 | Moves 6 | XP 40 | Hull: light craft
+    Cost 16 | HP 28 | Moves 6 | XP 40 | Hull: light craft
     Advances to: Maquis Strike Raider
-    - phaser: 4-2 melee, phaser
-    - photons: 6-3 ranged, torpedo
-    A small, tough raider like Chakotay's Val Jean. The Maquis crew joined Voyager's, and their ships still hit hard with torpedoes from range.
+    - phaser: 3-2 melee, phaser
+    - photons: 7-3 ranged, torpedo
+    A small, lightly built raider like Chakotay's Val Jean. The Maquis crew joined Voyager's, and their ships still hit hard with torpedoes from range, but they cannot take much punishment.
 
   Nova Science Vessel  (L1, lawful)
     Cost 16 | HP 28 | Moves 5 | XP 34 | Hull: cruiser
@@ -56,10 +53,10 @@ Unique: a side can recruit only one Emergency Medical Hologram per game.
     A small Nova-class science ship like the USS Equinox, built for planetary surveys. Its sickbay patches up adjacent ships each turn, and its tractor beam can hold an enemy in place.
 
   Shuttlecraft  (L1, lawful)
-    Cost 14 | HP 28 | Moves 8 | XP 34 | Hull: light craft
+    Cost 13 | HP 24 | Moves 9 | XP 34 | Hull: light craft
     Advances to: Delta Flyer
-    - phaser: 5-2 melee, phaser
-    - micro-torpedo: 4-3 ranged, torpedo
+    - phaser: 4-3 melee, phaser
+    - micro-torpedo: 4-2 ranged, torpedo
     A Type-9 shuttlecraft: small, fast and expendable. Voyager loses them by the dozen, and builds more.
 
   Delta Flyer  (L2, lawful)
@@ -70,11 +67,28 @@ Unique: a side can recruit only one Emergency Medical Hologram per game.
     - photons: 6-3 ranged, torpedo
     A shuttle hand-built by Voyager's crew, with Borg-derived armor and a parametallic hull. It slips past enemy picket lines.
 
-  Maquis Strike Raider  (L2, lawful)
-    Cost 30 | HP 44 | Moves 6 | XP 90 | Hull: light craft
+  Emergency Medical Hologram  (L2, lawful)
+    Cost 60 | HP 90 | Moves 6 | XP 150 | Hull: light craft
     Advances to: — (max level)
-    - phaser: 6-2 melee, phaser
-    - salvo: 8-4 ranged, torpedo [marksman]
+    Abilities: cures (heals +8, cures poison), regenerates
+    - nanoprobes: 15-3 melee, subspace [assimilate]
+    - hypospray: 12-3 ranged, polaron [slows]
+    Please state the nature of the medical emergency. Voyager's doctor, a hologram running on a mobile emitter. He cures and repairs adjacent ships, recompiles his own matrix when damaged, and his Borg nanoprobes turn any ship he destroys into an Assimilated Vessel for the Federation.
+
+Unique: a side can recruit only one Emergency Medical Hologram per game.
+
+  Excelsior Refit  (L2, lawful)
+    Cost 34 | HP 66 | Moves 5 | XP 100 | Hull: heavy
+    Advances to: — (max level)
+    - phaser array: 8-2 melee, phaser
+    - photon spread: 12-2 ranged, torpedo
+    A refitted Excelsior with reinforced hull plating and upgraded torpedo launchers: a slow fortress of a ship.
+
+  Maquis Strike Raider  (L2, lawful)
+    Cost 30 | HP 40 | Moves 6 | XP 90 | Hull: light craft
+    Advances to: — (max level)
+    - phaser: 5-2 melee, phaser
+    - salvo: 9-4 ranged, torpedo [marksman]
     A veteran Maquis raider whose crew learned to hit targets in the middle of plasma storms.
 
   Nova Refit  (L2, lawful)
@@ -86,14 +100,14 @@ Unique: a side can recruit only one Emergency Medical Hologram per game.
     A refitted Nova like the USS Rhode Island, commanded by Harry Kim in the future. Its expanded medical bays cure infections and repair heavy damage on adjacent allies.
 
   Prometheus Cruiser  (L2, lawful)
-    Cost 33 | HP 54 | Moves 6 | XP 100 | Hull: cruiser
+    Cost 33 | HP 52 | Moves 7 | XP 100 | Hull: cruiser
     Advances to: Armored Intrepid
-    - phaser array: 10-3 melee, phaser
+    - multi-vector: 8-4 melee, phaser
     - photons: 8-3 ranged, torpedo
     The USS Prometheus, the experimental tactical cruiser the EMH helped recapture from the Romulans. It can split into three sections for a multi-vector assault.
 
   Armored Intrepid  (L3, lawful)
-    Cost 54 | HP 72 | Moves 5 | XP 150 | Hull: cruiser
+    Cost 54 | HP 78 | Moves 5 | XP 150 | Hull: cruiser
     Advances to: — (max level)
     Abilities: leadership
     - phaser array: 11-3 melee, phaser
@@ -111,7 +125,7 @@ Recruits:  Vidiian Warship, Vidiian Harvester, Vidiian Scout, Vidiian Phage Frig
 
 LEADER
   Sodality Command Ship  (L2, chaotic)
-    Cost 36 | HP 60 | Moves 5 | XP 120 | Hull: cruiser
+    Cost 36 | HP 64 | Moves 5 | XP 120 | Hull: cruiser
     Advances to: — (max level)
     Abilities: leadership
     - disruptor: 12-3 melee, plasma
@@ -120,14 +134,14 @@ LEADER
 
 SHIPS
   Vidiian Harvester  (L1, chaotic)
-    Cost 17 | HP 34 | Moves 5 | XP 40 | Hull: light craft
+    Cost 17 | HP 37 | Moves 5 | XP 40 | Hull: light craft
     Advances to: Vidiian Harvest Ship
     - harvesters: 6-3 melee, phaser [drains]
     - tractor beam: 4-2 ranged, kinetic [slows]
     A harvesting ship. Its tractor beam holds a victim in place while surgical teams beam aboard to take the organs the Phage has destroyed in their own bodies.
 
   Vidiian Medical Ship  (L1, chaotic)
-    Cost 16 | HP 28 | Moves 5 | XP 34 | Hull: cruiser
+    Cost 16 | HP 30 | Moves 5 | XP 34 | Hull: cruiser
     Advances to: Vidiian Surgical Ship
     Abilities: heals +4
     - surgical team: 4-2 melee, phaser [drains]
@@ -135,56 +149,56 @@ SHIPS
     The Vidiians are the finest surgeons in the quadrant. Their medical ships patch up adjacent ships every turn.
 
   Vidiian Phage Frigate  (L1, chaotic)
-    Cost 16 | HP 32 | Moves 5 | XP 40 | Hull: cruiser
+    Cost 16 | HP 35 | Moves 5 | XP 40 | Hull: cruiser
     Advances to: Vidiian Plague Cruiser
     - disruptor: 4-2 melee, plasma
     - bio-torpedo: 5-2 ranged, torpedo [poison]
     A frigate that fires torpedoes laced with the Phage. Infected crews keep weakening until they are cured or reach a planet.
 
   Vidiian Scout  (L1, chaotic)
-    Cost 14 | HP 30 | Moves 8 | XP 34 | Hull: light craft
+    Cost 14 | HP 32 | Moves 8 | XP 34 | Hull: light craft
     Advances to: Vidiian Interceptor
     - disruptor: 5-3 melee, plasma
     - torpedo: 4-2 ranged, torpedo
     A fast patrol ship that roams the Delta Quadrant looking for healthy crews to harvest.
 
   Vidiian Warship  (L1, chaotic)
-    Cost 15 | HP 40 | Moves 5 | XP 40 | Hull: cruiser
+    Cost 15 | HP 43 | Moves 5 | XP 40 | Hull: cruiser
     Advances to: Vidiian Battle Cruiser
     - disruptor: 8-2 melee, plasma
     - torpedo: 5-2 ranged, torpedo
     The standard Vidiian warship: an angular, heavily armed hull that closes in fast and pounds its prey at close range.
 
   Vidiian Battle Cruiser  (L2, chaotic)
-    Cost 32 | HP 56 | Moves 5 | XP 100 | Hull: cruiser
+    Cost 32 | HP 60 | Moves 5 | XP 100 | Hull: cruiser
     Advances to: Sodality Flagship
     - disruptor: 12-2 melee, plasma
     - torpedo: 7-2 ranged, torpedo
     A larger Vidiian warship with reinforced armor and heavier disruptor banks.
 
   Vidiian Harvest Ship  (L2, chaotic)
-    Cost 31 | HP 48 | Moves 5 | XP 90 | Hull: light craft
+    Cost 31 | HP 52 | Moves 5 | XP 90 | Hull: light craft
     Advances to: — (max level)
     - harvesters: 8-3 melee, phaser [drains]
     - tractor beam: 6-2 ranged, kinetic [slows]
     A veteran harvest ship whose crews have taken organs from a hundred species.
 
   Vidiian Interceptor  (L2, chaotic)
-    Cost 26 | HP 42 | Moves 8 | XP 80 | Hull: light craft
+    Cost 26 | HP 45 | Moves 8 | XP 80 | Hull: light craft
     Advances to: — (max level)
     - disruptor: 7-3 melee, plasma
     - torpedo: 6-2 ranged, torpedo
     An up-gunned patrol ship that runs down fleeing prey.
 
   Vidiian Plague Cruiser  (L2, chaotic)
-    Cost 30 | HP 46 | Moves 5 | XP 90 | Hull: cruiser
+    Cost 30 | HP 50 | Moves 5 | XP 90 | Hull: cruiser
     Advances to: — (max level)
     - disruptor: 6-2 melee, plasma
     - bio-torpedo: 7-3 ranged, torpedo [poison]
     A heavy bio-weapon carrier. Few crews survive a full Phage barrage.
 
   Vidiian Surgical Ship  (L2, chaotic)
-    Cost 30 | HP 38 | Moves 5 | XP 90 | Hull: cruiser
+    Cost 30 | HP 41 | Moves 5 | XP 90 | Hull: cruiser
     Advances to: — (max level)
     Abilities: cures (heals +8, cures poison)
     - surgical team: 5-2 melee, phaser [drains]
@@ -192,7 +206,7 @@ SHIPS
     A floating surgical bay. It cures infections and repairs heavy damage on adjacent allies.
 
   Sodality Flagship  (L3, chaotic)
-    Cost 50 | HP 74 | Moves 5 | XP 150 | Hull: cruiser
+    Cost 50 | HP 78 | Moves 5 | XP 150 | Hull: cruiser
     Advances to: — (max level)
     Abilities: leadership
     - disruptor: 15-3 melee, plasma
@@ -306,11 +320,11 @@ The Borg Collective rules the Delta Quadrant. Its cubes are everywhere: cheap, s
 
 Alignment: neutral
 Leader:    The Borg Queen (Queen’s Vessel)
-Recruits:  Borg Cube, Assimilated Vessel, Borg Probe, Borg Pyramid, Borg Regeneration Node
+Recruits:  Borg Cube, Assimilated Vessel, Borg Probe, Borg Pyramid, Borg Regeneration Node, Borg Assault Cube
 
 LEADER
   Queen’s Vessel  (L2, neutral)
-    Cost 36 | HP 64 | Moves 4 | XP 120 | Hull: Borg
+    Cost 36 | HP 72 | Moves 4 | XP 120 | Hull: Borg
     Advances to: — (max level)
     Abilities: leadership, regenerates
     - cutting beam: 10-3 melee, subspace
@@ -320,48 +334,55 @@ LEADER
 
 SHIPS
   Assimilated Vessel  (L0, neutral)
-    Cost 8 | HP 20 | Moves 4 | XP 24 | Hull: Borg
+    Cost 8 | HP 24 | Moves 4 | XP 24 | Hull: Borg
     Advances to: Borg Drone Ship
     - assimilation: 5-2 melee, subspace [assimilate]
     A captured ship that has been grafted with Borg technology. Slow and weak, but any ship it destroys outside a planet's orbit is assimilated into a new vessel for the Collective.
 
   Borg Cube  (L1, neutral)
-    Cost 16 | HP 42 | Moves 4 | XP 42 | Hull: Borg
+    Cost 16 | HP 48 | Moves 4 | XP 42 | Hull: Borg
     Advances to: Borg Tactical Cube
     - cutting beam: 8-2 melee, subspace
     - Borg torpedo: 5-2 ranged, torpedo
     Resistance is futile. The Collective builds cubes faster than anyone can destroy them: the most common Borg ship and the backbone of every Borg fleet.
 
   Borg Drone Ship  (L1, neutral)
-    Cost 15 | HP 32 | Moves 4 | XP 50 | Hull: Borg
+    Cost 15 | HP 38 | Moves 4 | XP 50 | Hull: Borg
     Advances to: — (max level)
     - assimilation: 7-3 melee, subspace [assimilate]
     A vessel fully rebuilt by the Collective, carrying many drones.
 
   Borg Probe  (L1, neutral)
-    Cost 15 | HP 30 | Moves 7 | XP 36 | Hull: Borg
+    Cost 15 | HP 34 | Moves 7 | XP 36 | Hull: Borg
     Advances to: Borg Sphere
     - cutting beam: 5-2 melee, subspace
     - tractor beam: 4-2 ranged, kinetic [slows]
     A fast Borg scout. Its tractor beam holds targets until heavier ships arrive.
 
   Borg Pyramid  (L1, neutral)
-    Cost 16 | HP 34 | Moves 4 | XP 40 | Hull: Borg
+    Cost 16 | HP 40 | Moves 4 | XP 40 | Hull: Borg
     Advances to: Borg Diamond
     - cutting beam: 5-2 melee, subspace
     - tractor beam: 6-2 ranged, kinetic [slows]
     A Borg support vessel that uses its tractor beam to slow and hold enemy ships.
 
   Borg Regeneration Node  (L1, neutral)
-    Cost 16 | HP 30 | Moves 4 | XP 34 | Hull: Borg
+    Cost 16 | HP 34 | Moves 4 | XP 34 | Hull: Borg
     Advances to: Borg Interlink Hub
     Abilities: heals +4
     - cutting beam: 4-2 melee, subspace
     - tractor beam: 4-2 ranged, kinetic [slows]
     Two linked Borg modules that coordinate repairs on adjacent vessels.
 
+  Borg Assault Cube  (L2, neutral)
+    Cost 40 | HP 84 | Moves 3 | XP 120 | Hull: Borg
+    Advances to: — (max level)
+    - fusion beam: 16-3 melee, subspace
+    - Borg torpedo: 12-2 ranged, torpedo
+    A siege cube: armor plating several layers deep around a core of fusion beam emitters. It crawls across the sector at half the speed of a normal cube, and whatever it reaches does not survive. The Collective's tank.
+
   Borg Diamond  (L2, neutral)
-    Cost 32 | HP 48 | Moves 4 | XP 90 | Hull: Borg
+    Cost 32 | HP 56 | Moves 4 | XP 90 | Hull: Borg
     Advances to: — (max level)
     Abilities: leadership
     - cutting beam: 7-2 melee, subspace
@@ -369,7 +390,7 @@ SHIPS
     A command vessel that links nearby Borg ships more tightly into the Collective.
 
   Borg Interlink Hub  (L2, neutral)
-    Cost 30 | HP 42 | Moves 4 | XP 90 | Hull: Borg
+    Cost 30 | HP 48 | Moves 4 | XP 90 | Hull: Borg
     Advances to: — (max level)
     Abilities: cures (heals +8, cures poison)
     - cutting beam: 6-2 melee, subspace
@@ -377,21 +398,21 @@ SHIPS
     A Borg interlink hub that cures and repairs adjacent Borg vessels.
 
   Borg Sphere  (L2, neutral)
-    Cost 28 | HP 46 | Moves 7 | XP 80 | Hull: Borg
+    Cost 28 | HP 52 | Moves 7 | XP 80 | Hull: Borg
     Advances to: — (max level)
     - cutting beam: 7-3 melee, subspace
     - tractor beam: 6-2 ranged, kinetic [slows]
     A fast-moving Borg sphere that is often deployed ahead of a cube.
 
   Borg Tactical Cube  (L2, neutral)
-    Cost 32 | HP 60 | Moves 4 | XP 100 | Hull: Borg
+    Cost 32 | HP 70 | Moves 4 | XP 100 | Hull: Borg
     Advances to: Borg Unimatrix Cube
     - cutting beam: 11-3 melee, subspace
     - Borg torpedo: 8-2 ranged, torpedo
     A cube wrapped in extra armor plating, built to hold the line against Species 8472 and Starfleet alike.
 
   Borg Unimatrix Cube  (L3, neutral)
-    Cost 60 | HP 90 | Moves 4 | XP 150 | Hull: Borg
+    Cost 60 | HP 102 | Moves 4 | XP 150 | Hull: Borg
     Advances to: — (max level)
     Abilities: regenerates
     - cutting beam: 14-3 melee, subspace

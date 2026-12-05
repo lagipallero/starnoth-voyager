@@ -15,20 +15,23 @@ GUIDES = {
              "ahead, and Voyager's holographic doctor keeps the crews alive and turns stolen Borg nanoprobes "
              "into a weapon.",
         strengths=["Every ship has a solid close-range and long-range attack",
-                   "Healers: the Nova and the EMH heal +4, the Nova Refit cures and heals +8",
-                   "The Emergency Medical Hologram assimilates the ships it destroys (one per game)",
+                   "Healers: the Nova heals +4; the Nova Refit and the EMH cure and heal +8",
+                   "The Emergency Medical Hologram is a one-of-a-kind powerhouse: huge HP, devastating attacks, "
+                   "self-repair, and it assimilates the ships it destroys",
+                   "Diverse fleet: fast Intrepids, heavy Excelsiors, fragile but hard-hitting Maquis raiders",
                    "Torpedoes (pierce) are strong against the Borg and Species 8472",
                    "Lawful: +25% damage during Solar High and Solar Wane"],
         weaknesses=["No special mobility on rough terrain",
                     "Weaker at night (Deep Dark, Null Watch)",
-                    "Few high-damage burst attacks",
-                    "Only one Emergency Medical Hologram per game: losing him is permanent"],
-        tactics=["Hold a line of fast Intrepid Cruisers by day and pull back at night.",
+                    "Excelsiors are slow and cannot enter dense asteroid fields",
+                    "Maquis raiders and shuttles are fragile",
+                    "Only one Emergency Medical Hologram per game, and he is expensive: losing him is permanent"],
+        tactics=["Anchor your line with Excelsior Cruisers and flank with fast Intrepids; pull back at night.",
                  "Recruit the EMH early, keep him behind the line, and let him finish off weakened ships to "
                  "assimilate them.",
                  "Send Shuttlecraft to grab planets early; they level into skirmishing Delta Flyers.",
                  "Against the Borg and Species 8472, mass Maquis torpedoes. Both resist phasers."],
-        key=["Intrepid Cruiser", "Emergency Medical Hologram", "Maquis Raider", "Armored Intrepid"]),
+        key=["Intrepid Cruiser", "Excelsior Cruiser", "Emergency Medical Hologram", "Maquis Raider", "Armored Intrepid"]),
     "Vidiian": dict(
         lore="The Vidiian Sodality was once a civilization of artists and explorers. Then came the Phage, a "
              "disease that devours its victims' organs and tissue. For two thousand years the Vidiians have "
@@ -70,11 +73,13 @@ GUIDES = {
              "tractor beams hold prey in place, and every ship they destroy can be turned into another Borg vessel. "
              "Resistance is futile.",
         strengths=["Adaptive shields: strong resistance to phasers (blade), plasma (fire) and polaron (cold)",
+                   "Heavy hulls: Borg ships carry more hit points than other factions' ships",
+                   "Borg Assault Cube: a slow, heavily armored tank with devastating fusion beams",
                    "Assimilation (plague): ships destroyed by it become Assimilated Vessels",
                    "Many tractor beams that slow enemies",
                    "Neutral: unaffected by the stellar cycle",
                    "Cannot be poisoned or assimilated"],
-        weaknesses=["Slow: most Borg ships have only 4 moves",
+        weaknesses=["Slow: most Borg ships have only 4 moves, the Assault Cube only 3",
                     "Poor defense everywhere; Borg ships are easy to hit",
                     "Vulnerable to torpedoes (pierce), kinetic (impact) and subspace (arcane) attacks",
                     "Assimilation does not work on ships orbiting a planet or on Species 8472",
@@ -82,9 +87,10 @@ GUIDES = {
         tactics=["Borg Cubes are your workhorse: cheap, tough and built in numbers. Make them most of your fleet.",
                  "Mix in cheap Assimilated Vessels. Every kill they make adds another ship to your fleet.",
                  "Slow the enemy with Pyramids and Probes, then finish slowed ships with assimilation.",
+                 "Push an Assault Cube at the enemy line and screen it with Cubes; it hits harder than anything else.",
                  "Drive enemies off planets first; assimilation fails against ships in planet orbit.",
                  "Keep a Regeneration Node with your main group; Borg are slow to retreat for repairs."],
-        key=["Borg Cube", "Assimilated Vessel", "Borg Pyramid", "Borg Unimatrix Cube"]),
+        key=["Borg Cube", "Borg Assault Cube", "Assimilated Vessel", "Borg Pyramid", "Borg Unimatrix Cube"]),
 }
 
 ERA_OVERVIEW = (

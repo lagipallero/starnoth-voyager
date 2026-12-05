@@ -677,6 +677,20 @@ def draw_borg(p):
                 return ax + (bx - ax) * w, ay + (by - ay) * w
             s.dt.polygon([LL(0.05, 0.08), LL(0.95, 0.08), LL(0.95, 0.2), LL(0.05, 0.2)], fill=255)
             s.dh.polygon([LL(0.05, 0.08), LL(0.95, 0.08), LL(0.95, 0.2), LL(0.05, 0.2)], fill=(150, 150, 150, 255))
+            if p.get("siege"):  # Assault Cube: heavy armor bands and orange fusion-beam emitters
+                for face in (top, left, right):
+                    (x0, y0), (x1, y1), (x2, y2), (x3, y3) = face
+                    def F(t, w):
+                        ax, ay = x0 + (x1 - x0) * t, y0 + (y1 - y0) * t
+                        bx, by = x3 + (x2 - x3) * t, y3 + (y2 - y3) * t
+                        return ax + (bx - ax) * w, ay + (by - ay) * w
+                    for t0, t1 in ((0.0, 0.14), (0.86, 1.0)):
+                        s.dh.polygon([F(t0, 0), F(t1, 0), F(t1, 1), F(t0, 1)], fill=(34, 36, 38, 255))
+                    for t in (0.07, 0.93):
+                        for w in (0.25, 0.5, 0.75):
+                            ex, ey = F(t, w)
+                            q = 1.1 * SS
+                            s.dg.ellipse([ex - q, ey - q, ex + q, ey + q], fill=(255, 130, 40, 230))
     elif kind == "sphere":
         r = 13 * sc
         cx, cy = s.cx * SS, s.cy * SS - 4 * SS
