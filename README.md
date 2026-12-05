@@ -15,11 +15,6 @@ You need Battle for Wesnoth 1.18 (Steam or [wesnoth.org](https://www.wesnoth.org
   `./install.sh "<path>"`.
 - **Making the player zip:** `./tools/package.sh` builds `dist/Starnoth-<version>-macOS.zip`.
 
-## Play
-
-In Wesnoth, go to Multiplayer → Local Game, choose the **Starnoth** era, and pick a **Starnoth** map, or
-**Starnoth (Delta Quadrant)** for a randomly generated one.
-
 ## Factions
 
 | Faction | Leader | Alignment | Style |
@@ -42,7 +37,7 @@ Stars and black holes are impassable (black holes damage adjacent ships); wormho
 
 Time of day is a "stellar cycle": Stellar Dawn → Solar High → Solar Wane → Ion Dusk → Deep Dark → Null Watch.
 
-## Starmap route line
+## Optional: Warp-trail mod
 
 The installer replaces Wesnoth's movement footprints with a blue starmap course line. Wesnoth only allows
 this from its user-data `images/` folder, so it affects **every** Wesnoth game, not just Starnoth.
@@ -52,7 +47,3 @@ Run `./install.sh --remove-overrides` to restore the original footprints, then r
 
 Weapon sounds were made with ElevenLabs Sound Effects; the seven-track orchestral soundtrack was made with
 Higgsfield/Suno. See [REBUILDING.md](REBUILDING.md) for swapping sounds and rebuilding the add-on.
-
-## To do
-
-Unit portraits, animated sprites.
