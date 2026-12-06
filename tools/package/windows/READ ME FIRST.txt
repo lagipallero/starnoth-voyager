@@ -1,0 +1,28 @@
+STARNOTH @VERSION@ - a Star Trek: Voyager era for Battle for Wesnoth 1.18 (Windows)
+=================================================================================
+
+You need Battle for Wesnoth 1.18 (Steam or https://www.wesnoth.org).
+
+INSTALL
+1. Unzip first: right-click the zip, choose "Extract All...", then open the
+   extracted folder. (The installer cannot run from inside the zip.)
+2. Double-click "Install Starnoth.bat".
+3. The first time, Windows may say "Windows protected your PC" because the
+   file was downloaded from the internet. Click "More info", then
+   "Run anyway".
+4. A console window opens and does the rest. If Wesnoth has never been
+   started, the installer starts it once to create its folders.
+5. In Wesnoth: Multiplayer -> Local Game, choose the "Starnoth" era, then a
+   Starnoth map (or "Starnoth (Delta Quadrant)" for a random map).
+   If Wesnoth was open while installing, quit and restart it first.
+
+UPDATE: get the new version and run "Install Starnoth.bat" again.
+REMOVE: double-click "Uninstall Starnoth.bat".
+
+IF THE INSTALLER WILL NOT RUN (install by hand)
+Press Windows+R, paste this and press Enter:
+    %USERPROFILE%\Documents\My Games\Wesnoth1.18\data\add-ons
+(create the "add-ons" folder if it is missing; if Documents is on OneDrive,
+look for "My Games" inside your OneDrive Documents folder instead), then
+drag the "Starnoth" folder from here into it. Restart Wesnoth.
+Wesnoth shows its real folder under Help -> Game Version -> Paths -> User Data.

@@ -19,6 +19,19 @@ Tested on macOS Tahoe 26.7.3. You need Battle for Wesnoth 1.18 (Steam or [wesnot
 To remove it, double-click **Uninstall Starnoth.command**. To install from this repository instead,
 run `./install.sh` (see [REBUILDING.md](REBUILDING.md)).
 
+## Install (Windows)
+
+You need Battle for Wesnoth 1.18 (Steam or [wesnoth.org](https://www.wesnoth.org/)).
+
+1. Right-click `Starnoth-1.1-Windows.zip`, choose **Extract All...**, and open the extracted folder.
+2. Double-click **Install Starnoth.bat**.
+3. If Windows shows "Windows protected your PC", click **More info → Run anyway**.
+4. Wait for the installer in the console window to finish.
+5. Start Wesnoth, go to **Multiplayer → Local Game**, and choose the **Starnoth** era.
+
+To remove it, double-click **Uninstall Starnoth.bat**. The add-on is installed into
+`Documents\My Games\Wesnoth1.18\data\add-ons\Starnoth`.
+
 ## Factions
 
 | Faction | Leader | Alignment | Style |
@@ -63,4 +76,4 @@ Time of day is a "stellar cycle": Stellar Dawn → Solar High → Solar Wane →
 
 The installer replaces Wesnoth's movement footprints with a blue starmap course line. Wesnoth only allows
 this from its user-data `images/` folder, so it affects **every** Wesnoth game, not just Starnoth.
-Run `./install.sh --remove-overrides` to restore the original footprints, then restart Wesnoth.
+Run `./install.sh --remove-overrides` (Windows: `powershell -ExecutionPolicy Bypass -File install.ps1 -RemoveOverrides`) to restore the original footprints, then restart Wesnoth.

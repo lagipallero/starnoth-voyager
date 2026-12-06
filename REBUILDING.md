@@ -19,7 +19,8 @@ python3 tools/factions_txt.py   # refresh FACTIONS.txt from the roster
 python3 tools/balance.py        # static balance report: faction matchups and value per gold
 python3 tools/simulate.py       # AI-vs-AI games on the 2p maps, win rates per faction (run ./install.sh first)
 ./install.sh                    # copy the add-on into Wesnoth (restart Wesnoth afterwards)
-./tools/package.sh              # build dist/Starnoth-<version>-macOS.zip for players
+./tools/package.sh              # build dist/Starnoth-<version>-macOS.zip and -Windows.zip for players
+./tools/package.sh windows      # (or only one: macos / windows)
 ```
 
 ## Where things live
@@ -36,6 +37,7 @@ python3 tools/simulate.py       # AI-vs-AI games on the 2p maps, win rates per f
 | `tools/sfx_elevenlabs.py` | turns the ElevenLabs sound effects in `sfx-source/elevenlabs/` into the weapon and explosion sounds in `Starnoth/sounds/` (`--offline` needs no API access; build.py picks them up) |
 | `tools/music.py` | the older, fully synthesized soundtrack (FluidSynth) |
 | `tools/check.py`, `tools/preview.py`, `tools/factions_txt.py` | checks, preview images, `FACTIONS.txt` |
+| `tools/package/`, `tools/package/windows/` | the player zips' read-me and double-click installers; `windows/install.ps1` is the Windows twin of `install.sh`, so change both together |
 | `tools/balance.py`, `tools/simulate.py` | balance testing: matchup tables, and headless AI-vs-AI games through a small test add-on (StarnothSim, removed with `--remove`) |
 
 ## Music
