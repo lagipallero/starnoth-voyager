@@ -19,8 +19,10 @@ Tested on macOS Tahoe 26.7.3. You need Battle for Wesnoth 1.18 (Steam or [wesnot
 To remove it, double-click **Uninstall Starnoth.command**. To install from this repository instead,
 run `./install.sh` (see [REBUILDING.md](REBUILDING.md)).
 
-## Install (Windows)
+## Install (Windows, beta)
 
+**Download [Starnoth-1.1-Windows.zip](https://github.com/lagipallero/starnoth-voyager/releases/download/v1.1-windows-beta/Starnoth-1.1-Windows.zip)**
+from the [Windows beta release](https://github.com/lagipallero/starnoth-voyager/releases/tag/v1.1-windows-beta).
 You need Battle for Wesnoth 1.18 (Steam or [wesnoth.org](https://www.wesnoth.org/)).
 
 1. Right-click `Starnoth-1.1-Windows.zip`, choose **Extract All...**, and open the extracted folder.
